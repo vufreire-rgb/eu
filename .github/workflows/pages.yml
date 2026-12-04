@@ -47,7 +47,7 @@ jobs:
           cp -r agenda _site/agenda
           cp -r construfacil _site/construfacil
           # sites de clientes: clientes/<cliente>/ vira /<cliente>/ (o README da pasta não vai ao ar)
-          for d in clientes/*/; do [ -d "$d" ] && cp -r "$d" "_site/$(basename "$d")"; done
+          for d in clientes/*/; do if [ -d "$d" ]; then cp -r "$d" "_site/$(basename "$d")"; fi; done
           touch _site/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
