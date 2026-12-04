@@ -4,4 +4,4 @@ Cada pasta vira um endereço em https://vufreire-rgb.github.io/eu/<pasta>/. Os a
 
 | Endereço | Cliente | Finalidade |
 |---|---|---|
-| — | — | nenhum site publicado |
+| [/harley-vidros/](https://vufreire-rgb.github.io/eu/harley-vidros/) | Harley Vidros e Box | esboço para apresentação (sai do ar se o cliente recusar) |
