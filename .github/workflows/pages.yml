@@ -4,6 +4,7 @@ name: Publicar no GitHub Pages
 #   /          -> apresentação Draw My Life (index.html, audio/)
 #   /gabinete/ -> protótipo Gabinete Digital (Next.js exportado como estático)
 #   /agenda/   -> Agendador de link na bio (demonstração)
+#   /construfacil/ -> Construfácil: página Google, loja do Instagram e painel
 on:
   push:
     branches: [main, ccr-1b38554c-6juspr]
@@ -42,6 +43,7 @@ jobs:
           [ -d audio ] && cp -r audio _site/audio
           cp -r gabinete-digital/out _site/gabinete
           cp -r agenda _site/agenda
+          cp -r construfacil _site/construfacil
           touch _site/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
