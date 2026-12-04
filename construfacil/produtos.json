@@ -1,0 +1,282 @@
+[
+ {
+  "id": "p01",
+  "nome": "Caixa d'água Fortlev 500 L",
+  "preco": 285,
+  "unidade": "unidade",
+  "cat": "Hidráulica",
+  "oferta": true,
+  "ativo": true,
+  "img": ""
+ },
+ {
+  "id": "p02",
+  "nome": "Pia inox 1,20 m",
+  "preco": 219,
+  "unidade": "unidade",
+  "cat": "Hidráulica",
+  "oferta": true,
+  "ativo": true,
+  "img": ""
+ },
+ {
+  "id": "p03",
+  "nome": "Kit banheiro 4 peças",
+  "preco": 199,
+  "unidade": "kit",
+  "cat": "Hidráulica",
+  "oferta": true,
+  "ativo": true,
+  "img": ""
+ },
+ {
+  "id": "p04",
+  "nome": "Tubo de esgoto 100 mm (6 m)",
+  "preco": 85,
+  "unidade": "barra",
+  "cat": "Hidráulica",
+  "oferta": true,
+  "ativo": true,
+  "img": ""
+ },
+ {
+  "id": "p05",
+  "nome": "Tanque de cimento",
+  "preco": 285,
+  "unidade": "unidade",
+  "cat": "Hidráulica",
+  "oferta": true,
+  "ativo": true,
+  "img": ""
+ },
+ {
+  "id": "p06",
+  "nome": "Tinta látex 18 L",
+  "preco": 99,
+  "unidade": "lata",
+  "cat": "Tintas",
+  "oferta": true,
+  "ativo": true,
+  "img": ""
+ },
+ {
+  "id": "p07",
+  "nome": "Tinta Coral 18 L",
+  "preco": 379,
+  "unidade": "lata",
+  "cat": "Tintas",
+  "oferta": true,
+  "ativo": true,
+  "img": ""
+ },
+ {
+  "id": "p08",
+  "nome": "Impermeabilizante",
+  "preco": 56,
+  "unidade": "unidade",
+  "cat": "Tintas",
+  "oferta": true,
+  "ativo": true,
+  "img": ""
+ },
+ {
+  "id": "p09",
+  "nome": "Telha de fibrocimento 2,44 m",
+  "preco": 52,
+  "unidade": "unidade",
+  "cat": "Telhas e Forros",
+  "oferta": true,
+  "ativo": true,
+  "img": ""
+ },
+ {
+  "id": "p10",
+  "nome": "Forro PVC branco",
+  "preco": 24,
+  "unidade": "m²",
+  "cat": "Telhas e Forros",
+  "oferta": true,
+  "ativo": true,
+  "img": ""
+ },
+ {
+  "id": "p11",
+  "nome": "Carrinho de pedreiro",
+  "preco": 135,
+  "unidade": "unidade",
+  "cat": "Ferramentas",
+  "oferta": true,
+  "ativo": true,
+  "img": ""
+ },
+ {
+  "id": "p12",
+  "nome": "Porta montada",
+  "preco": 299,
+  "unidade": "unidade",
+  "cat": "Acabamento",
+  "oferta": true,
+  "ativo": true,
+  "img": ""
+ },
+ {
+  "id": "p13",
+  "nome": "Churrasqueira pré-moldada",
+  "preco": 749,
+  "unidade": "unidade",
+  "cat": "Acabamento",
+  "oferta": true,
+  "ativo": true,
+  "img": ""
+ },
+ {
+  "id": "p14",
+  "nome": "Cal Liga 20 kg",
+  "preco": 13,
+  "unidade": "saco",
+  "cat": "Básico da obra",
+  "oferta": true,
+  "ativo": true,
+  "img": ""
+ },
+ {
+  "id": "p15",
+  "nome": "Argamassa 20 kg",
+  "preco": 27,
+  "unidade": "saco",
+  "cat": "Básico da obra",
+  "oferta": true,
+  "ativo": true,
+  "img": ""
+ },
+ {
+  "id": "p16",
+  "nome": "Ferro 3/8 (barra 12 m)",
+  "preco": 46,
+  "unidade": "barra",
+  "cat": "Básico da obra",
+  "oferta": true,
+  "ativo": true,
+  "img": ""
+ },
+ {
+  "id": "p17",
+  "nome": "Cimento CP II 50 kg",
+  "preco": null,
+  "unidade": "saco",
+  "cat": "Básico da obra",
+  "oferta": false,
+  "ativo": true,
+  "img": ""
+ },
+ {
+  "id": "p18",
+  "nome": "Areia média",
+  "preco": null,
+  "unidade": "m³",
+  "cat": "Básico da obra",
+  "oferta": false,
+  "ativo": true,
+  "img": ""
+ },
+ {
+  "id": "p19",
+  "nome": "Pedra brita 1",
+  "preco": null,
+  "unidade": "m³",
+  "cat": "Básico da obra",
+  "oferta": false,
+  "ativo": true,
+  "img": ""
+ },
+ {
+  "id": "p20",
+  "nome": "Bloco de concreto 14x19x39",
+  "preco": null,
+  "unidade": "unidade",
+  "cat": "Básico da obra",
+  "oferta": false,
+  "ativo": true,
+  "img": ""
+ },
+ {
+  "id": "p21",
+  "nome": "Tijolo baiano",
+  "preco": null,
+  "unidade": "milheiro",
+  "cat": "Básico da obra",
+  "oferta": false,
+  "ativo": true,
+  "img": ""
+ },
+ {
+  "id": "p22",
+  "nome": "Fio flexível 2,5 mm (100 m)",
+  "preco": null,
+  "unidade": "rolo",
+  "cat": "Elétrica",
+  "oferta": false,
+  "ativo": true,
+  "img": ""
+ },
+ {
+  "id": "p23",
+  "nome": "Disjuntor 20 A",
+  "preco": null,
+  "unidade": "unidade",
+  "cat": "Elétrica",
+  "oferta": false,
+  "ativo": true,
+  "img": ""
+ },
+ {
+  "id": "p24",
+  "nome": "Tomada 10 A",
+  "preco": null,
+  "unidade": "unidade",
+  "cat": "Elétrica",
+  "oferta": false,
+  "ativo": true,
+  "img": ""
+ },
+ {
+  "id": "p25",
+  "nome": "Registro de gaveta 3/4",
+  "preco": null,
+  "unidade": "unidade",
+  "cat": "Hidráulica",
+  "oferta": false,
+  "ativo": true,
+  "img": ""
+ },
+ {
+  "id": "p26",
+  "nome": "Massa corrida 25 kg",
+  "preco": null,
+  "unidade": "balde",
+  "cat": "Tintas",
+  "oferta": false,
+  "ativo": true,
+  "img": ""
+ },
+ {
+  "id": "p27",
+  "nome": "Rolo de pintura 23 cm",
+  "preco": null,
+  "unidade": "unidade",
+  "cat": "Ferramentas",
+  "oferta": false,
+  "ativo": true,
+  "img": ""
+ },
+ {
+  "id": "p28",
+  "nome": "Pá de bico",
+  "preco": null,
+  "unidade": "unidade",
+  "cat": "Ferramentas",
+  "oferta": false,
+  "ativo": true,
+  "img": ""
+ }
+]
