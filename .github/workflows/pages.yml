@@ -5,6 +5,8 @@ name: Publicar no GitHub Pages
 #   /gabinete/ -> protótipo Gabinete Digital (Next.js exportado como estático)
 #   /agenda/   -> Agendador de link na bio (demonstração)
 #   /construfacil/ -> Construfácil: página Google, loja do Instagram e painel
+#   /<cliente>/ -> sites de clientes da venda de sites (pasta clientes/<cliente>/,
+#                  gerada e publicada pelo projeto "VENDA SITES"; lista em clientes/README.md)
 on:
   push:
     branches: [main, ccr-1b38554c-6juspr]
@@ -44,6 +46,8 @@ jobs:
           cp -r gabinete-digital/out _site/gabinete
           cp -r agenda _site/agenda
           cp -r construfacil _site/construfacil
+          # sites de clientes: clientes/<cliente>/ vira /<cliente>/ (o README da pasta não vai ao ar)
+          for d in clientes/*/; do [ -d "$d" ] && cp -r "$d" "_site/$(basename "$d")"; done
           touch _site/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
