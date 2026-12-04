@@ -16,13 +16,19 @@ abra o painel e a loja no mesmo celular, cadastre um produto e ele aparece na lo
 
 Senha do painel na demonstração: **2001**.
 
-## Ligar a planilha (10 minutos, uma vez só)
+## Planilha ligada (04/12/2026)
+
+O site já está ligado à planilha **Construfácil - Produtos do site** pelo projeto do Apps Script
+**Construfácil - API da loja** (conta vufreire@gmail.com). O que o vendedor cadastra aparece para todos.
+Para entregar ao cliente, transfira a planilha e o projeto para a conta Google da loja e refaça a implantação.
+
+## Ligar a planilha numa conta nova (10 minutos)
 
 Planilha já criada: **Construfácil - Produtos do site** (no Google Drive), aba `Produtos`.
 
-1. Abra a planilha → menu **Extensões → Apps Script**.
+1. Abra https://script.google.com/create (novo projeto).
 2. Apague o que estiver lá e cole todo o conteúdo de `apps-script/Code.gs`.
-3. Na linha `var PIN = '2001';` troque pela senha que a loja vai usar.
+3. Na linha `var PIN = '2001';` troque pela senha que a loja vai usar e, em `PLANILHA_ID`, coloque o ID da planilha (o trecho do endereço entre `/d/` e `/edit`).
 4. Clique em **Implantar → Nova implantação** → engrenagem → **App da Web**.
    - Executar como: **Eu**
    - Quem pode acessar: **Qualquer pessoa**

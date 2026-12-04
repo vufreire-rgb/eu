@@ -8,7 +8,7 @@ window.CF_CONFIG = {
   // Endereço do Google Apps Script (planilha). Enquanto estiver vazio,
   // o site roda em MODO DEMONSTRAÇÃO: os produtos vêm de produtos.json
   // e o que o vendedor cadastra fica salvo só naquele celular.
-  apiUrl: '',
+  apiUrl: 'https://script.google.com/macros/s/AKfycbxLKGNYMD0NC5Jk1dRBVEBxdlRDXbGiTyJdMw0UxAjzsILFSJwJHPkRmXuMAHMgGIoOEw/exec',
 
   // Senha do painel: aqui fica só o "resumo" (hash) da senha, nunca a senha.
   // Senha atual da demonstração: 2001. Para trocar, veja LEIA-ME.md.

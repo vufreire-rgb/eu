@@ -1,20 +1,20 @@
 /**
  * CONSTRUFÁCIL — "banco de dados" gratuito na Planilha Google
- * Cole este código em Extensões > Apps Script da planilha e implante como App da Web.
+ * Cole este código num projeto do Apps Script (script.google.com) e implante como App da Web.
  * Passo a passo completo em LEIA-ME.md.
  */
 
 // >>> Troque pela senha de 4 números do painel (a mesma digitada pelo vendedor)
 var PIN = '2001';
-// Endereço do catálogo inicial (usado só uma vez pela função importarCatalogo)
-var CATALOGO_URL = 'https://vufreire-rgb.github.io/eu/construfacil/produtos.json';
+// Planilha dos produtos (ID que aparece no endereço da planilha)
+var PLANILHA_ID = '1_yOQWCjRHJXE5cFBNMn5hP0qSrMkeumva5KKfob-ATI';
 
 var ABA = 'Produtos';
 var COLS = ['id', 'nome', 'preco', 'unidade', 'cat', 'oferta', 'ativo', 'img'];
 var PASTA_FOTOS = 'Construfácil - fotos dos produtos';
 
 function aba_() {
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var ss = PLANILHA_ID ? SpreadsheetApp.openById(PLANILHA_ID) : SpreadsheetApp.getActiveSpreadsheet();
   var sh = ss.getSheetByName(ABA);
   if (!sh) {
     sh = ss.insertSheet(ABA);
@@ -97,14 +97,4 @@ function salvarFoto_(dataUrl, id) {
   var f = pasta.createFile(Utilities.newBlob(bytes, 'image/jpeg', id + '.jpg'));
   f.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
   return 'https://lh3.googleusercontent.com/d/' + f.getId() + '=w700';
-}
-
-/** Rode UMA vez (botão ▶ Executar) para trazer o catálogo inicial do site para a planilha. */
-function importarCatalogo() {
-  var sh = aba_();
-  if (sh.getLastRow() > 1) throw new Error('A planilha já tem produtos. Apague as linhas antes de importar de novo.');
-  var lista = JSON.parse(UrlFetchApp.fetch(CATALOGO_URL).getContentText());
-  var rows = lista.map(function (p) { return [p.id, p.nome, p.preco === null ? '' : p.preco, p.unidade, p.cat, p.oferta, p.ativo, p.img || '']; });
-  sh.getRange(2, 1, rows.length, COLS.length).setValues(rows);
-  sh.autoResizeColumns(1, COLS.length);
 }
