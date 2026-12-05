@@ -261,15 +261,24 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
     }
     requestAnimationFrame(passo);
   }
+  // O .rv-m começa recortado (clip-path) e o navegador o veria com área zero; por isso observa-se o pai dele.
+  var porPai = new Map();
   var ver = new IntersectionObserver(function (es) {
     es.forEach(function (e) {
       if (!e.isIntersecting) return;
-      e.target.classList.add('on');
+      var alvos = (porPai.get(e.target) || []).slice();
+      if (e.target.matches('.rv,[data-conta]') && !e.target.classList.contains('rv-m')) alvos.push(e.target);
       ver.unobserve(e.target);
-      if (e.target.hasAttribute('data-conta')) contar(e.target);
+      alvos.forEach(function (el) {
+        el.classList.add('on');
+        if (el.hasAttribute('data-conta')) contar(el);
+      });
     });
   }, { threshold: 0.14 });
-  todos('.rv,[data-conta]').forEach(function (el) { ver.observe(el); });
+  todos('.rv,[data-conta]').forEach(function (el) {
+    var pai = el.classList.contains('rv-m') && el.parentElement;
+    if (pai) { porPai.set(pai, (porPai.get(pai) || []).concat(el)); ver.observe(pai); } else ver.observe(el);
+  });
 
   var prog = d.querySelector('.prog'), topo = d.querySelector('header'), barra = d.querySelector('.barra');
   var camadas = todos('[data-par]'), pins = todos('[data-pin]'), linhas = todos('[data-linha]'), pilha = todos('[data-pilha] > *');
@@ -288,6 +297,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
       camadas.concat(todos('[data-trilho]'), pilha.map(function (el) { return el.firstElementChild || el; })).forEach(function (el) {
         el.style.transform = ''; el.style.removeProperty('--t');
       });
+      // Sem animação, linhas e trilhos aparecem completos e todos os passos acesos.
+      linhas.concat(pins).forEach(function (el) { el.style.setProperty('--p', '1'); });
+      todos('[data-passo]').forEach(function (p) { p.classList.add('ativo'); });
       return;
     }
     camadas.forEach(function (el) {
