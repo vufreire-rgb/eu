@@ -14,226 +14,69 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#fbf7f0">
+<meta name="theme-color" content="#f8e808">
+<link rel="icon" href="img/logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Preschool","name":"Escola Infantil Risque & Rabisque","description":"educação infantil do Berçário ao Jardim II, no período da tarde, no Parque Senhor do Bonfim, em Taubaté. Matrículas 2027: agende uma visita pelo WhatsApp.","telephone":"+5512991785455","address":{"@type":"PostalAddress","streetAddress":"R. Juvenal Ribeiro da Costa, 278 - Parque Sr. do Bonfim","addressLocality":"Taubaté","addressRegion":"SP","postalCode":"12040-450","addressCountry":"BR"},"sameAs":["https://www.instagram.com/escolarisqueerabisque_/"]}</script>
 <script>document.documentElement.classList.add('js')</script>
 <style>
-:root{--bg:#fbf7f0;--pp:#ffffff;--tx:#172033;--tx2:#5b6475;--ln:#ebe2d3;--ac:#c8432f;--ac2:#f2b134;--actx:#ffffff;--wa:#25d366;--hd:64px;--es:cubic-bezier(.2,.7,.2,1)}
+:root{--bg:#fffdf6;--pp:#ffffff;--tx:#081848;--tx2:#4d5878;--ln:#d6e9f6;--ac:#08a8e8;--ac2:#f8e808;--am:#f8e808;--nv:#081848;--azc:#b8e8f8;--wa:#25d366;--hd:64px;--es:cubic-bezier(.2,.7,.2,1);
+--fd:Fredoka,system-ui,sans-serif;--fb:Nunito,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--fm:Caveat,"Comic Sans MS",cursive;--r:22px;--hdbg:rgba(255,253,246,.9);--icbg:var(--azc);--ictx:#081848;--olho:#08a8e8}
+
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{font-family:Manrope,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body{font-family:var(--fb);background:var(--bg);color:var(--tx);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
 .wrap{width:min(1180px,100% - 40px);margin-inline:auto}
-h1,h2{font-family:Fraunces,Georgia,serif;font-optical-sizing:auto;font-weight:600;letter-spacing:-.03em}
-h1 em,h2 em{font-style:italic;color:var(--ac)}
+h1,h2,h3{font-family:var(--fd);line-height:1.05}
 section{position:relative;scroll-margin-top:var(--hd)}
 .pad{padding:84px 0}
-.alt{background:var(--pp);border-block:1px solid var(--ln)}
-.demo{background:#ffd84d;color:#1a1a1a;font-size:12px;line-height:1.45;font-weight:600;text-align:center;padding:8px 14px;position:relative;z-index:41}
-header{position:sticky;top:0;z-index:40;border-bottom:1px solid transparent;transition:background .35s,box-shadow .35s,border-color .35s}
-header.rolou{background:color-mix(in srgb,var(--bg) 84%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);border-color:var(--ln);box-shadow:0 12px 30px -24px rgba(23,32,51,.4)}
+.demo{background:#ffd84d;color:#1a1a1a;font:600 12px/1.45 system-ui,sans-serif;text-align:center;padding:8px 14px;position:relative;z-index:41}
+header{position:sticky;top:0;z-index:40;border-bottom:1px solid transparent;transition:background .35s,box-shadow .35s,border-color .35s,color .35s}
+header.rolou{background:var(--hdbg);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border-color:var(--ln);box-shadow:0 12px 30px -24px rgba(0,0,0,.45)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:var(--hd);gap:14px}
-.logo{display:flex;align-items:center;gap:11px;font-weight:800;font-size:16px;line-height:1.15;letter-spacing:-.01em}
-.marca{flex:none;width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:var(--ac);color:var(--actx);font-family:Fraunces,serif;font-weight:600;font-size:17px;box-shadow:inset 0 -3px 0 color-mix(in srgb,var(--ac) 70%,#000)}
-.links{display:none;gap:32px;font-size:15px;font-weight:600;color:var(--tx2)}
-.links a{position:relative;transition:color .25s}
-.links a:after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;border-radius:2px;background:var(--ac2);transform:scaleX(0);transform-origin:0 50%;transition:transform .35s var(--es)}
-.links a:hover{color:var(--tx)}.links a:hover:after{transform:none}
-.btn{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;font-weight:700;font-size:15px;border-radius:999px;padding:15px 26px;white-space:nowrap;transition:transform .3s var(--es),box-shadow .3s,border-color .3s}
+.logo{display:flex;align-items:center;gap:11px;font-family:var(--fd);font-weight:700;font-size:17px;line-height:1.1;min-width:0}
+.logo img{width:44px;height:44px;flex:none;border-radius:var(--rlogo,50%);object-fit:cover;box-shadow:0 4px 14px -6px rgba(0,0,0,.4)}
+.logo span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.links{display:none;gap:30px;font-weight:700;font-size:15px}
+.links a{opacity:.78;transition:opacity .25s}.links a:hover{opacity:1}
+.btn{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:var(--fb);font-weight:800;font-size:15px;border-radius:999px;padding:15px 24px;white-space:nowrap;transition:transform .3s var(--es),box-shadow .3s;cursor:pointer}
 .btn:hover{transform:translateY(-2px)}.btn:active{transform:scale(.97)}
-.btn svg{width:19px;height:19px;flex:none}
+.btn svg{width:20px;height:20px;flex:none}
 .b-wa{background:var(--wa);color:#06301a;box-shadow:0 14px 30px -14px rgba(37,211,102,.9)}
 .b-wa:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-120%);animation:brilha 4s var(--es) infinite 1.6s}
 @keyframes brilha{45%,100%{transform:translateX(120%)}}
-.b-gh{background:var(--pp);color:var(--tx);border:1.5px solid var(--ln)}
-.b-gh:hover{border-color:color-mix(in srgb,var(--ac) 40%,var(--ln))}
-.b-cl{background:#fff;color:var(--tx);box-shadow:0 16px 30px -16px rgba(0,0,0,.55)}
 .nav .btn{padding:10px 16px;font-size:14px}
 .nav .btn .x{display:none}
-
-.hero{padding:22px 0 72px;overflow:hidden}
-.hero .fundo{position:absolute;inset:-12% 0 0;pointer-events:none;background:radial-gradient(55% 45% at 92% 6%,color-mix(in srgb,var(--ac2) 32%,transparent),transparent 70%),radial-gradient(45% 40% at 0% 82%,color-mix(in srgb,var(--ac) 16%,transparent),transparent 70%)}
-.hgrid{position:relative;display:grid;gap:46px;align-items:center}
-.pill{display:inline-flex;align-items:center;gap:9px;background:color-mix(in srgb,var(--ac) 10%,#fff);color:var(--ac);border:1px solid color-mix(in srgb,var(--ac) 22%,transparent);border-radius:999px;padding:7px 15px 7px 12px;font-size:13px;font-weight:800;letter-spacing:.02em}
-.pill i{width:9px;height:9px;border-radius:50%;background:var(--ac);box-shadow:0 0 0 0 color-mix(in srgb,var(--ac) 55%,transparent);animation:pulso 2s infinite}
-@keyframes pulso{70%{box-shadow:0 0 0 10px transparent}100%{box-shadow:0 0 0 0 transparent}}
-h1{font-size:clamp(40px,10.2vw,76px);line-height:1.02;margin:18px 0 18px}
-.lead{font-size:clamp(17px,2.3vw,20px);color:var(--tx2);max-width:32em}
-.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-.ctas .btn{flex:1 1 auto;padding:15px 18px}
-.ctas .x{display:none}
-.prova{display:flex;align-items:center;gap:12px;margin-top:24px;font-size:14px;color:var(--tx2)}
-.prova b{color:var(--tx)}
-.estrelas{color:#f5b301;letter-spacing:2px;font-size:16px}
-.portal{position:relative;width:100%;max-width:540px;margin-inline:auto;aspect-ratio:1/1.06;transition:transform .7s var(--es)}
-.janela{position:absolute;inset:0;border-radius:999px 999px 40px 40px;overflow:hidden;background:linear-gradient(180deg,color-mix(in srgb,var(--ac2) 36%,#fff) 0%,#fff6e6 64%);box-shadow:0 60px 90px -55px color-mix(in srgb,var(--ac) 90%,#000)}
-.janela:after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 10px rgba(255,255,255,.35);pointer-events:none}
-.janela svg{position:absolute;inset:0;width:100%;height:100%}
-.s-ac{fill:var(--ac)}.s-ac2{fill:var(--ac2)}.s-cl{fill:#fffaf1}
-.m1{fill:color-mix(in srgb,var(--ac) 22%,#fff)}.m2{fill:color-mix(in srgb,var(--ac) 46%,#fff)}.m3{fill:color-mix(in srgb,var(--ac) 84%,#0d1320)}
-.copa{fill:color-mix(in srgb,var(--ac) 72%,#14201a)}.copa2{fill:color-mix(in srgb,var(--ac) 50%,#fff)}.tronco{fill:color-mix(in srgb,var(--ac2) 35%,#5a3d2b)}
-.jan{fill:color-mix(in srgb,var(--ac2) 45%,#fff)}.beiral{fill:color-mix(in srgb,var(--ac) 80%,#000)}
-.mastro{fill:none;stroke:#fffaf1;stroke-width:3;stroke-linecap:round}
-.vareta{fill:none;stroke:#fff;stroke-width:2;opacity:.7}
-.fio{fill:none;stroke:rgba(23,32,51,.28);stroke-width:1.5}
-.rabo{fill:none;stroke:var(--ac2);stroke-width:3;stroke-linecap:round}
-.estrada{fill:none;stroke:#fffaf1;stroke-width:20;stroke-linecap:round;opacity:.85}
-.reflexo{fill:#fff;opacity:.45}
-.nuvem{fill:#fff;opacity:.94;animation:nuvem var(--d,30s) ease-in-out infinite alternate}
-@keyframes nuvem{to{transform:translateX(var(--x,44px))}}
-.raios{transform-origin:430px 170px;animation:gira 50s linear infinite}
-@keyframes gira{to{transform:rotate(360deg)}}
-.halo{fill:none;stroke:var(--ac2);stroke-width:2;transform-origin:430px 170px;animation:halo 3.6s ease-out infinite}
-@keyframes halo{from{transform:scale(1);opacity:.7}to{transform:scale(1.55);opacity:0}}
-.pipa{transform-origin:150px 268px;animation:pipa 5s ease-in-out infinite alternate}
-@keyframes pipa{from{transform:rotate(-6deg) translateY(-4px)}to{transform:rotate(5deg) translateY(6px)}}
-.balao{animation:balao 7s ease-in-out infinite alternate}.b2{animation-duration:9s;animation-delay:-3s}
-@keyframes balao{to{transform:translateY(-20px)}}
-.bandeira{transform-origin:301px 309px;animation:bandeira 2.2s ease-in-out infinite alternate}
-@keyframes bandeira{to{transform:skewY(-7deg) scaleX(.9)}}
-.passaros path{fill:none;stroke:color-mix(in srgb,var(--ac) 60%,#1d2433);stroke-width:2;stroke-linecap:round}
-.passaros>path{animation:voa 16s ease-in-out infinite alternate}
-@keyframes voa{to{transform:translate(42px,-16px)}}
-.flutua{position:absolute;z-index:2}
-.flutua>div{background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border:1px solid rgba(255,255,255,.95);border-radius:20px;box-shadow:0 30px 50px -28px rgba(23,32,51,.55);animation:boia 6s ease-in-out infinite}
-@keyframes boia{50%{transform:translateY(-10px)}}
-.c-nota{left:-6px;top:15%}.c-nota>div{padding:12px 18px;text-align:center}
-.c-nota b{display:block;font-family:Fraunces,serif;font-size:32px;line-height:1;font-weight:600}
-.c-nota .estrelas{font-size:11px;letter-spacing:1px;color:#f5b301}
-.c-nota span{font-size:12px;color:var(--tx2)}
-.c-mat{right:-6px;bottom:8%}.c-mat>div{display:flex;gap:12px;align-items:center;padding:13px 16px 13px 13px;max-width:236px;animation-delay:-3s}
-.c-mat b{display:block;font-size:15px;letter-spacing:-.01em;line-height:1.25}
-.c-mat span{display:block;font-size:12.5px;color:var(--tx2);line-height:1.35}
-.c-mat .ic{margin:0;width:44px;height:44px;border-radius:14px;flex:none}
-
-.fita-sec{overflow:hidden;padding:18px 0 26px;margin-top:-26px;position:relative;z-index:2}
-.fita{background:var(--ac);color:var(--actx);padding:16px 0;transform:rotate(-2deg);margin:0 -30px;box-shadow:0 22px 40px -26px color-mix(in srgb,var(--ac) 80%,#000);overflow:hidden}
-.fita .corre{align-items:center;font-family:Fraunces,serif;font-style:italic;font-size:clamp(20px,3vw,28px);font-weight:500;white-space:nowrap}
-.fita span{padding:0 22px}.fita i{font-style:normal;color:var(--ac2);font-size:.8em}
-
-.tit{max-width:700px;margin-bottom:42px}
-.olho{display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ac)}
-.olho:before{content:"";width:22px;height:2px;border-radius:2px;background:var(--ac2)}
-.tit h2{font-size:clamp(34px,6.4vw,60px);line-height:1.03;margin-top:12px}
+.tit{max-width:700px;margin-bottom:40px}
+.olho{display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--olho,var(--ac))}
+.tit h2{font-size:clamp(34px,6.6vw,58px);margin-top:12px;letter-spacing:-.02em}
 .tit p{color:var(--tx2);margin-top:14px;font-size:17px;max-width:34em}
-.pilha>div{position:sticky;top:calc(var(--hd) + 16px + var(--k) * 14px);padding-bottom:16px}
-.card{position:relative;overflow:hidden;background:var(--pp);border:1px solid var(--ln);border-radius:28px;padding:26px 24px 28px;min-height:232px;transform-origin:50% 0;box-shadow:0 30px 60px -42px rgba(23,32,51,.5)}
-.card:after{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--tx);opacity:calc(var(--t,0) * .14);pointer-events:none}
-.card:before{content:"";position:absolute;inset:0;background:radial-gradient(280px circle at var(--mx,50%) var(--my,0%),color-mix(in srgb,var(--ac2) 24%,transparent),transparent 70%);opacity:0;transition:opacity .4s;pointer-events:none}
-.card:hover:before{opacity:1}
-.card .num{position:absolute;right:22px;top:12px;font-family:Fraunces,serif;font-size:66px;font-weight:600;line-height:1;color:transparent;-webkit-text-stroke:1.5px color-mix(in srgb,var(--ac) 30%,transparent)}
-.ic{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;background:color-mix(in srgb,var(--ac) 12%,#fff);color:var(--ac);margin-bottom:22px}
-.ic2{background:color-mix(in srgb,var(--ac2) 26%,#fff);color:color-mix(in srgb,var(--ac2) 50%,#000)}
-.ic svg{width:28px;height:28px}
-.card h3{position:relative;font-size:21px;letter-spacing:-.015em;margin-bottom:6px;line-height:1.25}
-.card p{position:relative;color:var(--tx2);font-size:15.5px;max-width:26em}
-
-.painel-sec{padding:12px 0 84px}
-.painel{position:relative;overflow:hidden;isolation:isolate;border-radius:36px;padding:46px 26px;color:#fff;background:color-mix(in srgb,var(--ac) 32%,#0e1422)}
-.bolha{position:absolute;border-radius:50%;z-index:-1;animation:bolha 16s ease-in-out infinite alternate}
-.bolha.a{width:360px;height:360px;left:-90px;top:-130px;background:radial-gradient(closest-side,color-mix(in srgb,var(--ac) 85%,transparent),transparent)}
-.bolha.b{width:320px;height:320px;right:-100px;bottom:-140px;background:radial-gradient(closest-side,color-mix(in srgb,var(--ac2) 55%,transparent),transparent);animation-duration:21s}
-@keyframes bolha{to{transform:translate(70px,40px) scale(1.18)}}
-.fatos{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:30px 18px}
-.fatos li{border-top:1px solid rgba(255,255,255,.16);padding-top:16px}
-.fatos strong{display:block;font-family:Fraunces,serif;font-weight:600;font-size:clamp(30px,8vw,58px);line-height:1;color:var(--ac2);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.fatos span{display:block;margin-top:8px;font-size:14px;color:rgba(255,255,255,.74)}
-
-.galeria .fixo{padding:84px 0 40px}
-.js .galeria{height:calc(100vh + var(--n) * 36vh);height:calc(100svh + var(--n) * 36svh)}
-.js .galeria .fixo{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;padding:calc(var(--hd) + 8px) 0 92px;overflow:hidden}
-.galeria .tit{margin-bottom:22px}
-.galeria .tit p{font-size:15.5px}
-.trilho-caixa{overflow:hidden}
-html:not(.js) .trilho-caixa,.inteira .trilho-caixa{overflow-x:auto}
-.trilho{display:flex;gap:16px;padding:0 20px;width:max-content}
-.foto{position:relative;flex:none;height:min(42vh,470px);height:min(42svh,470px);aspect-ratio:4/5;border-radius:28px;overflow:hidden;background:color-mix(in srgb,var(--ac) 14%,var(--bg))}
-.foto .forma{position:absolute;inset:0;background:linear-gradient(160deg,color-mix(in srgb,var(--ac) 42%,transparent),transparent 70%)}
-.f1 .forma{background:linear-gradient(200deg,color-mix(in srgb,var(--ac2) 50%,transparent),transparent 65%)}
-.f2 .forma{background:repeating-linear-gradient(90deg,transparent 0 16%,rgba(255,255,255,.4) 16% 17%),linear-gradient(170deg,color-mix(in srgb,var(--ac) 40%,transparent),transparent)}
-.f3 .forma{background:radial-gradient(ellipse at 50% 115%,color-mix(in srgb,var(--ac) 55%,transparent) 0 46%,transparent 47%)}
-.f4 .forma{background:linear-gradient(135deg,color-mix(in srgb,var(--ac2) 50%,transparent),transparent 62%)}
-.f5 .forma{background:conic-gradient(from 200deg at 50% 60%,color-mix(in srgb,var(--ac) 34%,transparent),transparent 30%,color-mix(in srgb,var(--ac2) 40%,transparent) 60%,transparent 80%)}
-.forma i{position:absolute;border-radius:50%;animation:forma 9s ease-in-out infinite alternate}
-.forma i:first-child{width:46%;aspect-ratio:1;left:14%;top:18%;background:color-mix(in srgb,var(--ac2) 70%,transparent)}
-.forma i:last-child{width:30%;aspect-ratio:1;right:12%;top:40%;border:10px solid rgba(255,255,255,.55);animation-duration:12s}
-.f1 .forma i:first-child,.f4 .forma i:first-child{left:auto;right:10%;background:color-mix(in srgb,var(--ac) 55%,transparent)}
-.f3 .forma i:last-child{top:12%;left:14%;right:auto}
-@keyframes forma{to{transform:translate(14%,10%) scale(1.08)}}
-.foto .n{position:absolute;left:20px;top:14px;font-family:Fraunces,serif;font-weight:600;font-size:46px;line-height:1;color:rgba(255,255,255,.9)}
-.foto figcaption{position:absolute;left:14px;right:14px;bottom:14px;background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:16px;padding:12px 14px;font-weight:700;font-size:15px;line-height:1.3}
-.foto small{display:block;font-weight:500;font-size:12px;color:var(--tx2)}
-.gal-rodape{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:22px}
-.barrinha{flex:1;max-width:260px;height:4px;border-radius:4px;background:var(--ln);overflow:hidden}
-.barrinha i{display:block;height:100%;background:linear-gradient(90deg,var(--ac),var(--ac2));transform-origin:0 50%;transform:scaleX(var(--p,0))}
-.gal-rodape .btn{padding:12px 18px;font-size:14px}
-
-.mat{display:grid;gap:30px}
-.passos-box{position:relative;--p:1}
-.js .passos-box{--p:0}
-.passos{list-style:none;display:grid;gap:8px}
-.trilha{position:absolute;left:27px;top:34px;bottom:34px;width:3px;border-radius:3px;background:var(--ln);overflow:hidden}
-.trilha i{position:absolute;inset:0;background:linear-gradient(var(--ac),var(--ac2));transform-origin:50% 0;transform:scaleY(var(--p))}
-.passos li{position:relative;display:grid;grid-template-columns:56px 1fr;gap:18px;align-items:start;padding:14px 0}
-.passos .n{position:relative;z-index:1;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-family:Fraunces,serif;font-weight:600;font-size:22px;background:var(--pp);color:var(--tx2);border:2px solid var(--ln);transition:background .5s,color .5s,border-color .5s,box-shadow .5s,transform .5s var(--es)}
-.passos li.ativo .n,html:not(.js) .passos .n{background:var(--ac);color:var(--actx);border-color:var(--ac);box-shadow:0 0 0 8px color-mix(in srgb,var(--ac) 14%,transparent);transform:scale(1.05)}
-.passos b{display:block;font-size:19px;margin-top:5px;letter-spacing:-.01em}
-.passos span{color:var(--tx2);font-size:15.5px}
-.cx-mat{position:relative;overflow:hidden;isolation:isolate;border-radius:32px;padding:34px 28px;color:var(--actx);background:linear-gradient(150deg,var(--ac),color-mix(in srgb,var(--ac) 58%,#000))}
-.cx-mat:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.16) 50%,transparent 65%);transform:translateX(-100%);animation:brilha 6s var(--es) infinite 2s}
-.cx-mat:after{content:"";position:absolute;z-index:-1;width:220px;height:220px;border-radius:50%;right:-70px;top:-80px;background:color-mix(in srgb,var(--ac2) 75%,transparent)}
-.cx-mat h3{font-family:Fraunces,serif;font-weight:600;font-size:clamp(30px,4vw,40px);line-height:1.06;max-width:10em;letter-spacing:-.02em}
-.cx-mat p{opacity:.86;margin:12px 0 26px}
-
-.aval{display:grid;gap:22px}
-.nota-g{position:relative;overflow:hidden;background:var(--pp);border:1px solid var(--ln);border-radius:30px;padding:32px 28px}
-.nota-g b{display:block;font-family:Fraunces,serif;font-size:clamp(88px,18vw,132px);line-height:.88;font-weight:600;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
-.est{position:relative;display:inline-block;font-size:26px;letter-spacing:4px;color:var(--ln);margin:14px 0 6px;line-height:1}
-.est .cheia{position:absolute;left:0;top:0;width:0;overflow:hidden;white-space:nowrap;color:#f5b301;transition:width 1.8s var(--es) .4s}
-.on .est .cheia,html:not(.js) .est .cheia{width:var(--pc)}
-.nota-g p{color:var(--tx2)}
-.nota-g .btn{margin-top:20px}
-.citas{display:grid;gap:14px}
-blockquote{position:relative;background:var(--pp);border:1px solid var(--ln);border-radius:24px;padding:28px 24px 20px;font-family:Fraunces,serif;font-size:19px;line-height:1.45}
-blockquote .aspas{position:absolute;right:18px;top:-4px;font-size:86px;line-height:1;color:color-mix(in srgb,var(--ac2) 70%,transparent)}
-blockquote cite{display:block;margin-top:12px;font-family:Manrope,sans-serif;font-style:normal;font-size:12px;font-weight:600;color:var(--tx2)}
-
 .contato{display:grid;gap:26px}
 .info{display:grid;gap:12px}
-.item{display:flex;gap:14px;align-items:center;background:var(--bg);border:1px solid var(--ln);border-radius:20px;padding:16px 18px;transition:transform .35s var(--es),border-color .3s}
-a.item:hover{transform:translateX(4px);border-color:color-mix(in srgb,var(--ac) 35%,var(--ln))}
-.item .ic{margin:0;flex:none;width:46px;height:46px;border-radius:14px}
+.item{display:flex;gap:14px;align-items:center;background:var(--pp);border:1px solid var(--ln);border-radius:calc(var(--r) * .75);padding:16px 18px;transition:transform .35s var(--es)}
+a.item:hover{transform:translateX(4px)}
+.item .ic{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--icbg);color:var(--ictx)}
 .item .ic svg{width:22px;height:22px}
 .item small{display:block;color:var(--tx2);font-size:13px}
-.item b{font-size:15px;font-weight:600}
-.mapa{border-radius:26px;overflow:hidden;min-height:320px;background:var(--ln)}
+.item b{font-size:15px;font-weight:700}
+.mapa{border-radius:var(--r);overflow:hidden;min-height:320px;background:var(--ln)}
 .mapa iframe{display:block;width:100%;height:100%;min-height:320px;border:0}
-
-.fim{padding:84px 0 96px}
-.bloco{position:relative;overflow:hidden;isolation:isolate;border-radius:36px;padding:72px 24px;text-align:center;color:var(--actx);background:radial-gradient(circle at var(--mx,82%) var(--my,8%),color-mix(in srgb,var(--ac2) 55%,transparent),transparent 45%),linear-gradient(150deg,var(--ac),color-mix(in srgb,var(--ac) 58%,#000))}
-.bloco h2{font-size:clamp(36px,7vw,66px);line-height:1.02;margin:0 auto 14px;max-width:12em}
-.bloco p{opacity:.88;margin:0 auto 30px;max-width:28em}
-.bloco .btn{font-size:16px;padding:17px 30px}
-.baloes i{position:absolute;bottom:-100px;z-index:-1;width:46px;height:56px;border-radius:50% 50% 48% 52%/58% 58% 42% 42%;background:var(--ac2);opacity:.85;animation:sobe-b 13s linear infinite}
-.baloes i:after{content:"";position:absolute;left:50%;top:100%;width:1px;height:46px;background:rgba(255,255,255,.45)}
-.baloes i:nth-child(2){left:24%;width:32px;height:40px;background:#fff;opacity:.5;animation-duration:10s;animation-delay:-4s}
-.baloes i:nth-child(1){left:7%}
-.baloes i:nth-child(3){right:9%;animation-duration:15s;animation-delay:-8s}
-.baloes i:nth-child(4){right:27%;width:28px;height:35px;background:color-mix(in srgb,var(--ac2) 50%,#fff);animation-duration:11s;animation-delay:-2s}
-@keyframes sobe-b{to{transform:translateY(-720px) rotate(10deg)}}
-
-footer{border-top:1px solid var(--ln);padding:28px 0 120px;font-size:14px;color:var(--tx2)}
+.depo p{font-size:18px;line-height:1.5}
+.depo cite{display:block;margin-top:12px;font-style:normal;font-size:12px;font-weight:700;opacity:.7}
+footer{padding:28px 0 120px;font-size:14px;opacity:.8}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
-.barra{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;display:flex;background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid var(--ln);border-radius:22px;padding:8px;box-shadow:0 20px 44px -18px rgba(23,32,51,.55);transform:translateY(150%);transition:transform .55s var(--es)}
+.barra{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;display:flex;background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-radius:22px;padding:8px;box-shadow:0 20px 44px -18px rgba(0,0,0,.55);transform:translateY(150%);transition:transform .55s var(--es)}
 .barra.vis,html:not(.js) .barra{transform:none}
 .barra .btn{flex:1}
 .flut{display:none;position:fixed;right:24px;bottom:24px;z-index:50;width:64px;height:64px;border-radius:50%;background:var(--wa);color:#fff;place-items:center;box-shadow:0 14px 34px -8px rgba(0,0,0,.45)}
 .flut:before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--wa);animation:onda 2.4s ease-out infinite}
 @keyframes onda{to{transform:scale(1.6);opacity:0}}
 .flut svg{position:relative;width:32px;height:32px}
+.js .rv-l{transform:translate3d(-44px,0,0)}.js .rv-r{transform:translate3d(44px,0,0)}
 
 .prog{position:fixed;left:0;top:0;right:0;height:3px;z-index:60;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--ac),var(--ac2));pointer-events:none}
 .js .rv{opacity:0;transform:translate3d(0,34px,0);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1),clip-path 1.2s cubic-bezier(.7,0,.2,1);transition-delay:calc(var(--i,0) * 90ms)}
@@ -263,36 +106,184 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
   [data-pin]>*{position:relative!important;top:auto!important;height:auto!important}
 }
 
-@media(min-width:640px){
-  .nav .btn .x{display:inline}
-  .ctas .btn{flex:0 0 auto;padding:15px 26px}
-  .ctas .x{display:inline}
-  .pilha{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-  .pilha>div{position:static;padding:0}
-  .card{min-height:100%}
-  .fatos{grid-template-columns:repeat(4,1fr)}
-  .citas{grid-template-columns:repeat(1,1fr)}
-}
+@media(min-width:640px){.nav .btn .x{display:inline}}
 @media(min-width:960px){
   :root{--hd:76px}
   .links{display:flex}
-  .hero{padding:52px 0 120px}
-  .hgrid{grid-template-columns:1.12fr .88fr;gap:60px}
-  h1{font-size:clamp(56px,5.6vw,80px)}
-  .pad{padding:128px 0}
-  .pilha{grid-template-columns:repeat(4,1fr);gap:18px}
-  .painel{padding:70px 60px}
-  .mat{grid-template-columns:1.1fr .9fr;align-items:center;gap:64px}
-  .aval{grid-template-columns:.8fr 1.2fr;align-items:start;gap:28px}
+  .pad{padding:124px 0}
   .contato{grid-template-columns:1fr 1.1fr;align-items:stretch}
   .mapa iframe{min-height:420px}
-  .trilho{padding:0 max(20px,calc((100vw - 1180px) / 2))}
-  .foto{height:min(54vh,500px);height:min(54svh,500px)}
-  .js .galeria .fixo{padding-bottom:28px}
-  .galeria .tit p{font-size:17px}
-  .bloco{padding:110px 40px}
   .barra{display:none}.flut{display:grid}
   footer{padding-bottom:40px}
+}
+
+body{background-color:var(--bg);background-image:repeating-linear-gradient(180deg,transparent 0 33px,var(--ln) 33px 34px)}
+h1,h2,h3{font-weight:700}
+.mao{font-family:var(--fm);font-weight:700}
+.olho{font-family:var(--fm);font-size:24px;letter-spacing:0;text-transform:none;font-weight:700}
+.tit h2{font-size:clamp(34px,7vw,58px)}
+.tit h2 em,h1 em{font-style:normal}
+.tit h2 em{background:linear-gradient(transparent 58%,var(--am) 58% 90%,transparent 90%)}
+.logo img{border-radius:12px;--rlogo:12px}
+
+.hero{padding:26px 0 56px;overflow:hidden}
+.hero:before{content:"";position:absolute;top:0;bottom:0;left:max(14px,calc((100vw - 1180px) / 2 - 18px));width:2px;background:#ff9aa8;opacity:.7}
+.hgrid{position:relative;display:grid;gap:34px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:8px;background:var(--am);color:var(--nv);border-radius:12px;padding:6px 14px;font-weight:800;font-size:14px;transform:rotate(-2deg);box-shadow:3px 3px 0 var(--nv)}
+h1{font-size:clamp(40px,10vw,78px);line-height:1.04;margin:20px 0 16px}
+h1 em{background:linear-gradient(transparent 56%,var(--am) 56% 92%,transparent 92%) no-repeat 0 0/0% 100%;animation:marca .7s var(--es) forwards;animation-delay:calc(1s + var(--i,0) * 120ms)}
+@keyframes marca{to{background-size:100% 100%}}
+.lead{font-size:clamp(17px,2.3vw,20px);color:var(--tx2);max-width:31em}
+.recado{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-family:var(--fm);font-weight:700;font-size:28px;line-height:1.1;color:var(--ac);transform:rotate(-2deg)}
+.recado svg{width:54px;height:34px;flex:none}
+.recado path{stroke:var(--ac);stroke-dasharray:1;stroke-dashoffset:1;animation:risca 1s var(--es) forwards 1.8s}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.ctas .btn{flex:1 1 auto}
+.ctas .x{display:none}
+.btn{border-radius:16px}
+.b-wa{box-shadow:4px 4px 0 var(--nv)}
+.b-pa{background:#fff;color:var(--nv);border:2px solid var(--nv);box-shadow:4px 4px 0 var(--nv)}
+.btn:hover{box-shadow:6px 6px 0 var(--nv)}
+.prova{display:flex;align-items:center;gap:10px;margin-top:22px;font-size:14px;color:var(--tx2)}
+.prova b{color:var(--nv)}
+.estrelas{color:#f5b301;letter-spacing:2px}
+
+.colagem{position:relative;height:clamp(340px,92vw,560px);max-width:520px;margin-inline:auto;width:100%}
+.rabiscos{position:absolute;inset:0;width:100%;height:100%}
+.rabiscos path,.rabiscos circle{stroke-dasharray:1;stroke-dashoffset:1;animation:risca 1.4s var(--es) forwards;animation-delay:calc(.6s + var(--i,0) * 220ms)}
+.rabiscos g path,.rabiscos g circle{animation-delay:1.04s}
+@keyframes risca{to{stroke-dashoffset:0}}
+.r-az{stroke:var(--ac)}.r-am{stroke:#f2c500}.r-ver{stroke:#ff6b6b}
+.foto-p{position:absolute;background:#fff;padding:10px 10px 34px;box-shadow:0 18px 34px -16px rgba(8,24,72,.45);transform:rotate(var(--rot))}
+.foto-p img{display:block;width:100%;height:auto}
+.foto-p figcaption{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-family:var(--fm);font-size:20px;font-weight:700;color:var(--nv)}
+.fp-logo{left:2%;top:8%;width:44%;--rot:-7deg;z-index:2}
+.fp-cartaz{right:2%;top:2%;width:46%;--rot:5deg;padding-bottom:10px}
+.fp-cartaz img{aspect-ratio:9/16;object-fit:cover}
+.fita-a{position:absolute;left:50%;top:-12px;width:84px;height:24px;margin-left:-42px;background:color-mix(in srgb,var(--am) 70%,transparent);transform:rotate(-4deg);box-shadow:0 1px 2px rgba(0,0,0,.08);z-index:1}
+.foto-p .fita-a{background:rgba(184,232,248,.85)}
+.adesivo{position:absolute;left:6%;bottom:2%;width:clamp(120px,32vw,160px);aspect-ratio:1;z-index:3}
+.adesivo .roda{position:absolute;inset:0;width:100%;height:100%;animation:gira 22s linear infinite}
+.adesivo .roda text{font-family:var(--fb);font-weight:800;font-size:11.5px;letter-spacing:1.6px;fill:var(--nv);text-transform:uppercase}
+.adesivo .meio{position:absolute;inset:18%;border-radius:50%;background:var(--am);display:grid;place-items:center;align-content:center;text-align:center;box-shadow:inset 0 0 0 3px var(--nv)}
+.adesivo .meio b{font-family:var(--fd);font-size:clamp(34px,9vw,46px);line-height:.9;color:var(--nv)}
+.adesivo .meio span{font-family:var(--fm);font-size:19px;line-height:1;color:var(--nv)}
+.adesivo:before{content:"";position:absolute;inset:0;border-radius:50%;background:#fff;box-shadow:0 14px 28px -14px rgba(8,24,72,.5)}
+@keyframes gira{to{transform:rotate(360deg)}}
+.lapis{position:absolute;right:0;bottom:6%;width:58%;transform:rotate(-14deg);z-index:3;animation:escreve 3s ease-in-out infinite alternate;filter:drop-shadow(0 10px 10px rgba(8,24,72,.25))}
+@keyframes escreve{to{transform:rotate(-10deg) translate(-12px,6px)}}
+
+.folha{position:relative;background:#fff;border-radius:var(--r);padding:30px 24px 30px 34px;box-shadow:0 26px 50px -36px rgba(8,24,72,.45);border:1px solid var(--ln)}
+.folha:before{content:"";position:absolute;left:18px;top:0;bottom:0;width:2px;background:#ff9aa8;opacity:.6}
+.lista{list-style:none;display:grid;gap:22px}
+.lista li{display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:start}
+.check{width:40px;height:40px;stroke:var(--ac)}
+.lista li:nth-child(2n) .check{stroke:#ff6b6b}
+.lista li:nth-child(3n) .check{stroke:#5cc98a}
+.lista b{display:block;font-family:var(--fd);font-weight:600;font-size:22px;line-height:1.2}
+.lista span{color:var(--tx2)}
+.sobre{display:grid;gap:30px}
+
+.turmas-sec{overflow:hidden}
+.gizes{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 20px 24px;margin:0 -20px;scrollbar-width:none}
+.gizes::-webkit-scrollbar{display:none}
+.giz{flex:none;scroll-snap-align:start;position:relative;width:min(72vw,280px);height:96px;margin-left:36px;border-radius:0 18px 18px 0;background:var(--g);display:flex;align-items:center;padding:0 22px 0 28px;box-shadow:inset 0 -10px 0 rgba(0,0,0,.1),inset 0 10px 0 rgba(255,255,255,.25)}
+.giz:before{content:"";position:absolute;right:100%;top:0;width:36px;height:100%;background:var(--g);clip-path:polygon(100% 0,100% 100%,0 58%,0 42%);filter:brightness(.92)}
+.giz:after{content:"";position:absolute;left:10px;top:0;bottom:0;width:8px;background:rgba(255,255,255,.35)}
+.giz span{font-family:var(--fd);font-weight:700;font-size:26px;color:var(--nv)}
+.nota-turma{font-family:var(--fm);font-size:28px;font-weight:700;color:#ff6b6b;transform:rotate(-1.5deg);display:inline-block;margin-top:8px}
+
+.onda{position:relative;background:var(--ac);color:#fff;padding:62px 0}
+.onda:before,.onda:after{content:"";position:absolute;left:0;right:0;height:22px;background:radial-gradient(circle at 12px -4px,transparent 15px,var(--ac) 16px) 0 0/24px 22px repeat-x}
+.onda:before{top:-21px;transform:scaleY(-1)}
+.onda:after{bottom:-21px}
+.fatos{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:26px 18px}
+.fatos strong{display:block;font-family:var(--fd);font-weight:700;font-size:clamp(40px,10vw,66px);line-height:1;color:var(--am);text-shadow:3px 3px 0 var(--nv);font-variant-numeric:tabular-nums}
+.fatos span{display:block;margin-top:6px;font-family:var(--fm);font-size:24px;line-height:1.1}
+
+.momentos{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:26px 20px 30px;margin:0 -20px;scrollbar-width:none;align-items:flex-start}
+.momentos::-webkit-scrollbar{display:none}
+.cola{position:relative;flex:none;scroll-snap-align:center;width:min(70vw,260px);background:#fff;padding:12px 12px 16px;border-radius:6px;box-shadow:0 20px 34px -20px rgba(8,24,72,.45);transform:rotate(var(--rot));transition:transform .5s var(--es)}
+.js .cola.rv{transform:rotate(var(--rot)) scale(.9)}
+.js .cola.rv.on{transform:rotate(var(--rot))}
+.cola:hover,.js .cola.rv.on:hover{transform:rotate(0) scale(1.03)}
+.cola img{width:100%;aspect-ratio:5/7;object-fit:cover;border-radius:3px}
+.cola-ic{aspect-ratio:5/7;border-radius:3px;display:grid;place-items:center;background:color-mix(in srgb,var(--g) 30%,#fff);color:var(--nv);background-image:radial-gradient(color-mix(in srgb,var(--g) 55%,transparent) 1.5px,transparent 1.5px);background-size:16px 16px}
+.cola-ic svg{width:44%;height:auto;stroke-width:1.4}
+.cola figcaption{padding:12px 4px 0}
+.cola b{display:block;font-family:var(--fd);font-weight:700;font-size:20px;line-height:1.2}
+.cola span{display:block;font-family:var(--fm);font-weight:700;font-size:22px;line-height:1.1;color:var(--tx2);margin-top:4px}
+
+.aval{display:grid;gap:24px}
+.nota-g{position:relative;text-align:center;padding:10px 0}
+.nota-g .circ{position:relative;display:inline-block;padding:18px 34px}
+.nota-g .circ svg{position:absolute;inset:-6px -14px;width:calc(100% + 28px);height:calc(100% + 12px);overflow:visible}
+.nota-g .circ path{fill:none;stroke:#ff6b6b;stroke-width:4;stroke-linecap:round}
+.nota-g b{display:block;font-family:var(--fd);font-weight:700;font-size:clamp(96px,22vw,150px);line-height:.85;font-variant-numeric:tabular-nums}
+.est{position:relative;display:inline-block;font-size:28px;letter-spacing:4px;color:#e4dcc6;margin:14px 0 6px;line-height:1}
+.est .cheia{position:absolute;left:0;top:0;width:0;overflow:hidden;white-space:nowrap;color:#f5b301;transition:width 1.8s var(--es) .4s}
+.on .est .cheia,html:not(.js) .est .cheia{width:var(--pc)}
+.nota-g p{color:var(--tx2)}
+.nota-g .btn{margin-top:16px}
+.postits{display:grid;gap:22px;padding:8px 6px}
+.postit{position:relative;background:var(--pc);padding:26px 22px 18px;border-radius:2px 2px 18px 2px;box-shadow:0 18px 26px -18px rgba(8,24,72,.5);transform:rotate(var(--rot))}
+.js .postit.rv{transform:rotate(var(--rot)) scale(.9)}
+.js .postit.rv.on{transform:rotate(var(--rot))}
+.postit:before{content:"";position:absolute;left:50%;top:-10px;width:70px;height:22px;margin-left:-35px;background:rgba(255,255,255,.6);transform:rotate(3deg)}
+.postit p{font-family:var(--fm);font-weight:700;font-size:27px;line-height:1.12;color:var(--nv)}
+.postit cite{display:block;margin-top:10px;font-style:normal;font-size:12px;font-weight:800;color:var(--tx2)}
+
+.mat{display:grid;gap:30px}
+.caminho{position:relative;--p:1}
+.js .caminho{--p:0}
+.caminho svg.trilha{position:absolute;left:4px;top:10px;width:56px;height:calc(100% - 20px);overflow:visible}
+.caminho .trilha path{fill:none;stroke-width:4;stroke-linecap:round}
+.caminho .t-fundo{stroke:var(--ln);stroke-dasharray:3 9}
+.caminho .t-cheio{stroke:var(--ac);stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--p))}
+.passos{list-style:none;display:grid;gap:12px}
+.passos li{position:relative;display:grid;grid-template-columns:64px 1fr;gap:16px;align-items:start;padding:12px 0}
+.passos .n{position:relative;z-index:1;width:60px;height:60px;border-radius:50% 46% 52% 48%/48% 52% 46% 50%;display:grid;place-items:center;font-family:var(--fd);font-weight:700;font-size:26px;background:#fff;border:3px solid var(--nv);color:var(--nv);transition:background .5s,transform .5s var(--es)}
+.passos li.ativo .n,html:not(.js) .passos .n{background:var(--am);transform:rotate(-6deg) scale(1.06)}
+.passos b{display:block;font-family:var(--fd);font-weight:600;font-size:22px;margin-top:4px}
+.passos span{color:var(--tx2)}
+.cx-mat{position:relative;background:var(--am);border-radius:var(--r);padding:30px 26px;border:3px solid var(--nv);box-shadow:8px 8px 0 var(--nv)}
+.cx-mat h3{font-size:clamp(30px,4vw,40px);line-height:1.05}
+.cx-mat p{margin:10px 0 22px;color:var(--nv)}
+.cx-mat .mao{display:block;font-size:30px;color:var(--nv);margin-top:14px;transform:rotate(-2deg)}
+
+.contato-sec h2 em{background:linear-gradient(transparent 58%,var(--am) 58% 90%,transparent 90%)}
+.item{background:#fff}
+
+.fim{padding:70px 0 100px}
+.bloco{position:relative;overflow:hidden;text-align:center;background:var(--nv);color:#fff;border-radius:28px;padding:70px 24px}
+.bloco h2{font-size:clamp(36px,7.4vw,66px);line-height:1.04;max-width:12em;margin:0 auto 12px}
+.bloco h2 em{font-style:normal;color:var(--am)}
+.bloco .mao{display:block;font-size:30px;color:var(--azc);margin-bottom:28px}
+.bloco .btn{font-size:16px;padding:17px 30px;box-shadow:4px 4px 0 var(--am)}
+.bloco .rabiscos{opacity:.35}
+footer{border-top:2px dashed var(--ln)}
+
+@media(min-width:640px){
+  .ctas .btn{flex:0 0 auto}
+  .ctas .x{display:inline}
+  .fatos{grid-template-columns:repeat(4,1fr)}
+  .postits{grid-template-columns:repeat(2,1fr)}
+}
+@media(min-width:960px){
+  .hero{padding:56px 0 100px}
+  .hgrid{grid-template-columns:1.05fr .95fr;gap:50px}
+  h1{font-size:clamp(50px,4.8vw,70px)}
+  .colagem{height:580px}
+  .sobre{grid-template-columns:.9fr 1.1fr;align-items:center;gap:60px}
+  .gizes{display:grid;grid-template-columns:repeat(4,1fr);overflow:visible;margin:0;padding:10px 0 24px 36px;gap:52px}
+  .giz{width:auto;margin-left:0}
+  .momentos{display:block;columns:3;column-gap:40px;overflow:visible;margin:0;padding:20px 10px}
+  .cola{display:block;width:100%;break-inside:avoid;margin-bottom:40px}
+  .cola-ic{aspect-ratio:4/3}
+  .aval{grid-template-columns:.7fr 1.3fr;align-items:center}
+  .postits{grid-template-columns:repeat(3,1fr)}
+  .mat{grid-template-columns:1.1fr .9fr;gap:64px;align-items:center}
+  .bloco{padding:110px 40px}
 }
 </style>
 </head>
@@ -300,80 +291,83 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 <div class="prog" aria-hidden="true"></div>
 <div class="demo">Protótipo demonstrativo feito para apresentação à Escola Infantil Risque &amp; Rabisque. Não é o site oficial; textos e fotos são exemplos.</div>
 <header><div class="wrap nav">
-  <a class="logo" href="#topo"><span class="marca" style="font-size:13px">R&amp;R</span>Risque &amp; Rabisque</a>
-  <nav class="links"><a href="#servicos">A escola</a><a href="#escola">Fotos</a><a href="#matricula">Matrícula</a><a href="#contato">Contato</a></nav>
+  <a class="logo" href="#topo"><img src="img/logo.jpg" alt="Logo da Risque &amp; Rabisque" width="44" height="44"><span>Risque &amp; Rabisque</span></a>
+  <nav class="links"><a href="#servicos">A escola</a><a href="#momentos">Momentos</a><a href="#matricula">Matrícula</a><a href="#contato">Contato</a></nav>
   <a class="btn b-wa" href="https://wa.me/5512991785455?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Risque%20%26%20Rabisque%20e%20gostaria%20de%20agendar%20uma%20visita." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.48.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.04 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.57.93.95-3.48-.22-.36a9.42 9.42 0 0 1-1.44-5.03c0-5.2 4.24-9.43 9.44-9.43a9.4 9.4 0 0 1 9.43 9.44c0 5.2-4.23 9.44-9.44 9.44zm8.03-17.47A11.3 11.3 0 0 0 12.04.7C5.78.7.68 5.8.68 12.05c0 2 .52 3.96 1.52 5.68L.58 23.7l6.1-1.6a11.33 11.33 0 0 0 5.36 1.37h.01c6.26 0 11.36-5.1 11.36-11.36 0-3.03-1.18-5.88-3.33-8.03z"/></svg><span>Agendar<span class="x"> visita</span></span></a>
 </div></header>
 
 <main id="topo">
-<section class="hero" data-cena>
-  <div class="fundo" aria-hidden="true" data-par=".12"></div>
+<section class="hero">
   <div class="wrap hgrid">
     <div>
-      <span class="pill entra" style="--i:0"><i></i>Matrículas 2027 abertas</span>
+      <span class="chip entra" style="--i:0">✏️ Matrículas abertas 2027</span>
       <h1><span class="pl"><span style="--i:0">Acolhimento,</span></span> <span class="pl"><span style="--i:1">segurança</span></span> <span class="pl"><span style="--i:2">e</span></span> <span class="pl"><span style="--i:3">aprendizado</span></span> <span class="pl"><span style="--i:4">no</span></span> <span class="pl"><span style="--i:5"><em>coração</em></span></span> <span class="pl"><span style="--i:6"><em>do</em></span></span> <span class="pl"><span style="--i:7"><em>Bonfim</em>.</span></span></h1>
-      <p class="lead entra" style="--i:2">Do Berçário ao Jardim II, no período da tarde, num ambiente familiar onde cada criança brinca, cria e se desenvolve com carinho.</p>
-      <div class="ctas entra" style="--i:3">
+      <p class="lead entra" style="--i:2">Educação infantil do Berçário ao Jardim II, no período da tarde, no Parque Senhor do Bonfim, em Taubaté.</p>
+      <p class="recado entra" style="--i:3"><svg viewBox="0 0 54 34" aria-hidden="true" fill="none" stroke-width="3" stroke-linecap="round"><path pathLength="1" d="M4 6c10 18 26 22 44 16M40 14l8 8-10 6"/></svg>Do Berçário ao Jardim II, à tarde!</p>
+      <div class="ctas entra" style="--i:4">
         <a class="btn b-wa" href="https://wa.me/5512991785455?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Risque%20%26%20Rabisque%20e%20gostaria%20de%20agendar%20uma%20visita." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.48.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.04 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.57.93.95-3.48-.22-.36a9.42 9.42 0 0 1-1.44-5.03c0-5.2 4.24-9.43 9.44-9.43a9.4 9.4 0 0 1 9.43 9.44c0 5.2-4.23 9.44-9.44 9.44zm8.03-17.47A11.3 11.3 0 0 0 12.04.7C5.78.7.68 5.8.68 12.05c0 2 .52 3.96 1.52 5.68L.58 23.7l6.1-1.6a11.33 11.33 0 0 0 5.36 1.37h.01c6.26 0 11.36-5.1 11.36-11.36 0-3.03-1.18-5.88-3.33-8.03z"/></svg><span>Agendar<span class="x">&nbsp;uma</span>&nbsp;visita</span></a>
-        <a class="btn b-gh" href="#servicos"><span>Conhecer<span class="x">&nbsp;a escola</span></span></a>
+        <a class="btn b-pa" href="#servicos"><span>Conhecer<span class="x">&nbsp;a escola</span></span></a>
       </div>
-      <div class="prova entra" style="--i:4"><span class="estrelas">★★★★★</span><span><b>4,8</b> no Google · 18 avaliações</span></div>
+      <div class="prova entra" style="--i:5"><span class="estrelas">★★★★★</span><span><b>4,8</b> no Google · 18 avaliações</span></div>
     </div>
-    <div class="entra" style="--i:1"><div class="portal" data-inclina aria-hidden="true">
-      <div class="janela" data-cena><svg viewBox="0 0 600 650" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-<g data-par=".06"><g class="raios s-ac2"><rect x="426" y="88" width="8" height="22" rx="4" transform="rotate(0 430 170)"/><rect x="426" y="88" width="8" height="22" rx="4" transform="rotate(30 430 170)"/><rect x="426" y="88" width="8" height="22" rx="4" transform="rotate(60 430 170)"/><rect x="426" y="88" width="8" height="22" rx="4" transform="rotate(90 430 170)"/><rect x="426" y="88" width="8" height="22" rx="4" transform="rotate(120 430 170)"/><rect x="426" y="88" width="8" height="22" rx="4" transform="rotate(150 430 170)"/><rect x="426" y="88" width="8" height="22" rx="4" transform="rotate(180 430 170)"/><rect x="426" y="88" width="8" height="22" rx="4" transform="rotate(210 430 170)"/><rect x="426" y="88" width="8" height="22" rx="4" transform="rotate(240 430 170)"/><rect x="426" y="88" width="8" height="22" rx="4" transform="rotate(270 430 170)"/><rect x="426" y="88" width="8" height="22" rx="4" transform="rotate(300 430 170)"/><rect x="426" y="88" width="8" height="22" rx="4" transform="rotate(330 430 170)"/></g><circle cx="430" cy="170" r="58" class="s-ac2"/><circle cx="430" cy="170" r="58" class="halo"/></g>
-<g data-par=".04"><g class="nuvem" style="--d:26s"><ellipse cx="120" cy="250" rx="58" ry="21"/><ellipse cx="150" cy="236" rx="36" ry="26"/><ellipse cx="98" cy="241" rx="26" ry="18"/></g><g class="nuvem" style="--d:34s;--x:-46px"><ellipse cx="505" cy="292" rx="52" ry="18"/><ellipse cx="526" cy="280" rx="30" ry="22"/></g><g class="nuvem" style="--d:30s"><ellipse cx="292" cy="118" rx="42" ry="14"/><ellipse cx="312" cy="108" rx="24" ry="16"/></g></g>
-<g data-par=".05" class="passaros"><path d="M238 214q7-7 14 0q7-7 14 0"/><path d="M276 194q5-5 10 0q5-5 10 0"/></g>
-<g data-par=".03"><g class="balao"><path d="M512 356q-3 34 6 64" class="fio"/><ellipse cx="512" cy="332" rx="19" ry="24" class="s-ac2"/><ellipse cx="505" cy="324" rx="5" ry="8" class="reflexo"/></g><g class="balao b2"><path d="M552 380q4 30-3 58" class="fio"/><ellipse cx="552" cy="360" rx="15" ry="19" class="s-ac"/><ellipse cx="547" cy="354" rx="4" ry="6" class="reflexo"/></g></g>
-<g data-par=".02"><g class="pipa"><path d="M150 262Q92 450 30 660" class="fio"/><path d="M150 166L186 214L150 268L114 214Z" class="s-ac"/><path d="M150 166V268M114 214H186" class="vareta"/><path d="M150 268C138 298 168 316 150 346S136 388 156 410" class="rabo"/><circle cx="152" cy="304" r="5" class="s-ac2"/><circle cx="148" cy="348" r="5" class="s-ac2"/><circle cx="154" cy="392" r="5" class="s-ac2"/></g></g>
-<g data-par=".02"><path d="M-60 430C60 380 180 392 290 420S520 368 680 400V900H-60Z" class="m1"/><g transform="translate(64 404) scale(0.75)"><rect x="-3.5" y="-28" width="7" height="32" rx="3.5" class="tronco"/><circle cx="0" cy="-44" r="24" class="copa"/><circle cx="-11" cy="-36" r="13" class="copa2"/></g><g transform="translate(548 386) scale(0.85)"><rect x="-3.5" y="-28" width="7" height="32" rx="3.5" class="tronco"/><circle cx="0" cy="-44" r="24" class="copa"/><circle cx="-11" cy="-36" r="13" class="copa2"/></g></g>
-<g><path d="M-60 510C90 470 210 486 320 500S560 452 680 478V900H-60Z" class="m2"/><path d="M300 506C296 540 336 560 318 600" class="estrada"/>
-<g class="predio"><rect x="222" y="404" width="156" height="100" rx="8" class="s-cl"/><path d="M206 412L300 342L394 412Z" class="s-ac"/><rect x="212" y="404" width="176" height="11" rx="5.5" class="beiral"/><circle cx="300" cy="384" r="14" class="s-cl"/><circle cx="300" cy="384" r="7" class="s-ac2"/><rect x="240" y="430" width="30" height="28" rx="6" class="jan"/><rect x="330" y="430" width="30" height="28" rx="6" class="jan"/><path d="M283 504V472a17 17 0 0 1 34 0V504Z" class="s-ac2"/><path d="M300 342V298" class="mastro"/><path d="M301 300q12-6 24 0t24 0v18q-12 6-24 0t-24 0z" class="bandeira s-ac2"/></g>
-<g transform="translate(452 478) scale(1.05)"><rect x="-3.5" y="-28" width="7" height="32" rx="3.5" class="tronco"/><circle cx="0" cy="-44" r="24" class="copa"/><circle cx="-11" cy="-36" r="13" class="copa2"/></g><g transform="translate(500 472) scale(0.8)"><rect x="-3.5" y="-28" width="7" height="32" rx="3.5" class="tronco"/><circle cx="0" cy="-44" r="24" class="copa"/><circle cx="-11" cy="-36" r="13" class="copa2"/></g><g transform="translate(140 494) scale(0.95)"><rect x="-3.5" y="-28" width="7" height="32" rx="3.5" class="tronco"/><circle cx="0" cy="-44" r="24" class="copa"/><circle cx="-11" cy="-36" r="13" class="copa2"/></g></g>
-<g data-par="-.035"><path d="M-60 590C110 548 250 606 380 586S570 548 680 572V900H-60Z" class="m3"/><circle cx="60" cy="606" r="6" class="s-ac2"/><circle cx="110" cy="600" r="4.5" class="s-cl"/><circle cx="170" cy="612" r="4.5" class="s-ac2"/><circle cx="250" cy="622" r="6" class="s-cl"/><circle cx="352" cy="616" r="4.5" class="s-ac2"/><circle cx="420" cy="606" r="4.5" class="s-cl"/><circle cx="470" cy="597" r="6" class="s-ac2"/><circle cx="540" cy="590" r="4.5" class="s-cl"/><circle cx="588" cy="592" r="4.5" class="s-ac2"/></g>
-</svg></div>
-      <div class="flutua c-nota" data-par="-.08"><div><b>4,8</b><span class="estrelas">★★★★★</span><br><span>no Google</span></div></div>
-      <div class="flutua c-mat" data-par="-.05"><div><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><div><b>Matrículas 2027</b><span>Agende uma visita pelo WhatsApp</span></div></div></div>
-    </div></div>
+    <div class="colagem entra" style="--i:1" aria-hidden="true">
+      <svg class="rabiscos" viewBox="0 0 400 420" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path pathLength="1" style="--i:0" class="r-az" stroke-width="5" d="M38 70l12 26 28 3-21 19 6 28-25-14-25 14 6-28-21-19 28-3z"/>
+<path pathLength="1" style="--i:1" class="r-am" stroke-width="5" d="M352 40c-16-6-30 8-24 22s28 12 30-4-18-28-36-20-24 34-6 46 44 6 46-18"/>
+<g style="--i:2" class="r-ver"><circle pathLength="1" cx="350" cy="330" r="22" stroke-width="5"/><path pathLength="1" stroke-width="5" d="M350 290v-14M350 384v-14M310 330h-14M404 330h-14M322 302l-10-10M388 368l-10-10M378 302l10-10M312 368l10-10"/></g>
+<path pathLength="1" style="--i:3" class="r-ver" stroke-width="5" d="M54 360c-14-16 6-34 18-20 12-14 32 4 18 20l-18 20z"/>
+<path pathLength="1" style="--i:4" class="r-az" stroke-width="4" d="M150 404c20-12 40 12 60 0s40 12 60 0 40 12 60 0"/>
+</svg>
+      <figure class="foto-p fp-cartaz"><span class="fita-a"></span><img src="img/matriculas-abertas.jpg" alt="" width="360" height="640"></figure>
+      <figure class="foto-p fp-logo"><span class="fita-a"></span><img src="img/logo.jpg" alt="" width="150" height="150"><figcaption>Risque &amp; Rabisque</figcaption></figure>
+      <div class="adesivo"><svg class="roda" viewBox="0 0 160 160"><defs><path id="circ" d="M80 80m-64 0a64 64 0 1 1 128 0a64 64 0 1 1-128 0"/></defs><text><textPath href="#circ" textLength="396" lengthAdjust="spacing">Mais de 25 anos de tradição ✦</textPath></text></svg><div class="meio"><b>25+</b><span>anos</span></div></div>
+      <svg class="lapis" viewBox="0 0 260 44" aria-hidden="true"><path d="M30 6h190v32H30z" fill="#ffd21f"/><path d="M30 6h190v10H30z" fill="#ffe56b"/><path d="M220 6h18v32h-18z" fill="#c8ccd6"/><path d="M238 6h14a8 8 0 0 1 8 8v16a8 8 0 0 1-8 8h-14z" fill="#ff8fa3"/><path d="M30 6L2 22l28 16z" fill="#f3c99b"/><path d="M12 16.3L2 22l10 5.7z" fill="#081848"/><path d="M30 27h190" stroke="#e6b800" stroke-width="2"/></svg>
+    </div>
   </div>
 </section>
 
-<div class="fita-sec" aria-hidden="true"><div class="fita"><div class="corre"><span>Matrículas 2027 abertas</span><i>✦</i><span>Do Berçário ao Jardim II</span><i>✦</i><span>Período da tarde</span><i>✦</i><span>Ambiente familiar</span><i>✦</i><span>Rotina viva</span><i>✦</i><span>4,8 no Google</span><i>✦</i><span>Parque Senhor do Bonfim</span><i>✦</i><span>Matrículas 2027 abertas</span><i>✦</i><span>Do Berçário ao Jardim II</span><i>✦</i><span>Período da tarde</span><i>✦</i><span>Ambiente familiar</span><i>✦</i><span>Rotina viva</span><i>✦</i><span>4,8 no Google</span><i>✦</i><span>Parque Senhor do Bonfim</span><i>✦</i></div></div></div>
-
-<section id="servicos" class="pad"><div class="wrap">
-  <div class="tit rv"><span class="olho">A escola</span><h2>Do Berçário ao <em>Jardim II</em></h2><p>Educação infantil no período da tarde, num ambiente familiar.</p></div>
-  <div class="pilha" data-pilha><div class="rv" style="--k:0;--i:0"><article class="card" data-luz><span class="num">01</span><div class="ic "><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="desenha"><circle pathLength="1" cx="12" cy="8" r="4"/><path pathLength="1" d="M5 21a7 7 0 0 1 14 0"/><path pathLength="1" d="M10.5 8h.01M13.5 8h.01"/></svg></div><h3>Do Berçário ao Jardim II</h3><p>Toda a educação infantil na mesma escola.</p></article></div><div class="rv" style="--k:1;--i:1"><article class="card" data-luz><span class="num">02</span><div class="ic ic2"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="desenha"><circle pathLength="1" cx="12" cy="12" r="4"/><path pathLength="1" d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></div><h3>Período da tarde</h3><p>A escola funciona à tarde; não há período integral.</p></article></div><div class="rv" style="--k:2;--i:2"><article class="card" data-luz><span class="num">03</span><div class="ic "><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="desenha"><path pathLength="1" d="M3 11l9-7 9 7"/><path pathLength="1" d="M5 10v10h14V10"/><path pathLength="1" d="M10 20v-5h4v5"/></svg></div><h3>Ambiente familiar</h3><p>Acolhimento e segurança no coração do Bonfim.</p></article></div><div class="rv" style="--k:3;--i:3"><article class="card" data-luz><span class="num">04</span><div class="ic ic2"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="desenha"><ellipse pathLength="1" cx="12" cy="9" rx="5" ry="6"/><path pathLength="1" d="M12 15l-1 2h2zM12 17c0 2-2 2-2 4"/></svg></div><h3>Rotina viva</h3><p>Aulas, eventos e passeios ao longo do ano.</p></article></div></div>
+<section id="servicos" class="pad"><div class="wrap sobre">
+  <div class="tit rv"><span class="olho">A escola</span><h2>Pequenas mãos, grandes <em>imaginações</em></h2><p>Mais de 25 anos de educação infantil no Parque Senhor do Bonfim.</p></div>
+  <div class="folha rv"><ul class="lista"><li class="rv" style="--i:0"><svg class="check desenha" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M8 22l9 9L33 9"/></svg><div><b>Acolhimento e segurança</b><span>Para a família deixar a criança e seguir o dia com o coração em paz.</span></div></li><li class="rv" style="--i:1"><svg class="check desenha" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M8 22l9 9L33 9"/></svg><div><b>Aprendizado</b><span>Aprender brincando, do Berçário ao Jardim II.</span></div></li><li class="rv" style="--i:2"><svg class="check desenha" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M8 22l9 9L33 9"/></svg><div><b>Outras aulas, eventos e passeios</b><span>A rotina vai além da sala, com datas especiais ao longo do ano.</span></div></li><li class="rv" style="--i:3"><svg class="check desenha" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M8 22l9 9L33 9"/></svg><div><b>Só no período da tarde</b><span>A escola funciona à tarde e não trabalha com período integral.</span></div></li></ul></div>
 </div></section>
 
-<section class="painel-sec"><div class="wrap"><div class="painel rv rv-z"><span class="bolha a"></span><span class="bolha b"></span><ul class="fatos"><li class="rv" style="--i:0"><strong data-conta>4,8</strong><span>nota no Google</span></li><li class="rv" style="--i:1"><strong data-conta>18</strong><span>avaliações no Google</span></li><li class="rv" style="--i:2"><strong>Tarde</strong><span>período de aulas</span></li><li class="rv" style="--i:3"><strong>2027</strong><span>matrículas abertas</span></li></ul></div></div></section>
-
-<section id="escola" class="galeria" data-pin style="--n:6"><div class="fixo">
-  <div class="wrap tit rv"><span class="olho">Fotos</span><h2>Conheça o <em>nosso espaço</em></h2><p>Aqui entram as fotos da escola, das salas e das atividades, com autorização da escola e das famílias.</p></div>
-  <div class="trilho-caixa"><div class="trilho" data-trilho><figure class="foto f0"><div class="forma"><i></i><i></i></div><span class="n">01</span><figcaption>Nosso espaço<small>foto da escola</small></figcaption></figure><figure class="foto f1"><div class="forma"><i></i><i></i></div><span class="n">02</span><figcaption>Rotina<small>foto da escola</small></figcaption></figure><figure class="foto f2"><div class="forma"><i></i><i></i></div><span class="n">03</span><figcaption>Festa Junina<small>foto da escola</small></figcaption></figure><figure class="foto f3"><div class="forma"><i></i><i></i></div><span class="n">04</span><figcaption>Dia das Crianças<small>foto da escola</small></figcaption></figure><figure class="foto f4"><div class="forma"><i></i><i></i></div><span class="n">05</span><figcaption>Noite do Pijama<small>foto da escola</small></figcaption></figure><figure class="foto f5"><div class="forma"><i></i><i></i></div><span class="n">06</span><figcaption>Formatura<small>foto da escola</small></figcaption></figure></div></div>
-  <div class="wrap gal-rodape"><div class="barrinha" aria-hidden="true"><i></i></div><a class="btn b-gh" href="https://www.instagram.com/escolarisqueerabisque_/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Dia a dia no Instagram</a></div>
+<section class="turmas-sec pad" style="padding-top:0"><div class="wrap">
+  <div class="tit rv"><span class="olho">Turmas</span><h2>Do Berçário ao <em>Jardim II</em></h2></div>
+  <div class="gizes"><div class="giz rv rv-l" style="--i:0;--g:#ffd21f"><span>Berçário</span></div><div class="giz rv rv-l" style="--i:1;--g:#08a8e8"><span>Maternal</span></div><div class="giz rv rv-l" style="--i:2;--g:#ff6b6b"><span>Jardim I</span></div><div class="giz rv rv-l" style="--i:3;--g:#5cc98a"><span>Jardim II</span></div></div>
+  <span class="nota-turma rv">Todas as turmas no período da tarde.</span>
 </div></section>
 
-<section id="matricula" class="pad alt"><div class="wrap">
-  <div class="tit rv"><span class="olho">Matrícula</span><h2>Como garantir a <em>vaga</em></h2></div>
-  <div class="mat">
-    <div class="passos-box" data-linha><span class="trilha" aria-hidden="true"><i></i></span><ol class="passos">
-      <li class="rv" style="--i:0" data-passo><span class="n">1</span><div><b>Chame no WhatsApp</b><span>Conte a idade da criança e o período que procura.</span></div></li>
-      <li class="rv" style="--i:1" data-passo><span class="n">2</span><div><b>Visite a escola</b><span>Conheça o espaço, a rotina e quem vai cuidar do seu filho.</span></div></li>
-      <li class="rv" style="--i:2" data-passo><span class="n">3</span><div><b>Faça a matrícula</b><span>A secretaria explica os documentos e as condições.</span></div></li>
-    </ol></div>
-    <div class="cx-mat rv rv-z"><h3>Matrículas 2027</h3><p>Agende uma visita pelo WhatsApp</p><a class="btn b-cl" href="https://wa.me/5512991785455?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Risque%20%26%20Rabisque%20e%20gostaria%20de%20agendar%20uma%20visita." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.48.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.04 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.57.93.95-3.48-.22-.36a9.42 9.42 0 0 1-1.44-5.03c0-5.2 4.24-9.43 9.44-9.43a9.4 9.4 0 0 1 9.43 9.44c0 5.2-4.23 9.44-9.44 9.44zm8.03-17.47A11.3 11.3 0 0 0 12.04.7C5.78.7.68 5.8.68 12.05c0 2 .52 3.96 1.52 5.68L.58 23.7l6.1-1.6a11.33 11.33 0 0 0 5.36 1.37h.01c6.26 0 11.36-5.1 11.36-11.36 0-3.03-1.18-5.88-3.33-8.03z"/></svg>Agendar visita</a></div>
-  </div>
+<section class="onda"><div class="wrap"><ul class="fatos"><li class="rv" style="--i:0"><strong data-conta>4,8</strong><span>nota no Google</span></li><li class="rv" style="--i:1"><strong data-conta>18</strong><span>avaliações no Google</span></li><li class="rv" style="--i:2"><strong>25+</strong><span>anos de tradição</span></li><li class="rv" style="--i:3"><strong>Tarde</strong><span>período de aulas</span></li></ul></div></section>
+
+<section id="momentos" class="pad"><div class="wrap">
+  <div class="tit rv"><span class="olho">Momentos</span><h2>Um ano cheio de <em>momentos</em></h2><p>Eventos e datas especiais ao longo do ano.</p></div>
+  <div class="momentos"><figure class="cola cola-img rv rv-z" style="--i:0;--rot:-3deg"><span class="fita-a"></span><img src="img/natal-2026.jpg" alt="Cartaz da Risque &amp; Rabisque: Natal 2026" width="360" height="640" loading="lazy"><figcaption><b>Natal 2026</b><span>Com pequenas mãos e grandes imaginações</span></figcaption></figure><figure class="cola rv rv-z" style="--i:1;--rot:2.5deg;--g:#08a8e8"><span class="fita-a"></span><div class="cola-ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="desenha"><path pathLength="1" d="M6 8a6 6 0 0 1 12 0v12H6z"/><path pathLength="1" d="M9 4.5V3h6v1.5M9 13h6v4H9z"/></svg></div><figcaption><b>Dia da Mochila Maluca</b><span>A imaginação não tem limites</span></figcaption></figure><figure class="cola cola-img rv rv-z" style="--i:2;--rot:-3deg"><span class="fita-a"></span><img src="img/formatura-2026.jpg" alt="Cartaz da Risque &amp; Rabisque: Minha formatura 2026" width="360" height="640" loading="lazy"><figcaption><b>Minha formatura 2026</b></figcaption></figure><figure class="cola rv rv-z" style="--i:0;--rot:2.5deg;--g:#5cc98a"><span class="fita-a"></span><div class="cola-ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="desenha"><path pathLength="1" d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></div><figcaption><b>Noite do Pijama</b></figcaption></figure><figure class="cola rv rv-z" style="--i:1;--rot:-2.5deg;--g:#9b7bff"><span class="fita-a"></span><div class="cola-ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="desenha"><path pathLength="1" d="M12 3c2 3 5 5 5 9a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-8z"/><path pathLength="1" d="M4 21l16-3M4 18l16 3"/></svg></div><figcaption><b>Festa Junina</b></figcaption></figure><figure class="cola rv rv-z" style="--i:2;--rot:2.5deg;--g:#ff9f43"><span class="fita-a"></span><div class="cola-ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="desenha"><ellipse pathLength="1" cx="12" cy="9" rx="5" ry="6"/><path pathLength="1" d="M12 15l-1 2h2zM12 17c0 2-2 2-2 4"/></svg></div><figcaption><b>Dia das Crianças</b></figcaption></figure></div>
 </div></section>
 
-<section class="pad"><div class="wrap">
-  <div class="tit rv"><span class="olho">Avaliações</span><h2>O que as famílias <em>dizem</em></h2></div>
+<section id="avaliacoes" class="pad" style="padding-top:20px"><div class="wrap">
+  <div class="tit rv"><span class="olho">Avaliações no Google</span><h2>Recadinhos das <em>famílias</em></h2></div>
   <div class="aval">
-    <div class="nota-g rv" style="--pc:96%"><b data-conta>4,8</b><div class="est" aria-label="4,8 de 5 estrelas">★★★★★<span class="cheia" aria-hidden="true">★★★★★</span></div><p><b style="font:inherit;font-weight:700;color:var(--tx);display:inline">18 avaliações</b> no Google sobre a Risque &amp; Rabisque.</p><a class="btn b-gh" href="https://www.google.com/maps/search/?api=1&query=Escola%20Infantil%20Risque%20%26%20Rabisque%20Taubat%C3%A9" target="_blank" rel="noopener">Ler as avaliações</a></div>
-    
+    <div class="nota-g rv" style="--pc:96%"><span class="circ"><svg viewBox="0 0 200 140" preserveAspectRatio="none" aria-hidden="true" class="desenha"><path pathLength="1" d="M108 8C50 2 6 30 8 70s50 64 100 62 88-28 86-66S150 6 96 12"/></svg><b data-conta>4,8</b></span><br><div class="est" aria-label="4,8 de 5 estrelas">★★★★★<span class="cheia" aria-hidden="true">★★★★★</span></div><p>18 avaliações no Google.</p><a class="btn b-pa" href="https://www.google.com/maps/search/?api=1&query=Escola%20Infantil%20Risque%20%26%20Rabisque%20Taubat%C3%A9" target="_blank" rel="noopener">Ler todas no Google</a></div>
+    <div class="postits"><blockquote class="postit rv rv-z" style="--i:0;--rot:-2.5deg;--pc:#fff3a6"><p>…deixo ele na escola e vou trabalhar com o coração em paz.</p><cite>Avaliação no Google · há um mês</cite></blockquote><blockquote class="postit rv rv-z" style="--i:1;--rot:2deg;--pc:#cdeffd"><p>Melhor escolha que fizemos para minha neta, escola com profissionais capacitados e com muito amor para cuidar das crianças.</p><cite>Avaliação no Google · há 3 semanas</cite></blockquote><blockquote class="postit rv rv-z" style="--i:2;--rot:-1.5deg;--pc:#ffd9e0"><p>Tanto a estrutura da escola quanto as professoras são maravilhosas super recomendo a escola de olhos fechados</p><cite>Avaliação no Google · há 7 meses</cite></blockquote><blockquote class="postit rv rv-z" style="--i:0;--rot:3deg;--pc:#d9f5e3"><p>…ela desenvolveu muito, a timidez, a fala…</p><cite>Avaliação no Google · há 2 meses</cite></blockquote><blockquote class="postit rv rv-z" style="--i:1;--rot:-3deg;--pc:#fff3a6"><p>Minha primeira filha estudou aí e minha segunda filha estuda.</p><cite>Avaliação no Google · há um ano</cite></blockquote></div>
   </div>
 </div></section>
 
-<section id="contato" class="pad alt"><div class="wrap contato">
+<section id="matricula" class="pad"><div class="wrap">
+  <div class="tit rv"><span class="olho">Matrícula</span><h2>Três passos até a <em>vaga</em></h2></div>
+  <div class="mat">
+    <div class="caminho" data-linha>
+      <svg class="trilha" viewBox="0 0 56 300" preserveAspectRatio="none" aria-hidden="true"><path class="t-fundo" d="M30 0C6 50 54 100 30 150S6 250 30 300"/><path class="t-cheio" pathLength="1" d="M30 0C6 50 54 100 30 150S6 250 30 300"/></svg>
+      <ol class="passos">
+        <li class="rv" style="--i:0" data-passo><span class="n">1</span><div><b>Chame no WhatsApp</b><span>Conte a idade da criança e tire as primeiras dúvidas.</span></div></li>
+        <li class="rv" style="--i:1" data-passo><span class="n">2</span><div><b>Venha visitar</b><span>Conheça as salas, a rotina da tarde e as professoras.</span></div></li>
+        <li class="rv" style="--i:2" data-passo><span class="n">3</span><div><b>Faça a matrícula</b><span>A secretaria explica os documentos e as condições.</span></div></li>
+      </ol>
+    </div>
+    <div class="cx-mat rv rv-z"><h3>Matrículas abertas 2027</h3><p>Agende uma visita pelo WhatsApp e conheça a escola por dentro.</p><a class="btn b-wa" href="https://wa.me/5512991785455?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Risque%20%26%20Rabisque%20e%20gostaria%20de%20agendar%20uma%20visita." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.48.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.04 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.57.93.95-3.48-.22-.36a9.42 9.42 0 0 1-1.44-5.03c0-5.2 4.24-9.43 9.44-9.43a9.4 9.4 0 0 1 9.43 9.44c0 5.2-4.23 9.44-9.44 9.44zm8.03-17.47A11.3 11.3 0 0 0 12.04.7C5.78.7.68 5.8.68 12.05c0 2 .52 3.96 1.52 5.68L.58 23.7l6.1-1.6a11.33 11.33 0 0 0 5.36 1.37h.01c6.26 0 11.36-5.1 11.36-11.36 0-3.03-1.18-5.88-3.33-8.03z"/></svg>Agendar visita</a><span class="mao">Do Berçário ao Jardim II, à tarde!</span></div>
+  </div>
+</div></section>
+
+<section id="contato" class="pad contato-sec"><div class="wrap contato">
   <div>
     <div class="tit rv"><span class="olho">Contato</span><h2>Venha nos <em>visitar</em></h2><p>Parque Senhor do Bonfim, Taubaté.</p></div>
     <div class="info">
@@ -386,10 +380,16 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
   <div class="mapa rv rv-m"><iframe src="https://www.google.com/maps?q=R.%20Juvenal%20Ribeiro%20da%20Costa%2C%20278%20-%20Parque%20Sr.%20do%20Bonfim%2C%20Taubat%C3%A9%20-%20SP%2C%2012040-450&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa: Escola Infantil Risque &amp; Rabisque"></iframe></div>
 </div></section>
 
-<section class="fim"><div class="wrap"><div class="bloco rv rv-z" data-luz>
-  <div class="baloes" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-  <h2>Venha conhecer a Risque &amp; Rabisque</h2>
-  <p>Agende uma visita e tire suas dúvidas direto com a escola.</p>
+<section class="fim"><div class="wrap"><div class="bloco rv rv-z">
+  <svg class="rabiscos" viewBox="0 0 400 420" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path pathLength="1" style="--i:0" class="r-az" stroke-width="5" d="M38 70l12 26 28 3-21 19 6 28-25-14-25 14 6-28-21-19 28-3z"/>
+<path pathLength="1" style="--i:1" class="r-am" stroke-width="5" d="M352 40c-16-6-30 8-24 22s28 12 30-4-18-28-36-20-24 34-6 46 44 6 46-18"/>
+<g style="--i:2" class="r-ver"><circle pathLength="1" cx="350" cy="330" r="22" stroke-width="5"/><path pathLength="1" stroke-width="5" d="M350 290v-14M350 384v-14M310 330h-14M404 330h-14M322 302l-10-10M388 368l-10-10M378 302l10-10M312 368l10-10"/></g>
+<path pathLength="1" style="--i:3" class="r-ver" stroke-width="5" d="M54 360c-14-16 6-34 18-20 12-14 32 4 18 20l-18 20z"/>
+<path pathLength="1" style="--i:4" class="r-az" stroke-width="4" d="M150 404c20-12 40 12 60 0s40 12 60 0 40 12 60 0"/>
+</svg>
+  <h2>Venha conhecer a <em>Risque &amp; Rabisque</em></h2>
+  <span class="mao">Matrículas abertas 2027!</span>
   <a class="btn b-wa" href="https://wa.me/5512991785455?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Risque%20%26%20Rabisque%20e%20gostaria%20de%20agendar%20uma%20visita." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.48.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.04 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.57.93.95-3.48-.22-.36a9.42 9.42 0 0 1-1.44-5.03c0-5.2 4.24-9.43 9.44-9.43a9.4 9.4 0 0 1 9.43 9.44c0 5.2-4.23 9.44-9.44 9.44zm8.03-17.47A11.3 11.3 0 0 0 12.04.7C5.78.7.68 5.8.68 12.05c0 2 .52 3.96 1.52 5.68L.58 23.7l6.1-1.6a11.33 11.33 0 0 0 5.36 1.37h.01c6.26 0 11.36-5.1 11.36-11.36 0-3.03-1.18-5.88-3.33-8.03z"/></svg>Agendar pelo WhatsApp</a>
 </div></div></section>
 </main>
@@ -415,15 +415,24 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
     }
     requestAnimationFrame(passo);
   }
+  // O .rv-m começa recortado (clip-path) e o navegador o veria com área zero; por isso observa-se o pai dele.
+  var porPai = new Map();
   var ver = new IntersectionObserver(function (es) {
     es.forEach(function (e) {
       if (!e.isIntersecting) return;
-      e.target.classList.add('on');
+      var alvos = (porPai.get(e.target) || []).slice();
+      if (e.target.matches('.rv,[data-conta]') && !e.target.classList.contains('rv-m')) alvos.push(e.target);
       ver.unobserve(e.target);
-      if (e.target.hasAttribute('data-conta')) contar(e.target);
+      alvos.forEach(function (el) {
+        el.classList.add('on');
+        if (el.hasAttribute('data-conta')) contar(el);
+      });
     });
   }, { threshold: 0.14 });
-  todos('.rv,[data-conta]').forEach(function (el) { ver.observe(el); });
+  todos('.rv,[data-conta]').forEach(function (el) {
+    var pai = el.classList.contains('rv-m') && el.parentElement;
+    if (pai) { porPai.set(pai, (porPai.get(pai) || []).concat(el)); ver.observe(pai); } else ver.observe(el);
+  });
 
   var prog = d.querySelector('.prog'), topo = d.querySelector('header'), barra = d.querySelector('.barra');
   var camadas = todos('[data-par]'), pins = todos('[data-pin]'), linhas = todos('[data-linha]'), pilha = todos('[data-pilha] > *');
@@ -442,6 +451,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
       camadas.concat(todos('[data-trilho]'), pilha.map(function (el) { return el.firstElementChild || el; })).forEach(function (el) {
         el.style.transform = ''; el.style.removeProperty('--t');
       });
+      // Sem animação, linhas e trilhos aparecem completos e todos os passos acesos.
+      linhas.concat(pins).forEach(function (el) { el.style.setProperty('--p', '1'); });
+      todos('[data-passo]').forEach(function (p) { p.classList.add('ativo'); });
       return;
     }
     camadas.forEach(function (el) {
