@@ -10,5 +10,6 @@ Cada pasta vira um endereço em https://vufreire-rgb.github.io/eu/<pasta>/. Os a
 | [/inglass/](https://vufreire-rgb.github.io/eu/inglass/) | InGlass | esboço para apresentação (sai do ar se o cliente recusar) |
 | [/mb-vidros/](https://vufreire-rgb.github.io/eu/mb-vidros/) | MB Vidros | esboço para apresentação (sai do ar se o cliente recusar) |
 | [/pinho-vidros/](https://vufreire-rgb.github.io/eu/pinho-vidros/) | Pinho Vidros | esboço para apresentação (sai do ar se o cliente recusar) |
+| [/vidracaria-gumata/](https://vufreire-rgb.github.io/eu/vidracaria-gumata/) | Vidraçaria Gumata | esboço para apresentação (sai do ar se o cliente recusar) |
 | [/vidracaria-novo-mundo/](https://vufreire-rgb.github.io/eu/vidracaria-novo-mundo/) | Vidraçaria Novo Mundo | esboço para apresentação (sai do ar se o cliente recusar) |
 | [/vitral-vale/](https://vufreire-rgb.github.io/eu/vitral-vale/) | Vitral Vale | esboço para apresentação (sai do ar se o cliente recusar) |
