@@ -7,7 +7,6 @@ Cada pasta vira um endereço em https://vufreire-rgb.github.io/eu/<pasta>/. Os a
 | [/bassi-vidros/](https://vufreire-rgb.github.io/eu/bassi-vidros/) | Bassi Vidros | esboço para apresentação (sai do ar se o cliente recusar) |
 | [/franca-vidros/](https://vufreire-rgb.github.io/eu/franca-vidros/) | França Vidros | esboço para apresentação (sai do ar se o cliente recusar) |
 | [/harley-vidros/](https://vufreire-rgb.github.io/eu/harley-vidros/) | Harley Vidros e Box | esboço para apresentação (sai do ar se o cliente recusar) |
-| [/inglass/](https://vufreire-rgb.github.io/eu/inglass/) | InGlass | esboço para apresentação (sai do ar se o cliente recusar) |
 | [/mb-vidros/](https://vufreire-rgb.github.io/eu/mb-vidros/) | MB Vidros | esboço para apresentação (sai do ar se o cliente recusar) |
 | [/pinho-vidros/](https://vufreire-rgb.github.io/eu/pinho-vidros/) | Pinho Vidros | esboço para apresentação (sai do ar se o cliente recusar) |
 | [/smartbox-vidros/](https://vufreire-rgb.github.io/eu/smartbox-vidros/) | Smartbox Vidros Temperados | esboço para apresentação (sai do ar se o cliente recusar) |
