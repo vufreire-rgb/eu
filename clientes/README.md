@@ -8,6 +8,7 @@ Cada pasta vira um endereço em https://vufreire-rgb.github.io/eu/<pasta>/. Os a
 | [/bassi-vidros/](https://vufreire-rgb.github.io/eu/bassi-vidros/) | Bassi Vidros | esboço para apresentação (sai do ar se o cliente recusar) |
 | [/ceimas/](https://vufreire-rgb.github.io/eu/ceimas/) | Ceimas - Centro de Educação Infantil Martim de Sá | esboço para apresentação (sai do ar se o cliente recusar) |
 | [/colegio-morada/](https://vufreire-rgb.github.io/eu/colegio-morada/) | Colégio Morada | esboço para apresentação (sai do ar se o cliente recusar) |
+| [/florescer/](https://vufreire-rgb.github.io/eu/florescer/) | Centro Educacional Florescer | esboço para apresentação (sai do ar se o cliente recusar) |
 | [/franca-vidros/](https://vufreire-rgb.github.io/eu/franca-vidros/) | França Vidros | esboço para apresentação (sai do ar se o cliente recusar) |
 | [/harley-vidros/](https://vufreire-rgb.github.io/eu/harley-vidros/) | Harley Vidros e Box | esboço para apresentação (sai do ar se o cliente recusar) |
 | [/jardim-dos-sonhos/](https://vufreire-rgb.github.io/eu/jardim-dos-sonhos/) | Berçário e Escola Jardim dos Sonhos | esboço para apresentação (sai do ar se o cliente recusar) |
