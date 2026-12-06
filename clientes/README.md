@@ -13,6 +13,7 @@ Cada pasta vira um endereço em https://vufreire-rgb.github.io/eu/<pasta>/. Os a
 | [/pinho-vidros/](https://vufreire-rgb.github.io/eu/pinho-vidros/) | Pinho Vidros | esboço para apresentação (sai do ar se o cliente recusar) |
 | [/primeiros-passos/](https://vufreire-rgb.github.io/eu/primeiros-passos/) | Escola de Educação Infantil Primeiros Passos | esboço para apresentação (sai do ar se o cliente recusar) |
 | [/risque-e-rabisque/](https://vufreire-rgb.github.io/eu/risque-e-rabisque/) | Escola Infantil Risque &amp; Rabisque | esboço para apresentação (sai do ar se o cliente recusar) |
+| [/serenus/](https://vufreire-rgb.github.io/eu/serenus/) | Berçário Serenus | esboço para apresentação (sai do ar se o cliente recusar) |
 | [/smartbox-vidros/](https://vufreire-rgb.github.io/eu/smartbox-vidros/) | Smartbox Vidros Temperados | esboço para apresentação (sai do ar se o cliente recusar) |
 | [/vidracaria-gumata/](https://vufreire-rgb.github.io/eu/vidracaria-gumata/) | Vidraçaria Gumata | esboço para apresentação (sai do ar se o cliente recusar) |
 | [/vidracaria-novo-mundo/](https://vufreire-rgb.github.io/eu/vidracaria-novo-mundo/) | Vidraçaria Novo Mundo | esboço para apresentação (sai do ar se o cliente recusar) |
