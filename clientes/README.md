@@ -8,6 +8,7 @@ Cada pasta vira um endereço em https://vufreire-rgb.github.io/eu/<pasta>/. Os a
 | [/colegio-morada/](https://vufreire-rgb.github.io/eu/colegio-morada/) | Colégio Morada | esboço para apresentação (sai do ar se o cliente recusar) |
 | [/franca-vidros/](https://vufreire-rgb.github.io/eu/franca-vidros/) | França Vidros | esboço para apresentação (sai do ar se o cliente recusar) |
 | [/harley-vidros/](https://vufreire-rgb.github.io/eu/harley-vidros/) | Harley Vidros e Box | esboço para apresentação (sai do ar se o cliente recusar) |
+| [/jardim-dos-sonhos/](https://vufreire-rgb.github.io/eu/jardim-dos-sonhos/) | Berçário e Escola Jardim dos Sonhos | esboço para apresentação (sai do ar se o cliente recusar) |
 | [/mb-vidros/](https://vufreire-rgb.github.io/eu/mb-vidros/) | MB Vidros | esboço para apresentação (sai do ar se o cliente recusar) |
 | [/pinho-vidros/](https://vufreire-rgb.github.io/eu/pinho-vidros/) | Pinho Vidros | esboço para apresentação (sai do ar se o cliente recusar) |
 | [/primeiros-passos/](https://vufreire-rgb.github.io/eu/primeiros-passos/) | Escola de Educação Infantil Primeiros Passos | esboço para apresentação (sai do ar se o cliente recusar) |
