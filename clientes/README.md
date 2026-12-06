@@ -16,6 +16,7 @@ Cada pasta vira um endereço em https://vufreire-rgb.github.io/eu/<pasta>/. Os a
 | [/mb-vidros/](https://vufreire-rgb.github.io/eu/mb-vidros/) | MB Vidros | esboço para apresentação (sai do ar se o cliente recusar) |
 | [/pinho-vidros/](https://vufreire-rgb.github.io/eu/pinho-vidros/) | Pinho Vidros | esboço para apresentação (sai do ar se o cliente recusar) |
 | [/primeiros-passos/](https://vufreire-rgb.github.io/eu/primeiros-passos/) | Escola de Educação Infantil Primeiros Passos | esboço para apresentação (sai do ar se o cliente recusar) |
+| [/quatro-estacoes/](https://vufreire-rgb.github.io/eu/quatro-estacoes/) | Centro Educacional 4 Estações | esboço para apresentação (sai do ar se o cliente recusar) |
 | [/risque-e-rabisque/](https://vufreire-rgb.github.io/eu/risque-e-rabisque/) | Escola Infantil Risque &amp; Rabisque | esboço para apresentação (sai do ar se o cliente recusar) |
 | [/serenus/](https://vufreire-rgb.github.io/eu/serenus/) | Berçário Serenus | esboço para apresentação (sai do ar se o cliente recusar) |
 | [/smartbox-vidros/](https://vufreire-rgb.github.io/eu/smartbox-vidros/) | Smartbox Vidros Temperados | esboço para apresentação (sai do ar se o cliente recusar) |
