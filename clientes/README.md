@@ -4,6 +4,7 @@ Cada pasta vira um endereço em https://vufreire-rgb.github.io/eu/<pasta>/. Os a
 
 | Endereço | Cliente | Finalidade |
 |---|---|---|
+| [/baruch-kids/](https://vufreire-rgb.github.io/eu/baruch-kids/) | Escola Baruch Kids | esboço para apresentação (sai do ar se o cliente recusar) |
 | [/bassi-vidros/](https://vufreire-rgb.github.io/eu/bassi-vidros/) | Bassi Vidros | esboço para apresentação (sai do ar se o cliente recusar) |
 | [/colegio-morada/](https://vufreire-rgb.github.io/eu/colegio-morada/) | Colégio Morada | esboço para apresentação (sai do ar se o cliente recusar) |
 | [/franca-vidros/](https://vufreire-rgb.github.io/eu/franca-vidros/) | França Vidros | esboço para apresentação (sai do ar se o cliente recusar) |
