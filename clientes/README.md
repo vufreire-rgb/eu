@@ -36,6 +36,7 @@ Cada pasta vira um endereço em https://vufreire-rgb.github.io/eu/<pasta>/. Os a
 | [/serenus/](https://vufreire-rgb.github.io/eu/serenus/) | Berçário Serenus | esboço para apresentação (sai do ar se o cliente recusar) |
 | [/smartbox-vidros/](https://vufreire-rgb.github.io/eu/smartbox-vidros/) | Smartbox Vidros Temperados | esboço para apresentação (sai do ar se o cliente recusar) |
 | [/toka-da-coruja/](https://vufreire-rgb.github.io/eu/toka-da-coruja/) | Quintal Toka da Coruja | esboço para apresentação (sai do ar se o cliente recusar) |
+| [/tudo-azul/](https://vufreire-rgb.github.io/eu/tudo-azul/) | Escola Tudo Azul | esboço para apresentação (sai do ar se o cliente recusar) |
 | [/turminha-piu-piu/](https://vufreire-rgb.github.io/eu/turminha-piu-piu/) | Escola de Educação Infantil Turminha do Piu Piu | esboço para apresentação (sai do ar se o cliente recusar) |
 | [/vidracaria-gumata/](https://vufreire-rgb.github.io/eu/vidracaria-gumata/) | Vidraçaria Gumata | esboço para apresentação (sai do ar se o cliente recusar) |
 | [/vidracaria-novo-mundo/](https://vufreire-rgb.github.io/eu/vidracaria-novo-mundo/) | Vidraçaria Novo Mundo | esboço para apresentação (sai do ar se o cliente recusar) |

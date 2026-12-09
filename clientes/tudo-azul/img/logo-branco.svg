@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 928 196" width="928" height="196" role="img" aria-label="Tudo Azul">
+<g fill="none" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round">
+<path d="M28 13L896 16M44 181L908 184" stroke-width="22"/>
+<path d="M33 47H147L90 163Z" fill="#ffffff" stroke-width="15"/>
+<path d="M172 54v72a33 33 0 0 0 66 0V54" stroke-width="33"/>
+<path d="M276 55v99h16c32 0 46-22 46-49.5S324 55 292 55z" stroke-width="31"/>
+<ellipse cx="401" cy="104.5" rx="33" ry="50" stroke-width="31"/>
+<path d="M522 49L586 160H458Z" fill="#ffffff" stroke-width="15"/>
+<path d="M620 55h76l-74 98h78" stroke-width="32"/>
+<path d="M737 54v72a33 33 0 0 0 66 0V54" stroke-width="33"/>
+<path d="M848 54v99h47" stroke-width="32"/>
+</g></svg>
