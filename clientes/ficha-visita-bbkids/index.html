@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-ficha>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ficha da visita BBKIDS</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Preto e branco, uma coluna de celular; cada etapa é uma seção de formulário com faixa preta. */
+  --bg:#ffffff; --ink:#000000; --on:#ffffff; --muted:#474747; --soft:#bdbdbd; --fill:#eeeeee;
+  --font:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.45 var(--font);
+  padding-bottom:calc(112px + env(safe-area-inset-bottom))}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px}
+a{color:var(--ink)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+
+.topo{padding:22px 0 14px;border-bottom:3px solid var(--ink)}
+.tag{margin:0;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+h1{margin:4px 0 14px;font-size:30px;line-height:1.1;font-weight:600;text-wrap:balance}
+.dados{display:grid;grid-template-columns:92px 1fr;gap:6px 10px;margin:0 0 16px;font-size:15px}
+.dados dt{color:var(--muted)}
+.dados dd{margin:0;overflow-wrap:anywhere}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:2px solid var(--ink);
+  border-radius:999px;color:var(--ink);font-weight:600;font-size:15px;text-decoration:none;background:var(--bg)}
+
+.barra{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px;margin-top:10px;border-bottom:1px solid var(--ink)}
+.barra .lin{display:flex;justify-content:space-between;gap:12px;font-size:13.5px;color:var(--muted)}
+.barra .lin b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.trilho{height:8px;border:1.5px solid var(--ink);border-radius:4px;margin-top:8px;overflow:hidden;background:var(--bg)}
+.enche{height:100%;width:0;background:var(--ink);transition:width .25s}
+
+details.roteiro{margin:14px 0 0;background:var(--bg);border:2px solid var(--ink);border-radius:8px;padding:0 16px}
+details.roteiro summary{min-height:52px;display:flex;align-items:center;font-weight:600;cursor:pointer}
+details.roteiro .corpo{padding:0 0 16px;font-size:15px}
+details.roteiro ol{margin:0 0 14px;padding-left:20px;display:grid;gap:6px}
+.planos{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+.planos td{padding:8px 0;border-top:1px solid var(--soft)}
+.planos td:last-child{text-align:right;font-weight:600}
+.nota{margin:10px 0 0;color:var(--muted);font-size:13.5px}
+
+.card{background:var(--bg);border:2px solid var(--ink);border-radius:8px;margin:16px 0;overflow:hidden}
+.cab{display:flex;align-items:center;gap:10px;padding:12px 16px;background:var(--ink);color:var(--on)}
+.num{flex:none;min-width:26px;height:26px;padding:0 6px;border-radius:13px;background:var(--on);color:var(--ink);
+  display:grid;place-items:center;font-weight:600;font-size:13px}
+.cab h2{margin:0;font-size:17px;font-weight:600;flex:1;color:inherit}
+.cont{font-size:13px;font-variant-numeric:tabular-nums}
+.sec-corpo{padding:2px 16px 18px}
+.sec-corpo>.dica{margin-top:12px}
+.campo{margin-top:20px}
+.rot{display:block;font-weight:600;font-size:15.5px;margin:0 0 6px}
+.qn{margin-right:6px;font-variant-numeric:tabular-nums}
+.dica{margin:0 0 6px;font-size:13.5px;color:var(--muted)}
+.ctl{width:100%;min-height:48px;padding:10px 12px;border:1.5px solid var(--ink);border-radius:6px;
+  background:var(--bg);color:var(--ink);font:400 16px/1.4 var(--font);display:block}
+textarea.ctl{min-height:84px;resize:none;overflow:hidden}
+.ctl:focus{outline:3px solid var(--ink);outline-offset:1px}
+.campo.cheio .ctl{background:var(--fill)}
+.opcoes{display:grid;gap:2px}
+.radio{display:flex;align-items:center;gap:12px;min-height:48px;padding:6px 4px;cursor:pointer;font-size:16px}
+.radio input{flex:none;width:22px;height:22px;margin:0;accent-color:#000}
+.limpar{margin-top:2px;min-height:36px;padding:0 4px;border:0;background:none;color:var(--muted);
+  font:500 14px var(--font);text-decoration:underline;cursor:pointer}
+.campo:not(.cheio) .limpar{display:none}
+
+#resumo{width:100%;margin-top:12px;min-height:160px;padding:12px;border:1.5px solid var(--ink);border-radius:6px;
+  background:var(--fill);color:var(--ink);font:400 14px/1.5 var(--font);resize:none;overflow:hidden}
+.acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.btn{min-height:48px;padding:0 18px;border:2px solid var(--ink);border-radius:8px;background:var(--bg);
+  color:var(--ink);font:600 16px var(--font);cursor:pointer}
+.btn.prim{background:var(--ink);color:var(--on)}
+
+.fixa{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--bg);border-top:2px solid var(--ink);
+  padding:8px 16px calc(10px + env(safe-area-inset-bottom))}
+.fixa .in{max-width:640px;margin:0 auto}
+#aviso{margin:0 0 6px;min-height:20px;font-size:14px;font-weight:600}
+.fixa .acoes{margin-top:0;flex-wrap:nowrap}
+.fixa .btn{flex:1}
+.fixa .btn.sec{flex:0 0 auto}
+@media (prefers-reduced-motion:reduce){.enche{transition:none}}
+@media print{.fixa,.barra{display:none}body{padding-bottom:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topo" id="topo"></header>
+
+  <div class="barra" role="status" aria-live="polite">
+    <div class="lin"><b id="n">0 de 0 preenchidos</b><span id="salvo"></span></div>
+    <div class="trilho" aria-hidden="true"><div class="enche" id="prog"></div></div>
+  </div>
+
+  <details class="roteiro">
+    <summary>Roteiro de 15 minutos e planos</summary>
+    <div class="corpo">
+      <ol>
+        <li>Perguntar como as famílias novas chegam, o que mais perguntam e o que fazem fora do horário.</li>
+        <li>Perguntar se mais alguém decide junto.</li>
+        <li>Combinar: "No fim você me diz sim ou não, os dois estão ótimos."</li>
+        <li>Mostrar o site no celular, ligando cada parte ao que foi contado.</li>
+        <li>Indicar um plano só. Se a resposta for vaga, o Simples.</li>
+        <li>Sim: pegar os dados. Não: perguntar o que faltou.</li>
+        <li>Pedir uma indicação de outra escola.</li>
+      </ol>
+      <table class="planos">
+        <tr><td>Simples</td><td>R$247 no PIX (R$297)</td></tr>
+        <tr><td>Completo</td><td>R$447</td></tr>
+        <tr><td>Premium</td><td>R$797</td></tr>
+      </table>
+      <p class="nota">Pagamento único, sem mensalidade. PIX até 29/01/2027, com o site pronto antes. Sem desconto e sem prometer matrículas nem posição no Google.</p>
+    </div>
+  </details>
+
+  <form id="ficha" novalidate autocomplete="off"><div id="secoes"></div></form>
+
+  <section class="card" id="resumo-sec" aria-labelledby="h-resumo">
+    <div class="cab"><h2 id="h-resumo">Resumo para enviar</h2></div>
+    <div class="sec-corpo">
+      <p class="dica">Atualiza sozinho conforme você anota. Copie e cole na conversa com o Claude.</p>
+      <textarea id="resumo" readonly aria-label="Resumo da visita"></textarea>
+      <div class="acoes">
+        <button type="button" class="btn prim" id="copiar2">Copiar resumo</button>
+        <button type="button" class="btn sec" id="limpar">Limpar ficha</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="fixa">
+  <div class="in">
+    <p id="aviso" role="status" aria-live="polite"></p>
+    <div class="acoes">
+      <button type="button" class="btn sec" id="ver">Ver resumo</button>
+      <button type="button" class="btn prim" id="copiar">Copiar resumo</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+
+/* Dados da visita. Para outra escola, troque só este bloco (e a chave do rascunho). */
+var E={
+  chave:'ficha-visita-bbkids-2026-12-09-v1',
+  nome:'Escola BBKIDS', id:25,
+  quando:'qua 09/12/2026, 8h30 às 10h',
+  rua:'Rua José Domingos Auricchio, 165', bairro:'Jardim Portugal, São José dos Campos, SP', cep:'12232-270',
+  fone:'(12) 99111-3107', foneRaw:'5512991113107', insta:'escolabbkids',
+  demo:'https://vufreire-rgb.github.io/eu/bbkids/',
+  atende:'a direção (nome não informado na conversa)'
+};
+
+function T(k,rotulo,curto,x){return Object.assign({k:k,t:'text',rotulo:rotulo,curto:curto},x||{});}
+function A(k,rotulo,curto,x){return Object.assign({k:k,t:'area',rotulo:rotulo,curto:curto},x||{});}
+function S_(k,rotulo,curto,op,x){return Object.assign({k:k,t:'seg',rotulo:rotulo,curto:curto,op:op},x||{});}
+
+var SECOES=[
+ {id:'quem',titulo:'Quem atende',campos:[
+  T('nome','Nome de quem atende','Nome',{dica:'Na conversa ela só se apresentou como a direção.'}),
+  T('cargo','Cargo','Cargo'),
+  S_('decide','Quem decide a contratação?','Quem decide',['A direção decide sozinha','Decide com mais alguém']),
+  T('decide_quem','Quem mais decide','Outra pessoa que decide',{dica:'Nome e melhor forma de falar com ela.'})
+ ]},
+ {id:'conversa',titulo:'Conversa antes do site',campos:[
+  A('chegam','Como as famílias novas chegam à escola?','Como as famílias chegam',{dica:'Indicação, Instagram, Google, passando na rua.'}),
+  A('perguntam','O que mais perguntam? Repetem as mesmas respostas?','O que mais perguntam'),
+  A('fora_horario','E quando perguntam fora do horário, o que fazem?','Contato fora do horário'),
+  A('faltou','O que faltou no exemplo do site?','O que faltou no exemplo')
+ ]},
+ {id:'resposta',titulo:'Resposta',campos:[
+  S_('resultado','No fim, a resposta foi','Resposta',['Sim','Não','Ainda não decidiu']),
+  S_('plano','Plano escolhido','Plano',['Simples','Completo','Premium']),
+  T('condicao','Pediu parcelamento ou outra condição? Qual?','Condição pedida',{dica:'Você decide. Anote o que foi pedido.'}),
+  A('objecao','Objeção, ou o que faltou para decidir','Objeção'),
+  T('dia_contrato','Melhor dia e horário para levar o contrato','Dia e horário do contrato')
+ ]},
+ {id:'contrato',titulo:'Contrato e nota fiscal',nota:'Só o que vai no contrato e na nota. Sem dados bancários.',campos:[
+  T('razao','Razão social','Razão social'),
+  T('cnpj','CNPJ','CNPJ',{num:true}),
+  T('end_legal','Endereço da escola no contrato','Endereço no contrato',{dica:'Confira se é o mesmo do mapa.'}),
+  T('assina_nome','Nome de quem assina','Quem assina'),
+  T('assina_cargo','Cargo de quem assina','Cargo de quem assina'),
+  T('email_nf','E-mail para a nota fiscal','E-mail da nota',{email:true}),
+  S_('exemplo','Podemos mostrar o site como exemplo do nosso trabalho?','Pode ser exemplo',['Pode mostrar','Prefere que não'])
+ ]},
+ {id:'site',titulo:'Material do site',campos:[
+  S_('logo','Logo em arquivo','Logo',['Tem em arquivo','Vai enviar','Não tem']),
+  S_('fotos','Fotos','Fotos',['Vai enviar do espaço','Com crianças (com autorização das famílias)','Não tem fotos']),
+  A('turmas','Turmas e idades','Turmas e idades'),
+  A('horarios','Horários e períodos','Horários e períodos'),
+  A('matricula','Como funciona a matrícula','Matrícula'),
+  A('duvidas','Dúvidas mais comuns das famílias','Dúvidas das famílias'),
+  S_('dominio','Domínio .com.br','Domínio',['Quer .com.br','Já tem','Não quer'],{dica:'O registro é por conta da escola, cerca de R$40 por ano.'}),
+  T('dominio_nome','Domínio atual ou desejado','Nome do domínio')
+ ]},
+ {id:'indica',titulo:'Indicação',campos:[
+  A('indica','Outra escola que deveria ver isso? Nome e telefone','Indicação')
+ ]},
+ {id:'obs',titulo:'Anotações livres',campos:[
+  A('obs','O que mais ouviu e quer lembrar','Observações')
+ ]}
+];
+var CAMPOS=[];SECOES.forEach(function(s){s.campos.forEach(function(c){CAMPOS.push(c);});});
+CAMPOS.forEach(function(c,i){c.n=i+1;});
+
+function $(s){return document.querySelector(s);}
+function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+
+/* Estado e rascunho (fica só neste aparelho). */
+var S={}, restaurou=false;
+try{var raw=localStorage.getItem(E.chave);if(raw){S=JSON.parse(raw)||{};restaurou=Object.keys(S).length>0;}}catch(_){}
+var tmrSalva=null;
+function agendarSalvar(){clearTimeout(tmrSalva);tmrSalva=setTimeout(salvar,500);}
+function salvar(){
+  try{
+    localStorage.setItem(E.chave,JSON.stringify(S));
+    var h=new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+    $('#salvo').textContent='Rascunho salvo às '+h;
+  }catch(_){
+    $('#salvo').textContent='Sem rascunho neste aparelho: copie o resumo';
+  }
+}
+
+/* Cabeçalho */
+(function(){
+  var mapa='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(E.rua+', '+E.bairro+', '+E.cep);
+  $('#topo').innerHTML=
+   '<p class="tag">Visita · '+esc(E.quando)+'</p>'+
+   '<h1>'+esc(E.nome)+'</h1>'+
+   '<dl class="dados">'+
+   '<dt>Endereço</dt><dd>'+esc(E.rua)+'<br>'+esc(E.bairro)+' · CEP '+esc(E.cep)+'</dd>'+
+   '<dt>Telefone</dt><dd>'+esc(E.fone)+'</dd>'+
+   '<dt>Quem atende</dt><dd>'+esc(E.atende)+'</dd>'+
+   '<dt>Exemplo</dt><dd>'+esc(E.demo)+'</dd>'+
+   '</dl>'+
+   '<div class="pills">'+
+   '<a class="pill" href="'+esc(mapa)+'" target="_blank" rel="noopener">Abrir no mapa</a>'+
+   '<a class="pill" href="tel:+'+esc(E.foneRaw)+'">Ligar</a>'+
+   '<a class="pill" href="https://wa.me/'+esc(E.foneRaw)+'" target="_blank" rel="noopener">WhatsApp</a>'+
+   '<a class="pill" href="'+esc(E.demo)+'" target="_blank" rel="noopener">Ver o exemplo</a>'+
+   '<a class="pill" href="https://www.instagram.com/'+esc(E.insta)+'/" target="_blank" rel="noopener">Instagram</a>'+
+   '</div>';
+})();
+
+/* Campos */
+function campoHTML(c){
+  var id='f-'+c.k, desc=c.dica?' aria-describedby="d-'+c.k+'"':'';
+  var dica=c.dica?'<p class="dica" id="d-'+c.k+'">'+esc(c.dica)+'</p>':'';
+  var qn='<span class="qn">'+c.n+'.</span>';
+  if(c.t==='seg'){
+    return '<div class="campo" data-c="'+c.k+'"><div class="rot" id="l-'+c.k+'">'+qn+esc(c.rotulo)+'</div>'+dica+
+      '<div class="opcoes" role="radiogroup" aria-labelledby="l-'+c.k+'">'+
+      c.op.map(function(o){return '<label class="radio"><input type="radio" name="r-'+c.k+'" data-k="'+c.k+'" value="'+esc(o)+'"><span>'+esc(o)+'</span></label>';}).join('')+
+      '</div><button type="button" class="limpar" data-limpar="'+c.k+'">Limpar escolha</button></div>';
+  }
+  var ctl;
+  if(c.t==='area'){
+    ctl='<textarea class="ctl" id="'+id+'" data-k="'+c.k+'" rows="3"'+desc+'></textarea>';
+  }else{
+    var tipo=c.email?'email':'text';
+    var modo=c.email?' inputmode="email"':(c.num?' inputmode="numeric"':'');
+    ctl='<input class="ctl" id="'+id+'" data-k="'+c.k+'" type="'+tipo+'"'+modo+' autocomplete="off"'+desc+'>';
+  }
+  return '<div class="campo" data-c="'+c.k+'"><label class="rot" for="'+id+'">'+qn+esc(c.rotulo)+'</label>'+dica+ctl+'</div>';
+}
+var raiz=$('#secoes');
+raiz.innerHTML=SECOES.map(function(s,i){
+  return '<section class="card" id="s-'+s.id+'" aria-labelledby="h-'+s.id+'">'+
+    '<div class="cab"><span class="num" aria-hidden="true">'+(i+1)+'</span><h2 id="h-'+s.id+'">'+esc(s.titulo)+'</h2><span class="cont" id="c-'+s.id+'"></span></div>'+
+    '<div class="sec-corpo">'+(s.nota?'<p class="dica">'+esc(s.nota)+'</p>':'')+
+    s.campos.map(campoHTML).join('')+'</div></section>';
+}).join('');
+
+function ajusta(el){el.style.height='auto';el.style.height=(el.scrollHeight+2)+'px';}
+function pintar(){
+  CAMPOS.forEach(function(c){
+    var v=S[c.k]||'';
+    if(c.t==='seg'){
+      raiz.querySelectorAll('input[type=radio][data-k="'+c.k+'"]').forEach(function(r){r.checked=(r.value===v);});
+    }else{
+      var el=document.getElementById('f-'+c.k);el.value=v;if(c.t==='area')ajusta(el);
+    }
+  });
+}
+
+/* Resumo organizado */
+function cheio(c){return String(S[c.k]||'').trim()!=='';}
+function resumo(){
+  var L=[],falta=[];
+  L.push('FICHA DA VISITA · '+E.nome+' (planilha id '+E.id+')');
+  L.push('Visita: '+E.quando);
+  L.push('Endereço: '+E.rua+', '+E.bairro+' · Telefone: '+E.fone);
+  SECOES.forEach(function(s){
+    var linhas=[];
+    s.campos.forEach(function(c){
+      var v=String(S[c.k]||'').trim();
+      if(!v){falta.push(c.curto);return;}
+      if(v.indexOf('\n')>=0){linhas.push('- '+c.curto+':');v.split('\n').forEach(function(p){if(p.trim())linhas.push('    '+p.trim());});}
+      else linhas.push('- '+c.curto+': '+v);
+    });
+    if(linhas.length){L.push('');L.push(s.titulo.toUpperCase());Array.prototype.push.apply(L,linhas);}
+  });
+  if(falta.length){L.push('');L.push('NÃO PREENCHIDO: '+falta.join('; '));}
+  return L.join('\n');
+}
+
+function atualizar(salvarTambem){
+  var n=0;
+  SECOES.forEach(function(s){
+    var f=s.campos.filter(cheio).length;n+=f;
+    $('#c-'+s.id).textContent=f+' de '+s.campos.length;
+  });
+  CAMPOS.forEach(function(c){
+    var el=raiz.querySelector('[data-c="'+c.k+'"]');
+    if(el)el.classList.toggle('cheio',cheio(c));
+  });
+  $('#n').textContent=n+' de '+CAMPOS.length+' preenchidos';
+  $('#prog').style.width=(100*n/CAMPOS.length)+'%';
+  var r=$('#resumo');r.value=resumo();ajusta(r);
+  if(salvarTambem)agendarSalvar();
+}
+
+function aoMudar(e){
+  var el=e.target,k=el.getAttribute&&el.getAttribute('data-k');
+  if(!k||el.tagName==='BUTTON')return;
+  if(el.type==='radio'&&!el.checked)return;
+  S[k]=el.value;
+  if(el.tagName==='TEXTAREA')ajusta(el);
+  atualizar(true);
+}
+raiz.addEventListener('input',aoMudar);
+raiz.addEventListener('change',aoMudar);
+raiz.addEventListener('click',function(e){
+  var b=e.target.closest('button.limpar');if(!b)return;
+  var k=b.getAttribute('data-limpar');S[k]='';
+  raiz.querySelectorAll('input[type=radio][data-k="'+k+'"]').forEach(function(r){r.checked=false;});
+  atualizar(true);
+});
+$('#ficha').addEventListener('submit',function(e){e.preventDefault();});
+
+/* Copiar, ver resumo, limpar */
+var tmrAviso=null;
+function aviso(t){var a=$('#aviso');a.textContent=t;clearTimeout(tmrAviso);tmrAviso=setTimeout(function(){a.textContent='';},7000);}
+function copiar(){
+  var texto=resumo(),ta=$('#resumo'),feito=false;
+  function ok(){aviso('Resumo copiado. Cole na conversa com o Claude.');}
+  function manual(){
+    try{ta.removeAttribute('readonly');ta.focus();ta.select();feito=document.execCommand('copy');}catch(_){feito=false;}
+    ta.setAttribute('readonly','');
+    if(feito){ok();return;}
+    ta.scrollIntoView({block:'center'});ta.focus();ta.select();
+    aviso('Não consegui copiar sozinho. O texto está selecionado: use Copiar do menu do celular.');
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(texto).then(ok,manual);
+  }else manual();
+}
+function verResumo(){
+  var calmo=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  $('#resumo-sec').scrollIntoView({behavior:calmo?'auto':'smooth',block:'start'});
+}
+$('#copiar').addEventListener('click',copiar);
+$('#copiar2').addEventListener('click',copiar);
+$('#ver').addEventListener('click',verResumo);
+
+var confirmando=false,tmrLimpa=null,bLimpar=$('#limpar');
+bLimpar.addEventListener('click',function(){
+  if(!confirmando){
+    confirmando=true;bLimpar.textContent='Toque de novo para apagar tudo';
+    tmrLimpa=setTimeout(function(){confirmando=false;bLimpar.textContent='Limpar ficha';},4000);
+    return;
+  }
+  clearTimeout(tmrLimpa);confirmando=false;bLimpar.textContent='Limpar ficha';
+  S={};try{localStorage.removeItem(E.chave);}catch(_){}
+  pintar();atualizar(false);$('#salvo').textContent='Ficha limpa';aviso('Ficha limpa.');
+});
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden'&&Object.keys(S).length)salvar();});
+
+pintar();
+atualizar(false);
+$('#salvo').textContent=restaurou?'Rascunho anterior recuperado':'O rascunho fica salvo neste aparelho';
+})();
+</script>
+</body>
+</html>
