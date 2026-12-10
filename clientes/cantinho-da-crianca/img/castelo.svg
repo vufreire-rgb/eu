@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="130 55 500 372" width="500" height="372" role="img" aria-label="Castelo do Cantinho da Criança">
+<g stroke="#ffc40c" stroke-width="9" stroke-linecap="round"><path d="M240 68v18M240 154v18M188 120h18M274 120h18M203 83l13 13M264 144l13 13M277 83l-13 13M216 144l-13 13"/></g>
+<circle cx="240" cy="120" r="25" fill="#ffc40c"/>
+<path fill="#9b7fd1" d="M150 196q0-14 14-14h26a14 14 0 1 1 20 0v0h-4v28a14 14 0 1 1 0 20v22h-56z"/>
+<path fill="#e8488b" d="M206 200h42q14 0 14 14v50h-18a14 14 0 1 0-20 0h-18v-34a14 14 0 1 0 0-20z"/>
+<path fill="#8cc43c" d="M150 252h20a14 14 0 1 1 20 0h16v56h-56z"/>
+<path fill="#1e8be0" d="M206 264h18a14 14 0 1 0 20 0h18v46h-56v-8a14 14 0 1 0 0-20z"/>
+<path fill="#ffc40c" d="M150 308h56v14a14 14 0 1 1 0 20v22h-42q-14 0-14-14z"/>
+<path fill="#e3131b" d="M206 310h56v40q0 14-14 14h-42v-22a14 14 0 1 0 0-20z"/>
+<path fill="#1546b5" d="M280 232q0-10 10-10h26q10 0 10 10v14h76v-14q0-10 10-10h26q10 0 10 10v133h-60v-38a23 23 0 0 0-46 0v38h-62z"/>
+<path fill="#1e8be0" d="M366 62l47 70h-8v114h-80V132h-8z"/>
+<path fill="#fff" d="M351 212v-36a14 14 0 0 1 28 0v36z"/>
+<path fill="#1546b5" d="M322 130h88v11h-88z"/>
+<path fill="#e3131b" d="M505 122l60 70h-14v173h-92V192h-14z"/>
+<path fill="#ffc40c" d="M490 262v-34a15 15 0 0 1 30 0v34z"/>
+<path fill="#fff" opacity=".85" d="M451 190h108v8H451z"/>
+<path fill="none" stroke="#8cc43c" stroke-width="19" stroke-linecap="round" stroke-linejoin="round" d="M146 394h192q12 0 16 12 18 20 38 0 4-12 16-12h198"/>
+</svg>
