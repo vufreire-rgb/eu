@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio Raissa Lima · Sobrancelhas e cílios em Taubaté</title>
+<meta name="description" content="Sobrancelhas, cílios e micropigmentação com técnicas naturais, no Residencial Santo Antônio em Taubaté.">
+<link rel="icon" href="fotos/logo.png">
+<meta property="og:title" content="Studio Raissa Lima · Sobrancelhas e cílios em Taubaté">
+<meta property="og:description" content="Sobrancelhas, cílios e micropigmentação com técnicas naturais, no Residencial Santo Antônio em Taubaté.">
+<meta property="og:image" content="fotos/perfil.jpg">
+<meta name="theme-color" content="#fbf6ee">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* LAYOUT "FAIXAS": a página é uma sequência de fotos em tela cheia, uma por serviço,
+   com o texto por cima. Depois, um respiro claro com sobre, depoimentos e endereço. */
+:root{--bg:#fbf6ee;--surface:#ffffff;--surface2:#f3eadb;--ink:#1b1f2e;--soft:#6c6658;--line:#ece2d1;--line2:#dccbac;--brand:#22304f;--accent:#ead2a4;--deep:#1a2033;--deep2:#252d46;--deepink:#fbf6ee;--deepsoft:rgba(251,246,238,.74);--wa:#16a34a;--r:22px;--r2:30px;--fh:'Playfair Display',Georgia,serif;--fb:'Outfit',system-ui,sans-serif;--fhw:500;--fhwi:500;--fhls:-.015em;--heropos:60% 30%;--sobrepos:50% 30%}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-snap-type:y proximity}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--fb);overflow-x:clip}
+h1,h2,h3{font-family:var(--fh);font-weight:var(--fhw);letter-spacing:var(--fhls);line-height:1;margin:0}
+em{font-style:italic;font-weight:var(--fhwi)}
+p{margin:0}a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.ico{width:20px;height:20px;flex:none}
+.back{display:flex;align-items:center;gap:8px;background:#000;color:#fff;font-weight:700;font-size:14px;padding:10px max(5vw,18px);min-height:44px}
+.back span{opacity:.6;font-weight:500;margin-left:auto}
+.k{font-size:12px;font-weight:700;letter-spacing:.24em;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:14px 26px;border-radius:999px;font-weight:700;font-size:15.5px;border:0}
+.btn.wa{background:var(--wa);color:#fff}
+.btn.glass{background:rgba(255,255,255,.16);backdrop-filter:blur(10px);color:#fff;border:1px solid rgba(255,255,255,.35)}
+.btn svg{width:20px;height:20px}
+
+.band{position:relative;min-height:100svh;display:flex;color:#fff;overflow:hidden;scroll-snap-align:start}
+.band>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.band::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,.05) 35%,rgba(0,0,0,.7))}
+.band .in{position:relative;z-index:2;width:min(1080px,100% - 2*max(6vw,22px));margin:auto auto 0;padding:0 0 64px;display:flex;flex-direction:column;gap:14px}
+.band.r .in{align-items:flex-end;text-align:right}
+.band.c .in{align-items:center;text-align:center;margin:auto}
+.hero h1{font-size:clamp(66px,19vw,170px);line-height:.88}
+.hero h1 em{color:var(--accent);display:block}
+.hero p{font-size:18px;max-width:28em;opacity:.92}
+.hero .top{position:absolute;z-index:3;top:18px;left:0;right:0;display:flex;justify-content:space-between;padding:0 max(6vw,22px);font-size:13px;font-weight:700}
+.hero .top span{background:rgba(255,255,255,.9);color:#141414;padding:7px 12px;border-radius:999px;display:inline-flex;gap:7px;align-items:center}
+.hero .top i{width:8px;height:8px;border-radius:50%;background:#16a34a}
+.ctas{display:flex;flex-wrap:wrap;gap:10px}
+.band.c .ctas{justify-content:center}
+.scroll{position:absolute;z-index:3;bottom:16px;left:50%;transform:translateX(-50%);font-size:12px;letter-spacing:.2em;text-transform:uppercase;opacity:.8}
+
+.menu{position:relative;z-index:2;margin:auto;width:min(520px,100% - 36px);background:rgba(20,10,15,.38);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.22);border-radius:30px;padding:26px 20px}
+.menu h2{font-size:clamp(34px,9vw,48px);text-align:center;margin-bottom:16px}
+.menu a{display:flex;align-items:center;gap:14px;padding:14px 12px;border-radius:18px;border-top:1px solid rgba(255,255,255,.14);min-height:56px}
+.menu a:hover{background:rgba(255,255,255,.08)}
+.menu a .i{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.92);color:var(--brand);display:grid;place-items:center;flex:none}
+.menu a b{display:block;font-size:17px}
+.menu a small{opacity:.78;font-size:13.5px}
+.menu a .ar{margin-left:auto;opacity:.8}
+
+.svc .n{font-family:var(--fh);font-style:italic;font-size:22px;color:var(--accent)}
+.svc h2{font-size:clamp(52px,14vw,120px);line-height:.9}
+.svc p{max-width:26em;font-size:17px;opacity:.92}
+.svc .meta{display:flex;flex-wrap:wrap;gap:8px}
+.svc .meta span{background:rgba(255,255,255,.92);color:#141414;font-weight:700;font-size:13.5px;padding:6px 12px;border-radius:999px}
+
+.light{padding:clamp(70px,10vw,110px) 0;scroll-snap-align:start}
+.w{width:min(1080px,100% - 2*max(6vw,22px));margin:0 auto}
+.light .k{color:var(--brand)}
+.light h2{font-size:clamp(40px,10vw,68px);margin:12px 0 18px}
+.light h2 em{color:var(--brand)}
+.ab{display:grid;gap:30px;align-items:center}
+.ab img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r2)}
+.ab p{color:var(--soft);margin-top:12px;font-size:17px}
+.nums{display:flex;gap:44px;margin-top:24px}
+.nums b{display:block;font-family:var(--fh);font-size:58px;line-height:1;color:var(--brand)}
+.nums span{color:var(--soft);font-size:14px}
+@media(min-width:900px){.ab{grid-template-columns:1fr 1fr;gap:60px}}
+.marq{overflow:hidden;background:var(--deep);color:var(--deepink);padding:26px 0;white-space:nowrap}
+.marq .tr{display:inline-flex;gap:60px;animation:mq 40s linear infinite;padding-left:60px}
+.marq q{font-family:var(--fh);font-size:clamp(22px,5vw,30px);quotes:"“" "”"}
+.marq q small{font-family:var(--fb);font-size:14px;color:var(--accent);margin-left:12px;font-style:normal}
+@keyframes mq{to{transform:translateX(-50%)}}
+.two{display:grid;gap:40px}
+@media(min-width:900px){.two{grid-template-columns:1.2fr .8fr;gap:70px}}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:14px;padding:18px 0;font-weight:700;font-size:17px;min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--brand);font-size:22px}
+.faq details[open] summary::after{content:"–"}
+.faq p{color:var(--soft);padding-bottom:18px}
+.addr{background:var(--surface);border-radius:var(--r);padding:26px;display:grid;gap:12px;align-self:start;border:1px solid var(--line)}
+.addr b{font-family:var(--fh);font-size:28px;font-weight:var(--fhw)}
+.addr .r{display:flex;gap:10px;color:var(--soft)}.addr .r svg{color:var(--brand)}
+.addr a{display:inline-flex;align-items:center;gap:8px;color:var(--brand);font-weight:700;min-height:44px}
+.foot{background:var(--deep);color:var(--deepsoft);text-align:center;font-size:13px;padding:24px 20px 100px}
+.foot a{color:var(--deepink);text-decoration:underline}
+.dots{display:none}
+@media(min-width:900px){.dots{display:flex;flex-direction:column;gap:10px;position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:20}.dots a{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.55);box-shadow:0 0 0 1px rgba(0,0,0,.2)}.dots a.on{background:var(--accent);transform:scale(1.3)}}
+.fab{position:fixed;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:30;min-height:58px;border-radius:999px;background:var(--wa);color:#fff;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:700;font-size:16px;box-shadow:0 16px 40px -10px rgba(0,0,0,.45);transform:translateY(140%);transition:transform .35s}
+.fab.on{transform:none}.fab svg{width:22px;height:22px}
+@media(min-width:900px){.fab{left:auto;right:56px;bottom:24px;width:320px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}html{scroll-snap-type:none}}
+.svc h2{font-size:clamp(38px,10.5vw,110px);hyphens:auto;-webkit-hyphens:auto}
+</style>
+</head>
+<body>
+<main id="m"></main>
+<nav class="dots" id="dots" aria-label="Seções"></nav>
+<a class="fab" id="fab" target="_blank" rel="noopener"></a>
+<script>
+/* DADOS DO NEGÓCIO — é só editar aqui (o editor também). Fotos: troque os links pelos do cliente. */
+const PERFIL = {
+ "nome": "Studio Raissa Lima",
+ "apelido": "Raissa",
+ "sigla": "LR",
+ "profissao": "Sobrancelhas e cílios · Naturalidade das sobrancelhas aos lábios",
+ "status": "Atendimento com hora marcada",
+ "bio": "Sobrancelhas, cílios e micropigmentação com técnicas naturais, no Residencial Santo Antônio em Taubaté.",
+ "selos": [
+  {
+   "ic": "brilho",
+   "t": "Técnicas naturais"
+  },
+  {
+   "ic": "coracao",
+   "t": "Hora marcada"
+  }
+ ],
+ "botao": "Agendar pelo WhatsApp",
+ "botao2": "Ver serviços e valores",
+ "mensagem": "Oi, Raissa! Vim pelo site e quero agendar um horário.",
+ "sobreKick": "Prazer, Raissa",
+ "sobreTitulo": "Beleza com *naturalidade*",
+ "sobre": [
+  "Trabalho com sobrancelhas e micropigmentação há 6 anos e com extensão de cílios, brow lamination e lash lifting há 2 anos.",
+  "Em todos os procedimentos uso técnicas mais naturais: a ideia é realçar o seu olhar, sem exagero."
+ ],
+ "numeros": [
+  [
+   "6",
+   "anos de sobrancelhas"
+  ],
+  [
+   "2",
+   "anos de cílios"
+  ]
+ ],
+ "servicosKick": "Serviços",
+ "servicosTitulo": "Do olhar aos *lábios*",
+ "servicosTexto": "Valores de referência. Toque no serviço e agende pelo WhatsApp.",
+ "passosTitulo": "Agendar é *rapidinho*",
+ "passos": [
+  [
+   "Escolha",
+   "O serviço e o melhor dia para você."
+  ],
+  [
+   "Confirme",
+   "Pelo WhatsApp, com um sinal que é abatido no dia."
+  ],
+  [
+   "Venha",
+   "E saia com o olhar do jeito que você queria."
+  ]
+ ],
+ "faq": [
+  [
+   "Precisa agendar?",
+   "Sim, atendo só com hora marcada. Me chame no WhatsApp e escolha o melhor dia."
+  ],
+  [
+   "Como confirmo o horário?",
+   "Com um sinal de R$ 50 para procedimentos acima de R$ 80 e de R$ 15 para os demais. O valor é abatido no dia."
+  ],
+  [
+   "Quanto tempo dura o lash lifting?",
+   "Em média de 45 a 60 dias. Evite rímel à prova d’água e demaquilante oleoso para durar mais."
+  ],
+  [
+   "E o brow lamination?",
+   "Em média de 4 a 8 semanas, conforme o crescimento dos seus fios. Não molhe a região nas primeiras 24 horas."
+  ],
+  [
+   "A micropigmentação tem retoque?",
+   "Sim. O retoque costuma ser feito de 30 a 45 dias depois da primeira sessão. Combinamos tudo na avaliação."
+  ]
+ ],
+ "locais": [
+  {
+   "nome": "Studio Raissa Lima",
+   "endereco": "Residencial Santo Antônio · Taubaté - SP",
+   "horario": "Seg a sex, 9h às 21h · Sáb, 8h às 15h",
+   "extra": "Só com hora marcada",
+   "img": "fotos/perfil.jpg"
+  }
+ ],
+ "ondeVerbo": "estou",
+ "finalTitulo": "Bora marcar o seu *horário?*",
+ "finalTexto": "Me chame no WhatsApp e escolha o melhor dia para você.",
+ "instagram": "@rlima.sobrancelhas",
+ "whatsapp": "5512991717988",
+ "foto": "fotos/hero.jpg",
+ "fotoSobre": "fotos/perfil.jpg",
+ "fotoLinks": "fotos/menu.jpg",
+ "linksTitulo": "Por onde *começar?*",
+ "links": [
+  {
+   "ic": "agenda",
+   "k": "Hora marcada",
+   "t": "Agendar horário",
+   "s": "Seg a sex 9h às 21h · Sáb 8h às 15h",
+   "href": "wa",
+   "img": "fotos/agenda.jpg"
+  },
+  {
+   "ic": "brilho",
+   "k": "Valores",
+   "t": "Catálogo com valores",
+   "s": "Te mando pelo WhatsApp",
+   "href": "wa",
+   "msg": "Oi, Raissa! Quero ver o catálogo com os valores.",
+   "img": "fotos/valores.jpg"
+  },
+  {
+   "ic": "mapa",
+   "k": "Taubaté",
+   "t": "Como chegar",
+   "s": "Residencial Santo Antônio · Taubaté",
+   "href": "mapa",
+   "img": "fotos/chegar.jpg"
+  },
+  {
+   "ic": "insta",
+   "k": "Instagram",
+   "t": "@rlima.sobrancelhas",
+   "s": "Trabalhos e resultados reais",
+   "href": "https://instagram.com/rlima.sobrancelhas",
+   "img": "fotos/insta.jpg"
+  }
+ ],
+ "servicos": [
+  {
+   "t": "Brow lamination",
+   "d": "Alinha e penteia os fios para cima: a sobrancelha fica mais cheia, alinhada e com cara de penteada por semanas.",
+   "dur": "4 a 8 semanas",
+   "preco": "R$ 80",
+   "img": "fotos/brow.jpg"
+  },
+  {
+   "t": "Lash lifting",
+   "d": "Curva e alonga os seus próprios cílios, sem extensão. Olhar aberto de manhã, sem curvex e sem rímel.",
+   "dur": "45 a 60 dias",
+   "preco": "R$ 90",
+   "img": "fotos/lift.jpg"
+  },
+  {
+   "t": "Combo lamination + lifting",
+   "d": "Brow lamination e lash lifting na mesma sessão: sobrancelha alinhada e cílios curvados, com preço especial.",
+   "preco": "R$ 150",
+   "img": "fotos/combo.jpg"
+  },
+  {
+   "t": "Volume Cindy (5C)",
+   "d": "Extensão de cílios com efeito volumoso e macio, com fios leves aplicados um a um sobre os seus cílios naturais.",
+   "preco": "R$ 160",
+   "img": "fotos/cindy.jpg"
+  },
+  {
+   "t": "Fox eyes",
+   "d": "Extensão com fios mais longos no canto externo, que alonga e levanta o olhar com efeito delineado.",
+   "preco": "R$ 170",
+   "img": "fotos/fox.jpg"
+  },
+  {
+   "t": "Design de sobrancelhas",
+   "d": "Desenho feito para o formato do seu rosto, respeitando a naturalidade dos seus fios.",
+   "preco": "consulte o valor",
+   "img": "fotos/design.jpg"
+  },
+  {
+   "t": "Micropigmentação de sobrancelhas",
+   "d": "Preenche falhas e define o desenho com efeito natural, fio a fio ou sombreado. Dura em média de 1 a 2 anos.",
+   "preco": "sob avaliação",
+   "img": "fotos/microsob.jpg"
+  },
+  {
+   "t": "Micropigmentação labial",
+   "d": "Devolve cor e contorno aos lábios, com aquele efeito de boca corada natural o dia todo.",
+   "preco": "sob avaliação",
+   "img": "fotos/labial.jpg"
+  }
+ ],
+ "fotoFinal": "fotos/final.jpg"
+};
+{
+const P=PERFIL;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rich=s=>esc(s).replace(/\*(.+?)\*/g,'<em>$1</em>');
+const wa=t=>'https://wa.me/'+String(P.whatsapp).replace(/\D/g,'')+'?text='+encodeURIComponent(t);
+const S=(p,f)=>`<svg class="ico" viewBox="0 0 24 24" fill="${f?'currentColor':'none'}" stroke="${f?'none':'currentColor'}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const I={
+ wa:S('<path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .1-1.7-.1a15 15 0 0 1-6.2-5.4c-.6-.9-1-2-1-3 0-1 .6-1.6.9-1.9.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.6 1 1.3 1.8 2.2 2.4.6.4 1.1.6 1.4.7.2.1.4 0 .5-.1l.8-.9c.2-.3.4-.2.6-.1l1.8.8c.3.1.5.2.5.4.1.1.1.6-.1 1.2Z"/>',1),
+ agenda:S('<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M8 14h3"/>'),
+ mapa:S('<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/>'),
+ alerta:S('<path d="M12 3 2 20h20L12 3Z"/><path d="M12 10v4M12 17.5v.01"/>'),
+ insta:S('<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5v.01"/>'),
+ relogio:S('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
+ cartao:S('<rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 10h19M6.5 15h4"/>'),
+ escudo:S('<path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/>'),
+ brilho:S('<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/>'),
+ acesso:S('<circle cx="12" cy="4.5" r="1.8"/><path d="M5 8.5h14M12 8.5V14m0 0-3.5 6.5M12 14l3.5 6.5"/>'),
+ coracao:S('<path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20Z"/>'),
+ video:S('<rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="m15.5 10.5 6-3.5v10l-6-3.5"/>'),
+ casa:S('<path d="M3 11 12 4l9 7M5.5 9.5V20h13V9.5"/>'),
+ seta:S('<path d="M7 17 17 7M8 7h9v9"/>'),
+ dir:S('<path d="M5 12h14M13 6l6 6-6 6"/>')
+};
+const ic=k=>I[k]||I.brilho;
+const msg=P.mensagem||'Olá! Vim pelo seu site e gostaria de agendar.';
+const ext=u=>/^https?:/.test(u)?' target="_blank" rel="noopener"':'';
+const img=(src,alt,eager)=>`<img src="${esc(src)}" alt="${esc(alt||'')}"${eager?' fetchpriority="high"':' loading="lazy"'} decoding="async">`;
+const first=P.nome.replace(/^(Dra?\.|Prof\.?a?)\s*/i,'').split(' ')[0];
+const end0=P.locais?.[0]?.endereco||'';
+const mapa=e=>'https://maps.google.com/?q='+encodeURIComponent(e);
+const links=(P.links||[]).map(l=>({...l,href:l.href==='wa'?wa(l.msg||msg):l.href==='mapa'?mapa(end0):l.href}));
+const isOn=l=>/on-?line/i.test(l.nome);
+const prof0=P.profissao.split('·')[0].trim(), prof1=P.profissao.split('·').slice(1).join('·').trim();
+const $=s=>document.querySelector(s);
+/* botão fixo de WhatsApp: aparece quando o primeiro botão sai da tela */
+function fabInit(alvo){const fab=$('#fab');if(!fab)return;fab.href=wa(msg);fab.innerHTML=I.wa+'<span>'+esc(P.botaoFlutuante||P.botao||'Agendar pelo WhatsApp')+'</span>';
+ const t=alvo&&$(alvo);if(t&&'IntersectionObserver' in window){new IntersectionObserver(([e])=>fab.classList.toggle('on',!e.isIntersecting)).observe(t)}else fab.classList.add('on')}
+function riseInit(){if(!('IntersectionObserver' in window)){document.querySelectorAll('.rise').forEach(e=>e.classList.add('in'));return}
+ const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});document.querySelectorAll('.rise').forEach(el=>ro.observe(el))}
+
+const nm=P.nome.split(' '),last=nm.pop();
+const aligns=['','r','c'];
+const revs=P.depoimentos||[];
+$('#m').innerHTML=`
+ <section class="band hero c" id="s0">${img(P.foto,P.nome,1)}<div class="top"><span>${esc(prof0)}</span>${P.status?`<span><i></i>${esc(P.status)}</span>`:''}</div>
+  <div class="in"><p class="k">${esc(prof1||prof0)}</p><h1>${esc(nm.join(' '))} <em>${esc(last)}</em></h1><p>${esc(P.bio)}</p>
+  <div class="ctas"><a class="btn wa" id="cta" href="${wa(msg)}" target="_blank" rel="noopener">${I.wa}${esc(P.botao||'Agendar pelo WhatsApp')}</a><a class="btn glass" href="#s1">Ver serviços</a></div></div><span class="scroll">role ↓</span></section>
+ <section class="band" id="sL">${img(P.fotoLinks||P.galeria?.[0]?.img||P.foto,'')}<div class="menu"><h2>${rich(P.linksTitulo||'Por onde *começar?*')}</h2>${links.map(l=>`<a href="${esc(l.href)}"${ext(l.href)}><span class="i">${ic(l.ic)}</span><span><b>${esc(l.t)}</b><small>${esc(l.s||'')}</small></span><span class="ar">${I.dir}</span></a>`).join('')}</div></section>
+ ${P.servicos.map((s,i)=>`<section class="band svc ${aligns[i%3]}" id="s${i+1}">${img(s.img,s.t)}<div class="in"><span class="n">${String(i+1).padStart(2,'0')} / ${String(P.servicos.length).padStart(2,'0')}</span><h2>${esc(s.t)}</h2><p>${esc(s.d)}</p><div class="meta">${s.preco?`<span>${esc(s.preco)}</span>`:''}${s.dur?`<span>${esc(s.dur)}</span>`:''}</div><div class="ctas"><a class="btn wa" href="${wa('Olá! Vim pelo site e quero agendar: '+s.t)}" target="_blank" rel="noopener">${I.wa}Agendar ${esc(s.t.toLowerCase())}</a></div></div></section>`).join('')}
+ <section class="light"><div class="w ab"><div>${img(P.fotoSobre||P.foto,P.nome)}</div><div><p class="k">${esc(P.sobreKick||'Sobre')}</p><h2>${rich(P.sobreTitulo)}</h2>${P.sobre.map(t=>`<p>${esc(t)}</p>`).join('')}${P.numeros?`<div class="nums">${P.numeros.map(n=>`<div><b>${esc(n[0])}</b><span>${esc(n[1])}</span></div>`).join('')}</div>`:''}</div></div></section>
+ ${revs.length?`<div class="marq" aria-label="Depoimentos"><div class="tr">${[...revs,...revs].map(d=>`<q>${esc(d.t)}<small>${esc(d.n)}</small></q>`).join('')}</div></div>`:''}
+ <section class="light"><div class="w two"><div><p class="k">Dúvidas</p><h2>Perguntas <em>frequentes</em></h2><div class="faq">${P.faq.map(f=>`<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join('')}</div></div>
+  <div>${(P.locais||[]).map(l=>`<div class="addr"><p class="k">Onde ${esc(P.ondeVerbo||'estamos')}</p><b>${esc(l.nome)}</b><div class="r">${I.mapa}<span>${esc(l.endereco)}</span></div>${l.horario?`<div class="r">${I.relogio}<span>${esc(l.horario)}</span></div>`:''}${l.extra?`<div class="r">${I.cartao}<span>${esc(l.extra)}</span></div>`:''}${isOn(l)?'':`<a href="${mapa(l.endereco)}" target="_blank" rel="noopener">${I.mapa}Abrir no mapa</a>`}</div>`).join('')}</div></div></section>
+ <section class="band c" id="sF">${img(P.fotoFinal||P.foto,'')}<div class="in"><h2 style="font-size:clamp(48px,12vw,96px)">${rich(P.finalTitulo||'Vamos *marcar?*')}</h2><p>${esc(P.finalTexto||'')}</p><div class="ctas"><a class="btn wa" href="${wa(msg)}" target="_blank" rel="noopener">${I.wa}${esc(P.botao||'Agendar pelo WhatsApp')}</a></div></div></section>
+ <p class="foot">${esc(P.nome)} · ${esc(prof0)}${P.instagram?` · <a href="https://instagram.com/${esc(P.instagram.replace('@',''))}" target="_blank" rel="noopener">${esc(P.instagram)}</a>`:''}</p>`;
+const bands=[...document.querySelectorAll('.band')];
+$('#dots').innerHTML=bands.map((b,i)=>`<a href="#${b.id}" aria-label="Ir para a seção ${i+1}"></a>`).join('');
+const ds=[...document.querySelectorAll('#dots a')];
+if('IntersectionObserver' in window){const dio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=bands.indexOf(e.target);ds.forEach((d,j)=>d.classList.toggle('on',i===j))}}),{threshold:.5});bands.forEach(b=>dio.observe(b))}
+fabInit('#cta');
+}
+</script>
+</body>
+</html>
