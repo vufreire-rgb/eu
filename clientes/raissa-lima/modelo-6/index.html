@@ -101,6 +101,15 @@ p{margin:0}a{color:inherit;text-decoration:none}img{display:block;max-width:100%
 @media(min-width:900px){.fab{left:auto;right:56px;bottom:24px;width:320px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}html{scroll-snap-type:none}}
 .svc h2{font-size:clamp(38px,10.5vw,110px);hyphens:auto;-webkit-hyphens:auto}
+html{scroll-snap-type:none}.band,.light{scroll-snap-align:none}
+.hero .top{gap:8px;flex-wrap:wrap;justify-content:center}.hero .top span{font-size:12px;white-space:nowrap;padding:6px 11px}
+.hero .in{padding-top:110px}
+.menu,.btn.glass{backdrop-filter:none;-webkit-backdrop-filter:none}.menu{background:rgba(20,18,30,.72)}.btn.glass{background:rgba(255,255,255,.18)}
+.band.svc{display:block;min-height:0;background:var(--deep)}
+.band.svc>img{position:relative;inset:auto;height:auto;aspect-ratio:3/4;max-height:78svh}
+.band.svc::after{top:auto;height:90px;bottom:auto;margin-top:-90px;position:relative;display:block;background:linear-gradient(180deg,rgba(26,32,51,0),var(--deep))}
+.band.svc .in,.band.svc.r .in,.band.svc.c .in{align-items:flex-start;text-align:left;margin:0 auto;padding:6px 0 56px}
+@media(min-width:900px){.band.svc{display:grid;grid-template-columns:1fr 1fr;align-items:center}.band.svc>img{max-height:100svh;height:100svh;aspect-ratio:auto}.band.svc::after{display:none}.band.svc .in{padding:40px 6vw}}
 </style>
 </head>
 <body>
@@ -113,7 +122,7 @@ const PERFIL = {
  "nome": "Studio Raissa Lima",
  "apelido": "Raissa",
  "sigla": "LR",
- "profissao": "Sobrancelhas e cílios · Naturalidade das sobrancelhas aos lábios",
+ "profissao": "Sobrancelhas e cílios · Sobrancelhas · Cílios · Lábios",
  "status": "Atendimento com hora marcada",
  "bio": "Sobrancelhas, cílios e micropigmentação com técnicas naturais, no Residencial Santo Antônio em Taubaté.",
  "selos": [
@@ -290,7 +299,7 @@ const PERFIL = {
    "img": "fotos/labial.jpg"
   }
  ],
- "fotoFinal": "fotos/final.jpg"
+ "fotoFinal": "fotos/cindy.jpg"
 };
 {
 const P=PERFIL;
