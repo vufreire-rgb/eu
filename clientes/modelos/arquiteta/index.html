@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luiza Prado Arquitetura · Arquiteta</title>
+<meta name="description" content="Projetos de interiores e reformas que cabem no seu orçamento, com imagens 3D antes de qualquer gasto na obra.">
+<meta name="theme-color" content="#f4f2ee">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* LAYOUT "PORTFÓLIO": o trabalho em primeiro lugar. Cabeçalho enxuto, mosaico de projetos
+   com filtro por tipo, e cada projeto abre uma ficha lateral com fotos, área e ano.
+   Depois vêm serviços numerados, processo em linha e contato. */
+:root{--bg:#f4f2ee;--surface:#ffffff;--surface2:#e9e5de;--ink:#1a1a18;--soft:#6e6a63;--line:#dedad2;--line2:#c8c2b8;--brand:#1a1a18;--accent:#b08d6a;--deep:#1a1a18;--deep2:#2a2a27;--deepink:#f4f2ee;--deepsoft:rgba(244,242,238,.7);--wa:#16a34a;--r:4px;--r2:6px;--fh:'Cormorant Garamond',Georgia,serif;--fb:'DM Sans',system-ui,sans-serif;--fhw:500;--fhwi:500;--fhls:-.02em;--heropos:50% 30%;--sobrepos:50% 50%}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.6 var(--fb);overflow-x:clip}
+h1,h2,h3{font-family:var(--fh);font-weight:var(--fhw);letter-spacing:var(--fhls);line-height:1.05;margin:0}
+h2 em,h1 em{font-style:italic;font-weight:var(--fhwi)}
+p{margin:0}a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.ico{width:20px;height:20px;flex:none}
+.back{display:flex;align-items:center;gap:8px;background:#000;color:#fff;font-weight:700;font-size:14px;padding:10px max(5vw,18px);min-height:44px}
+.back span{opacity:.6;font-weight:500;margin-left:auto}
+.w{width:min(1240px,100% - 2*max(4vw,18px));margin:0 auto}
+.mono{font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:var(--soft)}
+
+/* cabeçalho */
+.hd{display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}
+.hd .lg{font-weight:700;letter-spacing:.3em;text-transform:uppercase;font-size:13px}
+.hd a{font-size:13px;font-weight:600;border:1px solid var(--ink);padding:8px 14px;border-radius:99px}
+.intro{display:grid;gap:22px;padding:40px 0 30px}
+.intro h1{font-size:clamp(40px,11vw,96px);line-height:.98}
+.intro .side{display:grid;gap:14px;align-content:end}
+.intro .me{display:flex;gap:14px;align-items:center}
+.intro .me img{width:58px;height:58px;border-radius:50%;object-fit:cover;filter:grayscale(1)}
+.intro .me b{display:block;font-weight:700}.intro .me small{color:var(--soft);font-size:13px}
+.intro p.b{color:var(--soft);font-size:16.5px;max-width:44ch}
+.intro .st{display:inline-flex;gap:8px;align-items:center;font-size:13px;font-weight:600}
+.intro .st i{width:7px;height:7px;border-radius:50%;background:#22c55e}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:99px;background:var(--ink);color:var(--bg);font-weight:700;font-size:15px;justify-self:start}
+.btn svg{width:20px;height:20px}
+.btn.ln{background:none;color:var(--ink);border:1px solid var(--ink)}
+
+/* filtros e mosaico */
+.flt{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:6px 0 16px;position:sticky;top:0;z-index:10;background:var(--bg)}
+.flt::-webkit-scrollbar{display:none}
+.flt button{flex:none;border:1px solid var(--line2);background:none;border-radius:99px;min-height:40px;padding:0 16px;font-size:13.5px;font-weight:600;cursor:pointer}
+.flt button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.flt span{margin-left:6px;opacity:.55;font-weight:500}
+.mos{display:grid;grid-template-columns:repeat(2,1fr);grid-auto-rows:150px;grid-auto-flow:dense;gap:8px}
+.pj{border:0;padding:0;background:var(--surface2);position:relative;overflow:hidden;cursor:pointer;text-align:left;border-radius:4px}
+.pj img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.pj:hover img{transform:scale(1.05)}
+.pj .lb{position:absolute;left:0;right:0;bottom:0;padding:30px 12px 10px;background:linear-gradient(transparent,rgba(0,0,0,.6));color:#fff;line-height:1.25}
+.pj .lb b{display:block;font-weight:700;font-size:14.5px}
+.pj .lb small{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+.pj.big{grid-column:span 2;grid-row:span 2}
+.pj.tall{grid-row:span 2}
+.pj.wide{grid-column:span 2}
+.pj[hidden]{display:none}
+
+/* serviços numerados */
+.sec{padding:80px 0 0}
+.sec h2{font-size:clamp(34px,8.5vw,64px);margin-top:10px}
+.svs{display:grid;gap:0;margin-top:30px;border-top:1px solid var(--ink)}
+.sv{display:grid;grid-template-columns:48px 1fr;gap:8px 14px;padding:22px 0;border-bottom:1px solid var(--line)}
+.sv .n{font-size:13px;font-weight:600;color:var(--soft);padding-top:6px}
+.sv h3{font-size:26px}
+.sv p{grid-column:2;color:var(--soft)}
+.sv .pr{grid-column:2;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.sv a{grid-column:2;justify-self:start;font-size:14px;font-weight:700;border-bottom:1px solid var(--ink);margin-top:4px}
+
+/* processo em linha */
+.proc{display:grid;gap:26px;margin-top:30px;position:relative}
+.proc div{position:relative;padding-left:30px}
+.proc div::before{content:"";position:absolute;left:0;top:8px;width:11px;height:11px;border:1.5px solid var(--ink);border-radius:50%;background:var(--bg)}
+.proc div::after{content:"";position:absolute;left:5.5px;top:22px;bottom:-26px;width:1px;background:var(--line2)}
+.proc div:last-child::after{display:none}
+.proc .mono{display:block}
+.proc b{display:block;font-family:var(--fh);font-weight:var(--fhw);font-size:24px;margin-top:2px}
+.proc p{color:var(--soft)}
+
+/* sobre */
+.ab{display:grid;gap:24px;margin-top:30px}
+.ab .im{aspect-ratio:4/5;overflow:hidden;border-radius:4px}.ab .im img{width:100%;height:100%;object-fit:cover}
+.ab p{color:var(--soft);font-size:16.5px}.ab p+p{margin-top:12px}
+.ab .nums{display:flex;gap:34px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.ab .nums b{display:block;font-family:var(--fh);font-size:44px;font-weight:var(--fhw);line-height:1}
+.ab .nums span{font-size:12.5px;color:var(--soft)}
+.lks{display:grid;gap:0;margin-top:22px;border-top:1px solid var(--line)}
+.lks a{display:flex;align-items:center;gap:12px;padding:15px 0;border-bottom:1px solid var(--line);font-weight:600}
+.lks a small{color:var(--soft);font-weight:400;margin-left:auto;font-size:13.5px;text-align:right}
+.lks a svg{width:18px;height:18px;color:var(--soft)}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:18px 0;display:flex;justify-content:space-between;gap:14px;font-weight:600;font-size:16.5px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:12px;height:12px;flex:none;margin-top:6px;background:linear-gradient(var(--ink),var(--ink)) center/12px 1.5px no-repeat,linear-gradient(var(--ink),var(--ink)) center/1.5px 12px no-repeat;transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 0 18px;color:var(--soft)}
+.ct{margin-top:80px;padding:44px 0 30px;border-top:1px solid var(--ink);display:grid;gap:18px}
+.ct h2{font-size:clamp(40px,10vw,84px)}
+.ct .ad{color:var(--soft)}
+.foot{color:var(--soft);font-size:12.5px;padding:24px 0 110px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.fab{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:30;min-height:56px;border-radius:99px;background:var(--ink);color:var(--bg);display:flex;align-items:center;justify-content:center;gap:10px;font-weight:700;box-shadow:0 16px 40px -12px rgba(0,0,0,.4);transform:translateY(150%);transition:transform .35s}
+.fab.on{transform:none}.fab svg{width:22px;height:22px;color:#25d366}
+
+/* ficha do projeto */
+.sh{position:fixed;inset:0;z-index:50;display:none}
+.sh.on{display:block}
+.sh .bg{position:absolute;inset:0;background:rgba(0,0,0,.45);animation:fi .25s}
+.sh .pn{position:absolute;right:0;top:0;bottom:0;width:min(560px,100%);background:var(--bg);overflow-y:auto;animation:sl .35s cubic-bezier(.2,.7,.2,1)}
+@keyframes fi{from{opacity:0}}@keyframes sl{from{transform:translateX(100%)}}
+.sh .x{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:var(--bg);border-bottom:1px solid var(--line);z-index:2}
+.sh .x button{width:44px;height:44px;border:1px solid var(--line2);border-radius:50%;background:none;font-size:22px;cursor:pointer}
+.sh .ims{display:grid;gap:6px;padding:6px}
+.sh .ims img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px}
+.sh .tx{padding:20px 18px 30px}
+.sh h3{font-size:34px}
+.sh dl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sh dt{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--soft);font-weight:600}
+.sh dd{margin:2px 0 0;font-weight:700}
+.sh p{color:var(--soft)}
+.sh .btn{margin-top:22px;width:100%}
+
+@media(min-width:900px){
+ .intro{grid-template-columns:1.5fr 1fr;gap:60px;padding:70px 0 50px}
+ .mos{grid-template-columns:repeat(4,1fr);grid-auto-rows:210px;gap:12px}
+ .mos .pj{grid-column:auto;grid-row:auto}
+ .mos .pj:nth-child(8n+1),.mos .pj:nth-child(8n+7){grid-column:span 2;grid-row:span 2}
+ .mos .pj:nth-child(8n+4){grid-column:span 2}
+ .mos .pj:nth-child(8n+5){grid-row:span 2}
+ .svs{grid-template-columns:1fr 1fr;gap:0 50px}
+ .proc{grid-template-columns:repeat(3,1fr);gap:30px}
+ .proc div{padding:30px 0 0}
+ .proc div::before{top:0}
+ .proc div::after{left:16px;right:-30px;top:5.5px;bottom:auto;width:auto;height:1px}
+ .ab{grid-template-columns:.8fr 1.2fr;gap:60px;align-items:center}
+ .two{display:grid;grid-template-columns:1fr 1fr;gap:60px}
+ .ct{grid-template-columns:1.4fr 1fr;align-items:end}
+ .fab{left:auto;right:24px;bottom:24px;width:300px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="w" id="m"></div>
+<a class="fab" id="fab" target="_blank" rel="noopener"></a>
+<div class="sh" id="sh" role="dialog" aria-modal="true" aria-labelledby="sht"><div class="bg" id="shbg"></div><div class="pn"><div class="x"><span class="mono" id="shk"></span><button id="shx" aria-label="Fechar">×</button></div><div id="shc"></div></div></div>
+<script>
+/* DADOS DO NEGÓCIO — é só editar aqui (o editor também). Fotos: troque os links pelos do cliente. */
+const PERFIL = {
+ "nome": "Luiza Prado Arquitetura",
+ "marca": "Luiza Prado",
+ "pessoa": "Luiza Prado",
+ "sigla": "LP",
+ "profissao": "Arquiteta · Interiores e reformas",
+ "registro": "CAU A000000-0",
+ "titulo": "Casas com a *sua cara*, do projeto à obra.",
+ "status": "Agenda aberta para projetos de 2027",
+ "foto": "fotos/f675e30335dc.jpg",
+ "fotoSobre": "fotos/9e9847f98caf.jpg",
+ "bio": "Projetos de interiores e reformas que cabem no seu orçamento, com imagens 3D antes de qualquer gasto na obra.",
+ "botao": "Pedir orçamento",
+ "mensagem": "Olá, Luiza! Vim pelo site e quero um orçamento de projeto.",
+ "projetos": [
+  {
+   "nome": "Apartamento Jardins",
+   "tipo": "Interiores",
+   "area": "92 m²",
+   "local": "São Paulo",
+   "ano": "2025",
+   "desc": "Integração de sala e cozinha, marcenaria sob medida e iluminação em camadas para um casal que recebe amigos toda semana.",
+   "fotos": [
+    "fotos/e0537aa9d58c.jpg",
+    "fotos/ba5ae3539ed0.jpg"
+   ]
+  },
+  {
+   "nome": "Casa Ipê",
+   "tipo": "Arquitetura",
+   "area": "240 m²",
+   "local": "Atibaia",
+   "ano": "2024",
+   "desc": "Casa térrea com grandes aberturas para o jardim e madeira aparente.",
+   "fotos": [
+    "fotos/00b388bea034.jpg",
+    "fotos/ce9595281851.jpg"
+   ]
+  },
+  {
+   "nome": "Quarto da Lia",
+   "tipo": "Reforma",
+   "area": "14 m²",
+   "local": "Campinas",
+   "ano": "2025",
+   "desc": "Quarto que cresce com a criança, com cores suaves e muito armário.",
+   "fotos": [
+    "fotos/cb93a649a41d.jpg",
+    "fotos/7290c2c9e975.jpg"
+   ]
+  },
+  {
+   "nome": "Escritório Norte",
+   "tipo": "Comercial",
+   "area": "180 m²",
+   "local": "São Paulo",
+   "ano": "2024",
+   "desc": "Planta livre, concreto aparente e mesas compartilhadas para uma equipe de 20 pessoas.",
+   "fotos": [
+    "fotos/b26f9f69f595.jpg"
+   ]
+  },
+  {
+   "nome": "Sala Terracota",
+   "tipo": "Interiores",
+   "area": "28 m²",
+   "local": "Santos",
+   "ano": "2026",
+   "desc": "Paleta quente, sofá de linho e peças garimpadas.",
+   "fotos": [
+    "fotos/e5a03f7a109d.jpg",
+    "fotos/b66263bc0d68.jpg"
+   ]
+  },
+  {
+   "nome": "Casa Vale",
+   "tipo": "Arquitetura",
+   "area": "310 m²",
+   "local": "Valinhos",
+   "ano": "2023",
+   "desc": "Volumes sobrepostos, piscina integrada e brises de madeira.",
+   "fotos": [
+    "fotos/7323b6ecac32.jpg",
+    "fotos/0d2f1643305a.jpg"
+   ]
+  },
+  {
+   "nome": "Living Areia",
+   "tipo": "Interiores",
+   "area": "40 m²",
+   "local": "São Paulo",
+   "ano": "2026",
+   "desc": "Tons de areia, texturas naturais e iluminação indireta.",
+   "fotos": [
+    "fotos/784d6c5a3978.jpg",
+    "fotos/56f9e50e2b79.jpg"
+   ]
+  },
+  {
+   "nome": "Canto de leitura",
+   "tipo": "Reforma",
+   "area": "8 m²",
+   "local": "Jundiaí",
+   "ano": "2025",
+   "desc": "Consultoria express que virou o lugar preferido da casa.",
+   "fotos": [
+    "fotos/4f1843dc56ff.jpg"
+   ]
+  }
+ ],
+ "servicosKick": "Serviços",
+ "servicosTitulo": "O que eu *faço*",
+ "servicos": [
+  {
+   "t": "Projeto de interiores",
+   "d": "Layout, marcenaria, iluminação e imagens 3D de cada ambiente."
+  },
+  {
+   "t": "Reforma completa",
+   "d": "Projeto executivo e acompanhamento da obra até a entrega das chaves."
+  },
+  {
+   "t": "Consultoria express",
+   "d": "Visita de 2 horas com orientações práticas e lista de compras.",
+   "preco": "R$ 490"
+  },
+  {
+   "t": "Projeto on-line",
+   "d": "Para qualquer cidade, com reuniões por vídeo e caderno de compras."
+  }
+ ],
+ "passosTitulo": "Do briefing às *chaves*",
+ "passos": [
+  [
+   "Briefing",
+   "Conversa sobre o espaço, o seu estilo e o orçamento."
+  ],
+  [
+   "Projeto",
+   "Plantas e imagens 3D para aprovar antes da obra."
+  ],
+  [
+   "Execução",
+   "Acompanhamento da obra e dos fornecedores até a entrega."
+  ]
+ ],
+ "sobreKick": "Sobre",
+ "sobreTitulo": "Casa boa é casa *vivida*",
+ "sobre": [
+  "Desenho espaços práticos e acolhedores, pensando em como você vive, e não em como a casa fica na foto.",
+  "Você acompanha cada etapa com imagens 3D, para decidir com segurança antes de gastar com a obra."
+ ],
+ "numeros": [
+  [
+   "120",
+   "projetos entregues"
+  ],
+  [
+   "9",
+   "anos de escritório"
+  ]
+ ],
+ "links": [
+  {
+   "ic": "brilho",
+   "t": "Consultoria express",
+   "s": "Uma visita, muitas ideias",
+   "href": "wa",
+   "msg": "Olá, Luiza! Quero a consultoria express."
+  },
+  {
+   "ic": "video",
+   "t": "Projeto on-line",
+   "s": "Para qualquer cidade",
+   "href": "wa",
+   "msg": "Olá, Luiza! Quero saber do projeto on-line."
+  },
+  {
+   "ic": "insta",
+   "t": "Instagram",
+   "s": "Antes e depois das obras",
+   "href": "https://instagram.com/"
+  }
+ ],
+ "depoimentos": [
+  {
+   "n": "Carolina e Pedro",
+   "t": "A Luiza entendeu exatamente como a gente vive. O apartamento ficou prático e lindo.",
+   "s": "Apartamento Jardins"
+  },
+  {
+   "n": "Fernanda M.",
+   "t": "Ver tudo em 3D antes da obra me deu muita segurança para decidir.",
+   "s": "Reforma"
+  }
+ ],
+ "depoTitulo": "Quem já *mora*",
+ "faq": [
+  [
+   "Quanto custa um projeto?",
+   "Depende da área e do escopo. Envio a proposta depois do briefing."
+  ],
+  [
+   "Faz só a decoração?",
+   "Sim, a consultoria express é ideal para isso."
+  ],
+  [
+   "Atende fora da cidade?",
+   "Sim, no formato on-line."
+  ],
+  [
+   "Indica fornecedores?",
+   "Sim, trabalho com uma rede de marceneiros e empreiteiros de confiança."
+  ]
+ ],
+ "locais": [
+  {
+   "nome": "Escritório",
+   "endereco": "Rua Projeto, 120, sala 8 · Centro",
+   "horario": "Seg a sex, 9h às 18h"
+  }
+ ],
+ "finalTitulo": "Vamos desenhar a *sua casa?*",
+ "instagram": "@luizaprado.arq",
+ "whatsapp": "5511999999999"
+};
+{
+const P=PERFIL;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rich=s=>esc(s).replace(/\*(.+?)\*/g,'<em>$1</em>');
+const wa=t=>'https://wa.me/'+String(P.whatsapp).replace(/\D/g,'')+'?text='+encodeURIComponent(t);
+const S=(p,f)=>`<svg class="ico" viewBox="0 0 24 24" fill="${f?'currentColor':'none'}" stroke="${f?'none':'currentColor'}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const I={
+ wa:S('<path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .1-1.7-.1a15 15 0 0 1-6.2-5.4c-.6-.9-1-2-1-3 0-1 .6-1.6.9-1.9.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.6 1 1.3 1.8 2.2 2.4.6.4 1.1.6 1.4.7.2.1.4 0 .5-.1l.8-.9c.2-.3.4-.2.6-.1l1.8.8c.3.1.5.2.5.4.1.1.1.6-.1 1.2Z"/>',1),
+ agenda:S('<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M8 14h3"/>'),
+ mapa:S('<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/>'),
+ alerta:S('<path d="M12 3 2 20h20L12 3Z"/><path d="M12 10v4M12 17.5v.01"/>'),
+ insta:S('<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5v.01"/>'),
+ relogio:S('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
+ cartao:S('<rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 10h19M6.5 15h4"/>'),
+ escudo:S('<path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/>'),
+ brilho:S('<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/>'),
+ acesso:S('<circle cx="12" cy="4.5" r="1.8"/><path d="M5 8.5h14M12 8.5V14m0 0-3.5 6.5M12 14l3.5 6.5"/>'),
+ coracao:S('<path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20Z"/>'),
+ video:S('<rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="m15.5 10.5 6-3.5v10l-6-3.5"/>'),
+ casa:S('<path d="M3 11 12 4l9 7M5.5 9.5V20h13V9.5"/>'),
+ seta:S('<path d="M7 17 17 7M8 7h9v9"/>'),
+ dir:S('<path d="M5 12h14M13 6l6 6-6 6"/>')
+};
+const ic=k=>I[k]||I.brilho;
+const msg=P.mensagem||'Olá! Vim pelo seu site e gostaria de agendar.';
+const ext=u=>/^https?:/.test(u)?' target="_blank" rel="noopener"':'';
+const img=(src,alt,eager)=>`<img src="${esc(src)}" alt="${esc(alt||'')}"${eager?' fetchpriority="high"':' loading="lazy"'} decoding="async">`;
+const first=P.nome.replace(/^(Dra?\.|Prof\.?a?)\s*/i,'').split(' ')[0];
+const end0=P.locais?.[0]?.endereco||'';
+const mapa=e=>'https://maps.google.com/?q='+encodeURIComponent(e);
+const links=(P.links||[]).map(l=>({...l,href:l.href==='wa'?wa(l.msg||msg):l.href==='mapa'?mapa(end0):l.href}));
+const isOn=l=>/on-?line/i.test(l.nome);
+const prof0=P.profissao.split('·')[0].trim(), prof1=P.profissao.split('·').slice(1).join('·').trim();
+const $=s=>document.querySelector(s);
+/* botão fixo de WhatsApp: aparece quando o primeiro botão sai da tela */
+function fabInit(alvo){const fab=$('#fab');if(!fab)return;fab.href=wa(msg);fab.innerHTML=I.wa+'<span>'+esc(P.botaoFlutuante||P.botao||'Agendar pelo WhatsApp')+'</span>';
+ const t=alvo&&$(alvo);if(t&&'IntersectionObserver' in window){new IntersectionObserver(([e])=>fab.classList.toggle('on',!e.isIntersecting)).observe(t)}else fab.classList.add('on')}
+function riseInit(){if(!('IntersectionObserver' in window)){document.querySelectorAll('.rise').forEach(e=>e.classList.add('in'));return}
+ const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});document.querySelectorAll('.rise').forEach(el=>ro.observe(el))}
+
+const PJ=P.projetos||[];
+const tipos=[...new Set(PJ.map(p=>p.tipo))];
+const sizes=['big','','tall','wide','tall','','wide','tall'];
+const l0=P.locais?.[0];
+$('#m').innerHTML=`
+ <header class="hd"><span class="lg">${esc(P.marca||P.nome)}</span><a href="${wa(msg)}" target="_blank" rel="noopener">Contato</a></header>
+ <section class="intro"><h1>${rich(P.titulo||P.bio)}</h1>
+  <div class="side"><div class="me">${img(P.foto,P.nome,1)}<span><b>${esc(P.pessoa||P.nome)}</b><small>${esc(prof0)}${P.registro?' · '+esc(P.registro):''}</small></span></div>
+   <p class="b">${esc(P.bio)}</p>${P.status?`<span class="st"><i></i>${esc(P.status)}</span>`:''}
+   <a class="btn" id="cta" href="${wa(msg)}" target="_blank" rel="noopener">${I.wa}${esc(P.botao||'Pedir orçamento')}</a></div></section>
+ <nav class="flt" aria-label="Filtrar projetos"><button aria-pressed="true" data-t="">Todos<span>${PJ.length}</span></button>${tipos.map(t=>`<button aria-pressed="false" data-t="${esc(t)}">${esc(t)}<span>${PJ.filter(p=>p.tipo===t).length}</span></button>`).join('')}</nav>
+ <div class="mos" id="mos">${PJ.map((p,i)=>`<button class="pj ${sizes[i%sizes.length]}" data-p="${i}" data-t="${esc(p.tipo)}">${img(p.fotos[0],p.nome)}<span class="lb"><b>${esc(p.nome)}</b><small>${esc(p.tipo)} · ${esc(p.area||'')}</small></span></button>`).join('')}</div>
+ <section class="sec" id="servicos"><p class="mono">${esc(P.servicosKick||'Serviços')}</p><h2>${rich(P.servicosTitulo)}</h2>
+  <div class="svs">${P.servicos.map((s,i)=>`<div class="sv"><span class="n">${String(i+1).padStart(2,'0')}</span><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p>${s.preco?`<span class="pr">${esc(s.preco)}</span>`:''}<a href="${wa('Olá! Quero saber sobre: '+s.t)}" target="_blank" rel="noopener">Conversar sobre isso →</a></div>`).join('')}</div></section>
+ ${P.passos?`<section class="sec"><p class="mono">Processo</p><h2>${rich(P.passosTitulo||'Como trabalho')}</h2><div class="proc">${P.passos.map((p,i)=>`<div><span class="mono">Etapa ${i+1}</span><b>${esc(p[0])}</b><p>${esc(p[1])}</p></div>`).join('')}</div></section>`:''}
+ <section class="sec" id="sobre"><p class="mono">${esc(P.sobreKick||'Sobre')}</p><h2>${rich(P.sobreTitulo)}</h2>
+  <div class="ab"><div class="im">${img(P.fotoSobre||P.foto,'')}</div><div>${P.sobre.map(t=>`<p>${esc(t)}</p>`).join('')}
+   ${P.numeros?`<div class="nums">${P.numeros.map(n=>`<div><b>${esc(n[0])}</b><span>${esc(n[1])}</span></div>`).join('')}</div>`:''}
+   <nav class="lks" aria-label="Links">${links.map(l=>`<a href="${esc(l.href)}"${ext(l.href)}>${ic(l.ic)}${esc(l.t)}<small>${esc(l.s||'')}</small></a>`).join('')}</nav></div></div></section>
+ <div class="two">
+  <section class="sec"><p class="mono">Dúvidas</p><h2>Perguntas</h2><div style="margin-top:20px;border-top:1px solid var(--ink)">${P.faq.map(f=>`<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join('')}</div></section>
+  ${P.depoimentos?`<section class="sec"><p class="mono">Clientes</p><h2>${rich(P.depoTitulo||'Quem já mora')}</h2><div style="margin-top:20px;border-top:1px solid var(--ink)">${P.depoimentos.map(d=>`<figure style="margin:0;padding:18px 0;border-bottom:1px solid var(--line)"><p style="font-family:var(--fh);font-size:21px;line-height:1.35">“${esc(d.t)}”</p><figcaption class="mono" style="margin-top:8px">${esc(d.n)}${d.s?' · '+esc(d.s):''}</figcaption></figure>`).join('')}</div></section>`:''}
+ </div>
+ <section class="ct"><h2>${rich(P.finalTitulo||'')}</h2><div style="display:grid;gap:12px">${l0?`<p class="ad">${esc(l0.endereco)}<br>${esc(l0.horario||'')}</p>`:''}<a class="btn" href="${wa(msg)}" target="_blank" rel="noopener">${I.wa}${esc(P.botao||'Pedir orçamento')}</a>${l0&&!isOn(l0)?`<a class="btn ln" href="${mapa(l0.endereco)}" target="_blank" rel="noopener">${I.mapa}Como chegar</a>`:''}</div></section>
+ <footer class="foot"><span>${esc(P.nome)}${P.registro?' · '+esc(P.registro):''}</span><span>${esc(P.instagram||'')}</span></footer>`;
+/* filtro do mosaico */
+const fb=[...document.querySelectorAll('.flt button')];
+fb.forEach(b=>b.onclick=()=>{fb.forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('.pj').forEach(p=>p.hidden=!!b.dataset.t&&p.dataset.t!==b.dataset.t)});
+/* ficha lateral do projeto */
+const sh=$('#sh');let lf;
+const open=i=>{const p=PJ[i];lf=document.activeElement;$('#shk').textContent=p.tipo;
+ $('#shc').innerHTML=`<div class="ims">${p.fotos.map(f=>img(f,p.nome)).join('')}</div><div class="tx"><h3 id="sht">${esc(p.nome)}</h3><dl><div><dt>Área</dt><dd>${esc(p.area||'—')}</dd></div><div><dt>Local</dt><dd>${esc(p.local||'—')}</dd></div><div><dt>Ano</dt><dd>${esc(p.ano||'—')}</dd></div></dl><p>${esc(p.desc||'')}</p><a class="btn" href="${wa('Olá! Vi o projeto '+p.nome+' no site e quero algo parecido.')}" target="_blank" rel="noopener">${I.wa}Quero um projeto assim</a></div>`;
+ sh.classList.add('on');document.body.style.overflow='hidden';$('#shx').focus()};
+const close=()=>{sh.classList.remove('on');document.body.style.overflow='';lf?.focus()};
+document.querySelectorAll('.pj').forEach(b=>b.onclick=()=>open(+b.dataset.p));
+$('#shx').onclick=close;$('#shbg').onclick=close;addEventListener('keydown',e=>{if(e.key==='Escape'&&sh.classList.contains('on'))close()});
+fabInit('#cta');
+}
+</script>
+</body>
+</html>

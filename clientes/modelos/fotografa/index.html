@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ana Clara Fotografia · Fotógrafa</title>
+<meta name="description" content="Fotos com luz natural e emoção de verdade, para guardar para sempre. Estúdio no centro e ensaios externos.">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* LAYOUT "FEED": um perfil de rede social próprio. Avatar com anel, números, destaques
+   redondos que abrem em tela cheia (como histórias, com barrinhas de tempo), grade de fotos
+   que abre em tamanho grande, e abaixo os pacotes e as informações. */
+:root{--bg:#ffffff;--surface:#ffffff;--surface2:#f2efec;--ink:#181512;--soft:#77706a;--line:#ebe6e1;--line2:#d6cfc8;--brand:#a0522d;--accent:#e7b78f;--deep:#181512;--deep2:#2a2420;--deepink:#fff;--deepsoft:rgba(255,255,255,.72);--wa:#16a34a;--r:14px;--r2:20px;--fh:'Fraunces',Georgia,serif;--fb:'Inter',system-ui,sans-serif;--fhw:600;--fhwi:500;--fhls:-.02em;--heropos:50% 30%;--sobrepos:50% 40%}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--fb);overflow-x:clip}
+h1,h2,h3{font-family:var(--fh);font-weight:var(--fhw);letter-spacing:var(--fhls);line-height:1.1;margin:0}
+h2 em{font-style:italic;font-weight:var(--fhwi)}
+p{margin:0}a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.ico{width:20px;height:20px;flex:none}
+.back{display:flex;align-items:center;gap:8px;background:#000;color:#fff;font-weight:700;font-size:14px;padding:10px max(5vw,18px);min-height:44px}
+.back span{opacity:.6;font-weight:500;margin-left:auto}
+.pg{width:min(940px,100%);margin:0 auto}
+.bar{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--line)}
+.bar b{font-weight:800;font-size:18px;letter-spacing:-.01em}
+.bar a{display:flex;gap:8px;align-items:center;font-weight:700;font-size:13.5px;color:var(--brand)}
+
+/* perfil */
+.pf{display:grid;grid-template-columns:auto 1fr;gap:6px 22px;align-items:center;padding:18px 16px 4px}
+.ring{width:92px;height:92px;border-radius:50%;padding:3px;background:conic-gradient(from 200deg,var(--brand),var(--accent),var(--brand))}
+.ring span{display:block;width:100%;height:100%;border-radius:50%;overflow:hidden;border:3px solid var(--bg)}
+.ring img{width:100%;height:100%;object-fit:cover;object-position:var(--heropos)}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);text-align:center}
+.nums b{display:block;font-weight:800;font-size:17px;line-height:1.2;white-space:nowrap}
+.nums span{font-size:12.5px;color:var(--soft)}
+.who{padding:12px 0 0;grid-column:1/-1}
+.who h1{font-family:var(--fb);font-weight:800;font-size:15.5px;letter-spacing:0}
+.who .cat{color:var(--soft);font-size:14px}
+.who p{margin-top:4px;white-space:pre-line}
+.who .st{display:inline-flex;align-items:center;gap:7px;margin-top:8px;font-size:13px;font-weight:700;background:var(--surface2);padding:5px 11px;border-radius:99px}
+.who .st i{width:7px;height:7px;border-radius:50%;background:#22c55e}
+.acts{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;padding:14px 0 4px;grid-column:1/-1}
+.acts a{min-height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:14px;background:var(--surface2)}
+.acts a.p{background:var(--brand);color:#fff}
+.acts a svg{width:18px;height:18px}
+.acts a.ic{width:42px}
+
+/* destaques */
+.hl{display:flex;gap:16px;overflow-x:auto;padding:16px 16px 10px;scrollbar-width:none}
+.hl::-webkit-scrollbar{display:none}
+.hl button{flex:none;border:0;background:none;padding:0;display:grid;justify-items:center;gap:6px;width:72px;cursor:pointer;font-size:12.5px;font-weight:600}
+.hl .c{width:68px;height:68px;border-radius:50%;padding:3px;border:1.5px solid var(--line2)}
+.hl .c img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.hl span.n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:72px}
+
+/* abas */
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:10}
+.tabs a{display:flex;justify-content:center;align-items:center;gap:7px;min-height:46px;font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);border-top:2px solid transparent;margin-top:-1px}
+.tabs a.on{color:var(--ink);border-top-color:var(--ink)}
+.tabs svg{width:16px;height:16px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.grid button{border:0;padding:0;background:var(--surface2);aspect-ratio:4/5;overflow:hidden;cursor:zoom-in;position:relative}
+.grid img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.grid button:hover img{transform:scale(1.04)}
+.grid button .tg{position:absolute;right:6px;top:6px;color:#fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
+.grid button .tg svg{width:18px;height:18px}
+
+/* blocos de informação */
+.blk{padding:44px 16px 0}
+.blk h2{font-size:30px}
+.blk .k{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--brand);margin-bottom:6px}
+.pk{display:grid;gap:10px;margin-top:18px}
+.pk a{display:grid;grid-template-columns:88px 1fr;gap:14px;align-items:center;border:1px solid var(--line);border-radius:16px;padding:8px;background:var(--surface)}
+.pk img{width:88px;height:88px;border-radius:11px;object-fit:cover}
+.pk b{display:block;font-weight:800;font-size:16px}
+.pk p{color:var(--soft);font-size:13.5px}
+.pk .pr{display:inline-block;margin-top:6px;font-weight:800;font-size:13.5px;color:var(--brand)}
+.lk{display:grid;gap:8px;margin-top:18px}
+.lk a{display:flex;align-items:center;gap:12px;min-height:58px;border:1px solid var(--line);border-radius:14px;padding:8px 14px;font-weight:700}
+.lk a small{display:block;font-weight:500;color:var(--soft);font-size:13px}
+.lk a .ar{margin-left:auto;color:var(--soft)}
+.steps{display:grid;gap:10px;margin-top:18px;counter-reset:s}
+.steps div{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start}
+.steps div::before{counter-increment:s;content:counter(s);width:40px;height:40px;border-radius:50%;background:var(--surface2);display:grid;place-items:center;font-weight:800}
+.steps b{display:block}.steps p{color:var(--soft);font-size:14px}
+.cm{display:grid;gap:14px;margin-top:18px}
+.cm figure{margin:0;display:grid;grid-template-columns:36px 1fr;gap:10px}
+.cm i{width:36px;height:36px;border-radius:50%;background:var(--surface2);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:13px;color:var(--brand)}
+.cm b{font-weight:800;margin-right:6px}
+.cm q{quotes:none}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:15px 0;display:flex;justify-content:space-between;gap:12px;font-weight:700}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:20px;line-height:1;color:var(--soft)}
+details[open] summary::after{content:"–"}
+details p{padding:0 0 15px;color:var(--soft)}
+.loc{margin-top:18px;border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:3px}
+.loc b{font-weight:800}.loc span{color:var(--soft);font-size:14px}
+.loc a{margin-top:8px;font-weight:700;color:var(--brand)}
+.end{text-align:center;padding:60px 16px 20px}
+.end h2{font-size:36px}
+.end a{display:inline-flex;align-items:center;gap:10px;margin-top:18px;min-height:54px;padding:0 26px;border-radius:12px;background:var(--wa);color:#fff;font-weight:800}
+.end a svg{width:22px;height:22px}
+.foot{text-align:center;color:var(--soft);font-size:12.5px;padding:10px 0 110px}
+.fab{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:30;min-height:56px;border-radius:14px;background:var(--wa);color:#fff;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:800;box-shadow:0 16px 40px -12px rgba(0,0,0,.45);transform:translateY(150%);transition:transform .35s}
+.fab.on{transform:none}.fab svg{width:22px;height:22px}
+
+/* histórias e foto ampliada */
+.ov{position:fixed;inset:0;z-index:50;background:#000;display:none;color:#fff}
+.ov.on{display:block}
+.ov .stage{position:absolute;inset:0;display:grid;place-items:center}
+.ov.story::before{content:"";position:absolute;left:0;right:0;top:0;height:120px;background:linear-gradient(rgba(0,0,0,.45),transparent);z-index:1}
+.ov .stage img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+.ov.story .stage img{width:100%;height:100%;object-fit:cover}
+.ov .pr{position:absolute;left:10px;right:10px;top:calc(10px + env(safe-area-inset-top));display:flex;gap:4px;z-index:2}
+.ov .pr i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.35);overflow:hidden}
+.ov .pr i b{display:block;height:100%;width:0;background:#fff}
+.ov .pr i.done b{width:100%}
+.ov .pr i.run b{animation:fill 4s linear forwards}
+@keyframes fill{to{width:100%}}
+.ov .hd{position:absolute;left:12px;right:12px;top:calc(24px + env(safe-area-inset-top));display:flex;align-items:center;gap:10px;z-index:2;font-weight:700;font-size:14px;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.ov .hd img{width:34px;height:34px;border-radius:50%;object-fit:cover}
+.ov .x{margin-left:auto;width:44px;height:44px;border:0;background:none;color:#fff;font-size:30px;line-height:1;cursor:pointer}
+.ov .cap{position:absolute;left:0;right:0;bottom:0;padding:60px 18px calc(22px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(0,0,0,.75));z-index:2;text-align:center}
+.ov .cap p{font-size:16px;margin-bottom:12px}
+.ov .cap a{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:99px;background:#fff;color:#111;font-weight:800;font-size:14px}
+.ov .cap a svg{width:18px;height:18px}
+.ov .nav{position:absolute;top:0;bottom:0;width:35%;z-index:1;border:0;background:none;cursor:pointer}
+.ov .nav.l{left:0}.ov .nav.r{right:0}
+
+@media(min-width:900px){
+ .pf{grid-template-columns:auto 1fr;padding:34px 40px 4px;gap:6px 60px}
+ .ring{width:150px;height:150px;grid-row:span 2}
+ .nums{justify-content:start;text-align:left;grid-template-columns:repeat(3,auto);gap:36px}
+ .pf .who{padding:0;grid-column:2}
+ .pf .acts{grid-column:2;padding:12px 0 0;grid-template-columns:auto auto auto;justify-content:start}
+ .pf .acts a{padding:0 22px}
+ .hl{padding:26px 40px 18px;gap:28px}
+ .hl button{width:86px}.hl .c{width:84px;height:84px}
+ .grid{gap:4px}
+ .blk{padding:60px 40px 0}
+ .two{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
+ .ov .stage{inset:20px 20%}
+ .fab{left:auto;right:24px;bottom:24px;width:300px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation-duration:0s!important}}
+</style>
+</head>
+<body>
+<div class="pg" id="m"></div>
+<a class="fab" id="fab" target="_blank" rel="noopener"></a>
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-label="Fotos">
+ <div class="pr" id="ovpr"></div>
+ <div class="hd"><span id="ovav"></span><span id="ovt"></span><button class="x" id="ovx" aria-label="Fechar">×</button></div>
+ <div class="stage" id="ovs"></div>
+ <button class="nav l" id="ovl" aria-label="Anterior"></button><button class="nav r" id="ovr" aria-label="Próxima"></button>
+ <div class="cap" id="ovc"></div>
+</div>
+<script>
+/* DADOS DO NEGÓCIO — é só editar aqui (o editor também). Fotos: troque os links pelos do cliente. */
+const PERFIL = {
+ "nome": "Ana Clara Fotografia",
+ "sigla": "AC",
+ "profissao": "Fotógrafa · Ensaios, gestantes e família",
+ "status": "Datas abertas para janeiro",
+ "foto": "fotos/43d5c8b4a141.jpg",
+ "bio": "Fotos com luz natural e emoção de verdade, para guardar para sempre. Estúdio no centro e ensaios externos.",
+ "botao": "Ver datas",
+ "botao2": "Pacotes",
+ "mensagem": "Olá, Ana! Vim pelo site e quero saber as datas para um ensaio.",
+ "numeros": [
+  [
+   "500+",
+   "ensaios"
+  ],
+  [
+   "15 dias",
+   "para entrega"
+  ],
+  [
+   "4,9",
+   "avaliação"
+  ]
+ ],
+ "destaques": [
+  {
+   "t": "Gestante",
+   "capa": "fotos/88604d32ce09.jpg",
+   "msg": "Olá, Ana! Quero um ensaio gestante.",
+   "cta": "Quero um ensaio gestante",
+   "fotos": [
+    {
+     "img": "fotos/782e31100af3.jpg",
+     "cap": "Ensaio gestante no estúdio, entre 28 e 34 semanas."
+    },
+    {
+     "img": "fotos/c73bbd317724.jpg",
+     "cap": "E depois, o newborn."
+    }
+   ]
+  },
+  {
+   "t": "Família",
+   "capa": "fotos/fc8384966cb2.jpg",
+   "msg": "Olá, Ana! Quero um ensaio de família.",
+   "cta": "Quero um ensaio de família",
+   "fotos": [
+    {
+     "img": "fotos/4f6154d78e3d.jpg",
+     "cap": "Família na praia, no fim da tarde."
+    },
+    {
+     "img": "fotos/118f9862d2f8.jpg",
+     "cap": "Ensaio leve, em casa ou ao ar livre."
+    },
+    {
+     "img": "fotos/f5c154239537.jpg",
+     "cap": "A família toda junta."
+    }
+   ]
+  },
+  {
+   "t": "Individual",
+   "capa": "fotos/7faf7e697095.jpg",
+   "msg": "Olá, Ana! Quero um ensaio individual.",
+   "cta": "Quero um ensaio individual",
+   "fotos": [
+    {
+     "img": "fotos/8714e786d22b.jpg",
+     "cap": "Luz natural no fim do dia."
+    },
+    {
+     "img": "fotos/93222ed6bafd.jpg",
+     "cap": "Retrato em estúdio."
+    },
+    {
+     "img": "fotos/247ca1c1afe3.jpg",
+     "cap": "Fotos para perfil profissional."
+    }
+   ]
+  },
+  {
+   "t": "Casamentos",
+   "capa": "fotos/c1925eb61a22.jpg",
+   "msg": "Olá, Ana! Quero orçamento para casamento.",
+   "cta": "Pedir orçamento",
+   "fotos": [
+    {
+     "img": "fotos/cc343abbb09d.jpg",
+     "cap": "Casamentos pequenos e elopements."
+    },
+    {
+     "img": "fotos/17226cc8dcbe.jpg",
+     "cap": "Pré-wedding ao ar livre."
+    }
+   ]
+  },
+  {
+   "t": "Bastidores",
+   "capa": "fotos/c83ca5d3f91e.jpg",
+   "msg": null,
+   "cta": "Agendar meu ensaio",
+   "fotos": [
+    {
+     "img": "fotos/ec36f6862b6f.jpg",
+     "cap": "Por trás das câmeras."
+    },
+    {
+     "img": "fotos/d1bc10099d50.jpg",
+     "cap": "O equipamento que vai com a gente."
+    }
+   ]
+  }
+ ],
+ "feed": [
+  {
+   "img": "fotos/40eef7434222.jpg",
+   "cap": "Ensaio individual"
+  },
+  {
+   "img": "fotos/7c23c0e89faf.jpg",
+   "cap": "Gestante",
+   "multi": true
+  },
+  {
+   "img": "fotos/be9dc37500ec.jpg",
+   "cap": "Família na praia"
+  },
+  {
+   "img": "fotos/bdee0bf5d873.jpg",
+   "cap": "Retrato em estúdio"
+  },
+  {
+   "img": "fotos/d44d03cbc13d.jpg",
+   "cap": "Casamento",
+   "multi": true
+  },
+  {
+   "img": "fotos/61058dc2c22b.jpg",
+   "cap": "Newborn"
+  },
+  {
+   "img": "fotos/b03dffd59df0.jpg",
+   "cap": "Pai e filhos"
+  },
+  {
+   "img": "fotos/5c84108586cc.jpg",
+   "cap": "Retrato"
+  },
+  {
+   "img": "fotos/55dd856281f2.jpg",
+   "cap": "Pré-wedding"
+  },
+  {
+   "img": "fotos/da794509ba61.jpg",
+   "cap": "Perfil profissional"
+  },
+  {
+   "img": "fotos/7a70f9e83fee.jpg",
+   "cap": "Ensaio externo"
+  },
+  {
+   "img": "fotos/6bd9ec3ba2d0.jpg",
+   "cap": "Retrato com luz natural"
+  }
+ ],
+ "servicosKick": "Pacotes",
+ "servicosTitulo": "Escolha o seu *ensaio*",
+ "servicosTexto": "Valores de referência. Toque no pacote para ver as datas.",
+ "servicos": [
+  {
+   "t": "Ensaio individual",
+   "d": "1h de ensaio e 20 fotos editadas.",
+   "preco": "a partir de R$ 450",
+   "img": "fotos/0e2c8d1be076.jpg"
+  },
+  {
+   "t": "Gestante",
+   "d": "Estúdio ou externo, figurinos inclusos.",
+   "preco": "a partir de R$ 650",
+   "img": "fotos/705cd62181fa.jpg"
+  },
+  {
+   "t": "Família",
+   "d": "Ensaio leve, em casa ou ao ar livre.",
+   "preco": "a partir de R$ 690",
+   "img": "fotos/8e681a36f9da.jpg"
+  },
+  {
+   "t": "Casamentos e eventos",
+   "d": "Cerimônias pequenas, aniversários e celebrações.",
+   "preco": "sob orçamento",
+   "img": "fotos/ae37be53823b.jpg"
+  }
+ ],
+ "links": [
+  {
+   "ic": "agenda",
+   "t": "Ver datas disponíveis",
+   "s": "Reserve o seu dia",
+   "href": "wa"
+  },
+  {
+   "ic": "coracao",
+   "t": "Vale-presente",
+   "s": "Dê um ensaio de presente",
+   "href": "wa",
+   "msg": "Olá, Ana! Quero um vale-presente de ensaio."
+  },
+  {
+   "ic": "insta",
+   "t": "Portfólio completo",
+   "s": "Últimos ensaios no Instagram",
+   "href": "https://instagram.com/"
+  }
+ ],
+ "passosTitulo": "Simples e *sem pressa*",
+ "passos": [
+  [
+   "Escolha a data",
+   "Me chame e reservamos o dia."
+  ],
+  [
+   "Ensaio",
+   "Eu te guio em cada pose, sem você precisar saber posar."
+  ],
+  [
+   "Galeria on-line",
+   "Fotos editadas em até 15 dias, prontas para baixar."
+  ]
+ ],
+ "depoimentos": [
+  {
+   "n": "Mariana L.",
+   "t": "Eu travo na frente da câmera e ela me deixou super à vontade. As fotos ficaram lindas."
+  },
+  {
+   "n": "Renata e Caio",
+   "t": "Nosso ensaio de família virou quadro na sala. Obrigada pelo carinho com as crianças!"
+  },
+  {
+   "n": "Bruna S.",
+   "t": "Fiz o gestante e o newborn. Recebi tudo antes do prazo."
+  }
+ ],
+ "depoTitulo": "Quem já *fotografou*",
+ "sobreKick": "Sobre",
+ "sobreTitulo": "Fotografar é guardar o *agora*",
+ "sobre": [
+  "Fotografo pessoas com calma e direção leve, para que você fique à vontade.",
+  "As fotos chegam em uma galeria on-line, prontas para baixar e imprimir."
+ ],
+ "faq": [
+  [
+   "Preciso saber posar?",
+   "Não. Eu te oriento durante todo o ensaio."
+  ],
+  [
+   "Quantas fotos recebo?",
+   "Depende do pacote, a partir de 20 editadas."
+  ],
+  [
+   "Atende outras cidades?",
+   "Sim, com taxa de deslocamento."
+  ],
+  [
+   "Posso levar roupas?",
+   "Pode e deve! Eu te ajudo a escolher antes."
+  ]
+ ],
+ "locais": [
+  {
+   "nome": "Estúdio",
+   "endereco": "Rua da Luz, 33 · Centro",
+   "horario": "Com hora marcada"
+  }
+ ],
+ "finalTitulo": "Vamos criar *memórias?*",
+ "instagram": "@anaclara.foto",
+ "whatsapp": "5511999999999"
+};
+{
+const P=PERFIL;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rich=s=>esc(s).replace(/\*(.+?)\*/g,'<em>$1</em>');
+const wa=t=>'https://wa.me/'+String(P.whatsapp).replace(/\D/g,'')+'?text='+encodeURIComponent(t);
+const S=(p,f)=>`<svg class="ico" viewBox="0 0 24 24" fill="${f?'currentColor':'none'}" stroke="${f?'none':'currentColor'}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const I={
+ wa:S('<path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .1-1.7-.1a15 15 0 0 1-6.2-5.4c-.6-.9-1-2-1-3 0-1 .6-1.6.9-1.9.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.6 1 1.3 1.8 2.2 2.4.6.4 1.1.6 1.4.7.2.1.4 0 .5-.1l.8-.9c.2-.3.4-.2.6-.1l1.8.8c.3.1.5.2.5.4.1.1.1.6-.1 1.2Z"/>',1),
+ agenda:S('<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M8 14h3"/>'),
+ mapa:S('<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/>'),
+ alerta:S('<path d="M12 3 2 20h20L12 3Z"/><path d="M12 10v4M12 17.5v.01"/>'),
+ insta:S('<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5v.01"/>'),
+ relogio:S('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
+ cartao:S('<rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 10h19M6.5 15h4"/>'),
+ escudo:S('<path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/>'),
+ brilho:S('<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/>'),
+ acesso:S('<circle cx="12" cy="4.5" r="1.8"/><path d="M5 8.5h14M12 8.5V14m0 0-3.5 6.5M12 14l3.5 6.5"/>'),
+ coracao:S('<path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20Z"/>'),
+ video:S('<rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="m15.5 10.5 6-3.5v10l-6-3.5"/>'),
+ casa:S('<path d="M3 11 12 4l9 7M5.5 9.5V20h13V9.5"/>'),
+ seta:S('<path d="M7 17 17 7M8 7h9v9"/>'),
+ dir:S('<path d="M5 12h14M13 6l6 6-6 6"/>')
+};
+const ic=k=>I[k]||I.brilho;
+const msg=P.mensagem||'Olá! Vim pelo seu site e gostaria de agendar.';
+const ext=u=>/^https?:/.test(u)?' target="_blank" rel="noopener"':'';
+const img=(src,alt,eager)=>`<img src="${esc(src)}" alt="${esc(alt||'')}"${eager?' fetchpriority="high"':' loading="lazy"'} decoding="async">`;
+const first=P.nome.replace(/^(Dra?\.|Prof\.?a?)\s*/i,'').split(' ')[0];
+const end0=P.locais?.[0]?.endereco||'';
+const mapa=e=>'https://maps.google.com/?q='+encodeURIComponent(e);
+const links=(P.links||[]).map(l=>({...l,href:l.href==='wa'?wa(l.msg||msg):l.href==='mapa'?mapa(end0):l.href}));
+const isOn=l=>/on-?line/i.test(l.nome);
+const prof0=P.profissao.split('·')[0].trim(), prof1=P.profissao.split('·').slice(1).join('·').trim();
+const $=s=>document.querySelector(s);
+/* botão fixo de WhatsApp: aparece quando o primeiro botão sai da tela */
+function fabInit(alvo){const fab=$('#fab');if(!fab)return;fab.href=wa(msg);fab.innerHTML=I.wa+'<span>'+esc(P.botaoFlutuante||P.botao||'Agendar pelo WhatsApp')+'</span>';
+ const t=alvo&&$(alvo);if(t&&'IntersectionObserver' in window){new IntersectionObserver(([e])=>fab.classList.toggle('on',!e.isIntersecting)).observe(t)}else fab.classList.add('on')}
+function riseInit(){if(!('IntersectionObserver' in window)){document.querySelectorAll('.rise').forEach(e=>e.classList.add('in'));return}
+ const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});document.querySelectorAll('.rise').forEach(el=>ro.observe(el))}
+
+const D=P.destaques||[],F=P.feed||(P.galeria||[]).map(g=>({img:g.img,cap:g.t}));
+const handle=(P.instagram||'').replace('@','')||P.nome.toLowerCase().replace(/\s+/g,'');
+const gridI='<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>';
+const infoI='<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>';
+const stackI='<svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M7 3h12a2 2 0 0 1 2 2v12h-2V5H7z"/><rect x="3" y="7" width="14" height="14" rx="2"/></svg>';
+$('#m').innerHTML=`
+ <div class="bar"><b>${esc(handle)}</b>${P.status?`<a href="${wa(msg)}" target="_blank" rel="noopener">${esc(P.status)}</a>`:''}</div>
+ <section class="pf">
+  <div class="ring"><span>${img(P.foto,P.nome,1)}</span></div>
+  <div class="nums">${(P.numeros||[]).slice(0,3).map(n=>`<div><b>${esc(n[0])}</b><span>${esc(n[1])}</span></div>`).join('')}</div>
+  <div class="who"><h1>${esc(P.nome)}</h1><p class="cat">${esc(P.profissao)}</p><p>${esc(P.bio)}</p></div>
+  <div class="acts"><a class="p" id="cta" href="${wa(msg)}" target="_blank" rel="noopener">${I.wa}${esc(P.botao||'Agendar')}</a><a href="#pacotes">${esc(P.botao2||'Pacotes')}</a>${end0?`<a class="ic" href="${mapa(end0)}" target="_blank" rel="noopener" aria-label="Endereço">${I.mapa}</a>`:''}</div>
+ </section>
+ <nav class="hl" aria-label="Destaques">${D.map((d,i)=>`<button data-h="${i}"><span class="c">${img(d.capa||d.fotos[0].img,'')}</span><span class="n">${esc(d.t)}</span></button>`).join('')}</nav>
+ <div class="tabs"><a class="on" href="#grade">${gridI}Fotos</a><a href="#pacotes">${I.cartao}Pacotes</a><a href="#info">${infoI}Infos</a></div>
+ <div class="grid" id="grade">${F.map((f,i)=>`<button data-f="${i}" aria-label="Ampliar foto${f.cap?': '+esc(f.cap):''}">${img(f.img,f.cap||'')}${f.multi?`<span class="tg">${stackI}</span>`:''}</button>`).join('')}</div>
+ <section class="blk" id="pacotes"><p class="k">${esc(P.servicosKick||'Pacotes')}</p><h2>${rich(P.servicosTitulo||'Ensaios')}</h2>
+  <div class="pk">${P.servicos.map(s=>`<a href="${wa('Olá! Quero saber do pacote: '+s.t)}" target="_blank" rel="noopener">${img(s.img,s.t)}<span><b>${esc(s.t)}</b><p>${esc(s.d)}</p>${s.preco?`<span class="pr">${esc(s.preco)}</span>`:''}</span></a>`).join('')}</div>
+  ${P.servicosTexto?`<p style="color:var(--soft);font-size:13px;margin-top:10px">${esc(P.servicosTexto)}</p>`:''}</section>
+ <div class="two">
+  <section class="blk"><p class="k">Links</p><h2>Atalhos</h2><nav class="lk">${links.map(l=>`<a href="${esc(l.href)}"${ext(l.href)}>${ic(l.ic)}<span>${esc(l.t)}<small>${esc(l.s||'')}</small></span><span class="ar">${I.dir}</span></a>`).join('')}</nav></section>
+  ${P.passos?`<section class="blk"><p class="k">Como funciona</p><h2>${rich(P.passosTitulo||'')}</h2><div class="steps">${P.passos.map(p=>`<div><span><b>${esc(p[0])}</b><p>${esc(p[1])}</p></span></div>`).join('')}</div></section>`:''}
+ </div>
+ ${P.depoimentos?`<section class="blk"><p class="k">Comentários</p><h2>${rich(P.depoTitulo||'Quem já fotografou')}</h2><div class="cm">${P.depoimentos.map(d=>`<figure><i>${esc(d.n.split(' ').filter(w=>w.length>1).map(w=>w[0]).join('').slice(0,2))}</i><p><b>${esc(d.n)}</b><q>${esc(d.t)}</q></p></figure>`).join('')}</div></section>`:''}
+ <div class="two" id="info">
+  <section class="blk"><p class="k">Dúvidas</p><h2>Antes do ensaio</h2><div style="margin-top:10px">${P.faq.map(f=>`<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join('')}</div></section>
+  <section class="blk"><p class="k">${esc(P.sobreKick||'Sobre')}</p><h2>${rich(P.sobreTitulo)}</h2>${P.sobre.map(t=>`<p style="color:var(--soft);margin-top:10px">${esc(t)}</p>`).join('')}
+   ${(P.locais||[]).map(l=>`<div class="loc"><b>${esc(l.nome)}</b><span>${esc(l.endereco)}</span><span>${esc(l.horario||'')}</span>${isOn(l)?'':`<a href="${mapa(l.endereco)}" target="_blank" rel="noopener">Abrir no mapa →</a>`}</div>`).join('')}</section>
+ </div>
+ <section class="end"><h2>${rich(P.finalTitulo||'')}</h2><a href="${wa(msg)}" target="_blank" rel="noopener">${I.wa}${esc(P.botao||'Agendar')}</a></section>
+ <p class="foot">${esc(P.nome)}${P.instagram?' · '+esc(P.instagram):''}</p>`;
+
+/* visualizador: destaques (passam sozinhos a cada 4s) e fotos da grade (ampliadas) */
+const ov=$('#ov');let items=[],k=0,story=false,tmr,lastFocus;
+$('#ovav').innerHTML=img(P.foto,'');
+const show=()=>{const it=items[k];$('#ovs').innerHTML=img(it.img,it.cap||'',1);
+ $('#ovc').innerHTML=(it.cap?`<p>${esc(it.cap)}</p>`:'')+(story?`<a href="${wa(it.msg||msg)}" target="_blank" rel="noopener">${I.wa}${esc(it.cta||'Quero um ensaio assim')}</a>`:'');
+ $('#ovpr').innerHTML=story?items.map((_,i)=>`<i class="${i<k?'done':i===k?'run':''}"><b></b></i>`).join(''):'';
+ clearTimeout(tmr);if(story&&!matchMedia('(prefers-reduced-motion:reduce)').matches)tmr=setTimeout(()=>step(1),4000)};
+const step=d=>{const n=k+d;if(n<0)return;if(n>=items.length){close();return}k=n;show()};
+const open=(list,i,isStory,title)=>{items=list;k=i;story=isStory;ov.classList.toggle('story',isStory);$('#ovt').textContent=title;lastFocus=document.activeElement;ov.classList.add('on');document.body.style.overflow='hidden';show();$('#ovx').focus()};
+const close=()=>{clearTimeout(tmr);ov.classList.remove('on');document.body.style.overflow='';lastFocus?.focus()};
+document.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{const d=D[b.dataset.h];open(d.fotos.map(f=>({...f,msg:d.msg,cta:d.cta})),0,true,d.t)});
+document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>open(F,+b.dataset.f,false,handle));
+$('#ovx').onclick=close;$('#ovl').onclick=()=>step(-1);$('#ovr').onclick=()=>step(1);
+addEventListener('keydown',e=>{if(!ov.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+fabInit('#cta');
+}
+</script>
+</body>
+</html>

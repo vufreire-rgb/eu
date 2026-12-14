@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dra. Beatriz Campos · Advogada</title>
+<meta name="description" content="Orientação jurídica clara, sem juridiquês, para você entender seus direitos e tomar a melhor decisão.">
+<meta name="theme-color" content="#f6f3ed">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* LAYOUT "REVISTA": página editorial, como uma revista. Cabeçalho de edição, nome em serifa
+   enorme, retrato em preto e branco com legenda, índice numerado que leva às seções,
+   capitular, citação em destaque e perguntas em formato de entrevista. */
+:root{--bg:#f6f3ed;--surface:#ffffff;--surface2:#ece7dd;--ink:#16181f;--soft:#5d5f68;--line:#dcd6cb;--line2:#c9c1b3;--brand:#1c2540;--accent:#9a6a2c;--deep:#1c2540;--deep2:#263052;--deepink:#f6f3ed;--deepsoft:rgba(246,243,237,.7);--wa:#16a34a;--r:0px;--r2:0px;--fh:'Playfair Display',Georgia,serif;--fb:'Inter',system-ui,sans-serif;--fhw:600;--fhwi:500;--fhls:-.015em;--heropos:50% 20%;--sobrepos:50% 40%}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 var(--fb);overflow-x:clip}
+h1,h2,h3{font-family:var(--fh);font-weight:var(--fhw);letter-spacing:var(--fhls);line-height:1.02;margin:0}
+h1 em,h2 em{font-style:italic;font-weight:var(--fhwi);color:var(--accent)}
+p{margin:0}a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.ico{width:20px;height:20px;flex:none}
+.back{display:flex;align-items:center;gap:8px;background:#000;color:#fff;font-weight:700;font-size:14px;padding:10px max(5vw,18px);min-height:44px}
+.back span{opacity:.6;font-weight:500;margin-left:auto}
+.w{width:min(1080px,100% - 2*max(5vw,20px));margin:0 auto}
+.cap{font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--soft)}
+.rule{border:0;border-top:1px solid var(--ink);margin:0}
+.rule2{border:0;border-top:3px double var(--ink);margin:0}
+
+/* cabeçalho de revista */
+.mast{display:flex;justify-content:space-between;gap:10px;padding:14px 0 10px;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
+.mast span:last-child{text-align:right}
+.title{padding:22px 0 18px;text-align:center}
+.title .cap{color:var(--accent)}
+.title h1{font-size:clamp(56px,17vw,150px);margin:10px 0 6px;line-height:.92}
+.title .pf{font-family:var(--fh);font-style:italic;font-size:clamp(20px,5.4vw,30px);color:var(--soft)}
+.cover{display:grid;gap:22px;padding:24px 0 0}
+.portrait{margin:0}
+.portrait .im{aspect-ratio:4/5;overflow:hidden;background:var(--surface2)}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:var(--heropos);filter:grayscale(1) contrast(1.05)}
+.portrait figcaption{font-size:13px;color:var(--soft);padding-top:8px;border-bottom:1px solid var(--line);padding-bottom:10px;font-style:italic}
+.intro .lede{font-family:var(--fh);font-size:24px;line-height:1.35}
+.intro .lede::first-letter{float:left;font-size:4.1em;line-height:.8;padding:6px 10px 0 0;color:var(--accent);font-weight:700}
+.intro .by{margin-top:16px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
+.intro .by span{color:var(--soft);font-weight:500}
+.cta{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 24px;background:var(--brand);color:var(--bg);font-weight:700;font-size:15px;letter-spacing:.06em;text-transform:uppercase;margin-top:20px}
+.cta svg{width:20px;height:20px}
+.cta.ln{background:none;color:var(--ink);border:1px solid var(--ink)}
+.st{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-size:13px;font-weight:600}
+.st i{width:8px;height:8px;border-radius:50%;background:#22c55e}
+
+/* índice */
+.toc{margin-top:46px}
+.toc h2{font-size:15px;font-family:var(--fb);letter-spacing:.24em;text-transform:uppercase;font-weight:800;padding:12px 0}
+.toc a{display:grid;grid-template-columns:54px 1fr auto;gap:12px;align-items:baseline;padding:16px 0;border-top:1px solid var(--line)}
+.toc a:last-child{border-bottom:1px solid var(--line)}
+.toc .n{font-family:var(--fh);font-size:30px;color:var(--accent);line-height:1}
+.toc b{font-family:var(--fh);font-weight:var(--fhw);font-size:22px;line-height:1.15;display:block}
+.toc small{color:var(--soft);font-size:14px}
+.toc .p{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);font-weight:700}
+
+/* matérias */
+.sec{margin-top:70px}
+.sec .hd{display:flex;align-items:baseline;gap:14px;padding:10px 0 14px}
+.sec .hd .n{font-family:var(--fh);font-size:20px;color:var(--accent)}
+.sec h2{font-size:clamp(38px,10vw,72px);margin-top:16px}
+.arts{display:grid;gap:34px;margin-top:28px}
+.art{display:grid;gap:12px}
+.art .im{aspect-ratio:3/2;overflow:hidden}
+.art img{width:100%;height:100%;object-fit:cover;filter:grayscale(1)}
+.art .k{font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:800;color:var(--accent)}
+.art h3{font-size:30px}
+.art p{color:var(--soft)}
+.art .more{font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid var(--ink);justify-self:start;padding-bottom:2px}
+.pull{margin:60px 0 0;padding:30px 0;border-top:3px double var(--ink);border-bottom:3px double var(--ink);text-align:center}
+.pull q{display:block;font-family:var(--fh);font-style:italic;font-size:clamp(28px,7.6vw,52px);line-height:1.2;quotes:"“" "”"}
+.pull cite{display:block;margin-top:14px;font-style:normal;font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--soft)}
+
+/* perfil */
+.prof{display:grid;gap:24px;margin-top:26px}
+.prof .cols p{margin-bottom:14px}
+.prof .cols p:first-child::first-letter{float:left;font-family:var(--fh);font-size:3.6em;line-height:.8;padding:6px 8px 0 0;color:var(--accent)}
+.prof .side{border-left:3px solid var(--accent);padding-left:18px;display:grid;gap:16px;align-content:start}
+.prof .side b{display:block;font-family:var(--fh);font-size:46px;line-height:1}
+.prof .side span{font-size:13px;color:var(--soft);letter-spacing:.06em;text-transform:uppercase;font-weight:600}
+.prof .im{aspect-ratio:16/10;overflow:hidden}.prof .im img{width:100%;height:100%;object-fit:cover;filter:grayscale(1)}
+
+/* passos */
+.stp{display:grid;gap:0;margin-top:26px;counter-reset:s}
+.stp div{display:grid;grid-template-columns:auto 1fr;gap:18px;padding:18px 0;border-top:1px solid var(--line)}
+.stp div::before{counter-increment:s;content:counter(s,upper-roman) ".";font-family:var(--fh);font-size:30px;color:var(--accent);min-width:44px}
+.stp b{font-family:var(--fh);font-size:22px;font-weight:var(--fhw);display:block}
+.stp p{color:var(--soft)}
+
+/* entrevista */
+.qa{margin-top:26px;display:grid;gap:22px}
+.qa div{display:grid;gap:6px}
+.qa .q{font-family:var(--fh);font-size:21px;font-weight:var(--fhw);line-height:1.3}
+.qa .q::before{content:"— ";color:var(--accent)}
+.qa .a{color:var(--soft)}
+
+/* classificados */
+.box{margin-top:26px;border:1px solid var(--ink);padding:22px;display:grid;gap:6px;position:relative}
+.box::before{content:"";position:absolute;inset:4px;border:1px solid var(--line);pointer-events:none}
+.box .cap{color:var(--accent)}
+.box b{font-family:var(--fh);font-size:26px;font-weight:var(--fhw);line-height:1.2}
+.box span{color:var(--soft)}
+.box .cta{margin-top:12px}
+.end{text-align:center;margin-top:80px;padding:40px 0;border-top:3px double var(--ink)}
+.end h2{font-size:clamp(40px,11vw,80px)}
+.end .cta{max-width:360px;margin:24px auto 0}
+.foot{text-align:center;color:var(--soft);font-size:12.5px;padding:24px 0 110px;border-top:1px solid var(--line)}
+.fab{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:30;min-height:56px;background:var(--wa);color:#fff;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:14.5px;box-shadow:0 16px 40px -12px rgba(0,0,0,.4);transform:translateY(150%);transition:transform .35s}
+.fab.on{transform:none}.fab svg{width:22px;height:22px}
+
+@media(min-width:900px){
+ .cover{grid-template-columns:1.05fr 1fr;gap:48px;align-items:start}
+ .intro{padding-top:10px}
+ .arts{grid-template-columns:1fr 1fr;gap:48px 40px}
+ .prof{grid-template-columns:2fr 1fr;gap:40px}
+ .prof .cols{columns:2;column-gap:32px}
+ .stp{grid-template-columns:repeat(3,1fr);gap:0 30px}
+ .qa{grid-template-columns:1fr 1fr;gap:28px 40px}
+ .fab{left:auto;right:24px;bottom:24px;width:320px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="w" id="m"></div>
+<a class="fab" id="fab" target="_blank" rel="noopener"></a>
+<script>
+/* DADOS DO NEGÓCIO — é só editar aqui (o editor também). Fotos: troque os links pelos do cliente. */
+const PERFIL = {
+ "nome": "Dra. Beatriz Campos",
+ "sigla": "BC",
+ "profissao": "Advogada · Família e previdenciário",
+ "registro": "OAB/SP 000.000",
+ "nomeRich": "Beatriz *Campos*",
+ "revista": "Direito de família e previdência",
+ "legenda": "Beatriz Campos atende presencialmente e por vídeo.",
+ "status": "Atendimento por vídeo em todo o Brasil",
+ "foto": "fotos/2d9ed412456f.jpg",
+ "fotoSobre": "fotos/d293ff7bdf27.jpg",
+ "bio": "Orientação jurídica clara, sem juridiquês, para você entender seus direitos e tomar a melhor decisão.",
+ "botao": "Falar com a advogada",
+ "mensagem": "Olá, Dra. Beatriz! Vim pelo site e gostaria de uma orientação.",
+ "links": [
+  {
+   "ic": "agenda",
+   "t": "Agendar consulta",
+   "s": "Presencial ou por vídeo",
+   "href": "wa",
+   "msg": "Olá, Dra. Beatriz! Gostaria de agendar uma consulta."
+  },
+  {
+   "ic": "cartao",
+   "t": "Análise de aposentadoria",
+   "s": "Envie seu CNIS e eu analiso",
+   "href": "wa",
+   "msg": "Olá! Gostaria de uma análise da minha aposentadoria."
+  },
+  {
+   "ic": "mapa",
+   "t": "Escritório",
+   "s": "Abrir no mapa",
+   "href": "mapa"
+  },
+  {
+   "ic": "insta",
+   "t": "Instagram",
+   "s": "Seus direitos em poucas palavras",
+   "href": "https://instagram.com/"
+  }
+ ],
+ "servicosKick": "Áreas de atuação",
+ "servicosTitulo": "Onde eu posso *ajudar*",
+ "servicos": [
+  {
+   "k": "Família",
+   "t": "Divórcio e guarda",
+   "d": "Consensual ou litigioso, com foco em acordo e na proteção dos filhos.",
+   "img": "fotos/3c02de377608.jpg"
+  },
+  {
+   "k": "Família",
+   "t": "Pensão alimentícia",
+   "d": "Pedido, revisão e cobrança de pensão, com cálculo transparente.",
+   "img": "fotos/b01e6c48f38f.jpg"
+  },
+  {
+   "k": "Previdenciário",
+   "t": "Aposentadoria",
+   "d": "Planejamento, pedido no INSS e revisão de benefício já concedido.",
+   "img": "fotos/6fdee1b18104.jpg"
+  },
+  {
+   "k": "Previdenciário",
+   "t": "Auxílio-doença e BPC",
+   "d": "Benefícios por incapacidade e assistenciais, do pedido ao recurso.",
+   "img": "fotos/924ab3a30db6.jpg"
+  }
+ ],
+ "citacao": "Ninguém deveria assinar um acordo ou pedir um benefício sem entender o que está fazendo.",
+ "sobreKick": "Perfil",
+ "sobreTitulo": "Direito com *escuta*",
+ "sobre": [
+  "Advogo há mais de dez anos nas áreas de família e previdência. Antes de falar em processo, eu escuto: muitas vezes o melhor caminho é um acordo bem feito.",
+  "Cada cliente é atendido diretamente por mim, do primeiro contato ao fim do caso, com atualizações pelo WhatsApp sempre que algo muda.",
+  "Atendo no escritório, no centro, e por vídeo para quem está em outra cidade, já que os processos são eletrônicos."
+ ],
+ "numeros": [
+  [
+   "10+",
+   "anos de advocacia"
+  ],
+  [
+   "1 a 1",
+   "atendimento direto"
+  ],
+  [
+   "100%",
+   "processos digitais"
+  ]
+ ],
+ "passosTitulo": "Do primeiro contato ao *processo*",
+ "passos": [
+  [
+   "Contato",
+   "Você conta o caso pelo WhatsApp, sem compromisso."
+  ],
+  [
+   "Consulta",
+   "Analiso os documentos e explico os caminhos possíveis."
+  ],
+  [
+   "Acompanhamento",
+   "Você recebe as novidades do processo pelo WhatsApp."
+  ]
+ ],
+ "faq": [
+  [
+   "A primeira conversa é cobrada?",
+   "O primeiro contato pelo WhatsApp é gratuito. A consulta completa tem valor informado antes."
+  ],
+  [
+   "Atende outras cidades?",
+   "Sim, por vídeo e com processo eletrônico."
+  ],
+  [
+   "Quais documentos preciso separar?",
+   "Eu informo a lista certa para o seu caso no primeiro contato."
+  ],
+  [
+   "Quanto tempo demora um processo?",
+   "Depende do caso e da comarca. Na consulta eu explico os prazos mais comuns."
+  ]
+ ],
+ "locais": [
+  {
+   "nome": "Escritório",
+   "endereco": "Rua XV de Novembro, 250, sala 3 · Centro",
+   "horario": "Seg a sex, 9h às 18h",
+   "extra": "Presencial ou por vídeo"
+  }
+ ],
+ "ondeVerbo": "atendo",
+ "finalTitulo": "Vamos conversar sobre o *seu caso?*",
+ "finalTexto": "Mande uma mensagem. A primeira conversa é sem compromisso.",
+ "aviso": "Conteúdo informativo, em conformidade com o Provimento 205/2021 da OAB.",
+ "instagram": "@dra.beatrizcampos",
+ "whatsapp": "5511999999999"
+};
+{
+const P=PERFIL;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rich=s=>esc(s).replace(/\*(.+?)\*/g,'<em>$1</em>');
+const wa=t=>'https://wa.me/'+String(P.whatsapp).replace(/\D/g,'')+'?text='+encodeURIComponent(t);
+const S=(p,f)=>`<svg class="ico" viewBox="0 0 24 24" fill="${f?'currentColor':'none'}" stroke="${f?'none':'currentColor'}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const I={
+ wa:S('<path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .1-1.7-.1a15 15 0 0 1-6.2-5.4c-.6-.9-1-2-1-3 0-1 .6-1.6.9-1.9.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.6 1 1.3 1.8 2.2 2.4.6.4 1.1.6 1.4.7.2.1.4 0 .5-.1l.8-.9c.2-.3.4-.2.6-.1l1.8.8c.3.1.5.2.5.4.1.1.1.6-.1 1.2Z"/>',1),
+ agenda:S('<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M8 14h3"/>'),
+ mapa:S('<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/>'),
+ alerta:S('<path d="M12 3 2 20h20L12 3Z"/><path d="M12 10v4M12 17.5v.01"/>'),
+ insta:S('<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5v.01"/>'),
+ relogio:S('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
+ cartao:S('<rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 10h19M6.5 15h4"/>'),
+ escudo:S('<path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/>'),
+ brilho:S('<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/>'),
+ acesso:S('<circle cx="12" cy="4.5" r="1.8"/><path d="M5 8.5h14M12 8.5V14m0 0-3.5 6.5M12 14l3.5 6.5"/>'),
+ coracao:S('<path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20Z"/>'),
+ video:S('<rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="m15.5 10.5 6-3.5v10l-6-3.5"/>'),
+ casa:S('<path d="M3 11 12 4l9 7M5.5 9.5V20h13V9.5"/>'),
+ seta:S('<path d="M7 17 17 7M8 7h9v9"/>'),
+ dir:S('<path d="M5 12h14M13 6l6 6-6 6"/>')
+};
+const ic=k=>I[k]||I.brilho;
+const msg=P.mensagem||'Olá! Vim pelo seu site e gostaria de agendar.';
+const ext=u=>/^https?:/.test(u)?' target="_blank" rel="noopener"':'';
+const img=(src,alt,eager)=>`<img src="${esc(src)}" alt="${esc(alt||'')}"${eager?' fetchpriority="high"':' loading="lazy"'} decoding="async">`;
+const first=P.nome.replace(/^(Dra?\.|Prof\.?a?)\s*/i,'').split(' ')[0];
+const end0=P.locais?.[0]?.endereco||'';
+const mapa=e=>'https://maps.google.com/?q='+encodeURIComponent(e);
+const links=(P.links||[]).map(l=>({...l,href:l.href==='wa'?wa(l.msg||msg):l.href==='mapa'?mapa(end0):l.href}));
+const isOn=l=>/on-?line/i.test(l.nome);
+const prof0=P.profissao.split('·')[0].trim(), prof1=P.profissao.split('·').slice(1).join('·').trim();
+const $=s=>document.querySelector(s);
+/* botão fixo de WhatsApp: aparece quando o primeiro botão sai da tela */
+function fabInit(alvo){const fab=$('#fab');if(!fab)return;fab.href=wa(msg);fab.innerHTML=I.wa+'<span>'+esc(P.botaoFlutuante||P.botao||'Agendar pelo WhatsApp')+'</span>';
+ const t=alvo&&$(alvo);if(t&&'IntersectionObserver' in window){new IntersectionObserver(([e])=>fab.classList.toggle('on',!e.isIntersecting)).observe(t)}else fab.classList.add('on')}
+function riseInit(){if(!('IntersectionObserver' in window)){document.querySelectorAll('.rise').forEach(e=>e.classList.add('in'));return}
+ const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});document.querySelectorAll('.rise').forEach(el=>ro.observe(el))}
+
+const now=new Date(),mes=now.toLocaleDateString('pt-BR',{month:'long',year:'numeric'});
+const nm=P.nome.replace(/^(Dra?\.)\s*/,'');
+const l0=P.locais?.[0];
+const toc=[...P.servicos.map((s,i)=>({t:s.t,s:s.d.split('.')[0],h:'#a'+i,p:'Atuação'})),{t:P.sobreTitulo.replace(/\*/g,''),s:'Quem assina esta página',h:'#perfil',p:'Perfil'},{t:'Perguntas e respostas',s:'O que mais me perguntam',h:'#qa',p:'Entrevista'}];
+$('#m').innerHTML=`
+ <div class="mast"><span>${esc(P.revista||'Caderno jurídico')}</span><span>${esc(mes)}</span></div><hr class="rule2">
+ <header class="title"><p class="cap">${esc(prof0)}${P.registro?' · '+esc(P.registro):''}</p><h1>${rich(P.nomeRich||nm)}</h1><p class="pf">${esc(prof1)}</p></header>
+ <hr class="rule">
+ <section class="cover">
+  <figure class="portrait"><div class="im">${img(P.foto,P.nome,1)}</div><figcaption>${esc(P.legenda||P.nome+', no escritório.')}</figcaption></figure>
+  <div class="intro"><p class="lede">${esc(P.bio)}</p><p class="by">Por ${esc(P.nome)} <span>· ${esc(P.registro||prof0)}</span></p>
+   ${P.status?`<span class="st"><i></i>${esc(P.status)}</span>`:''}
+   <a class="cta" id="cta" href="${wa(msg)}" target="_blank" rel="noopener">${I.wa}${esc(P.botao||'Falar no WhatsApp')}</a>
+   ${links.filter(l=>!l.href.includes('wa.me')||l.msg).slice(0,2).map(l=>`<a class="cta ln" style="margin-top:10px" href="${esc(l.href)}"${ext(l.href)}>${esc(l.t)}</a>`).join('')}
+   <nav class="toc" aria-label="Índice"><h2>Nesta página</h2>${toc.map((t,i)=>`<a href="${t.h}"><span class="n">${String(i+1).padStart(2,'0')}</span><span><b>${esc(t.t)}</b><small>${esc(t.s)}</small></span><span class="p">${esc(t.p)}</span></a>`).join('')}</nav></div>
+ </section>
+ <section class="sec" id="areas"><hr class="rule2"><div class="hd"><span class="cap">${esc(P.servicosKick||'Áreas de atuação')}</span></div><h2>${rich(P.servicosTitulo)}</h2>
+  <div class="arts">${P.servicos.map((s,i)=>`<article class="art" id="a${i}">${s.img?`<div class="im">${img(s.img,s.t)}</div>`:''}<span class="k">${String(i+1).padStart(2,'0')} · ${esc(s.k||'Atuação')}</span><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p><a class="more" href="${wa('Olá! Gostaria de uma orientação sobre '+s.t.toLowerCase()+'.')}" target="_blank" rel="noopener">Pedir orientação →</a></article>`).join('')}</div></section>
+ ${P.citacao?`<blockquote class="pull"><q>${esc(P.citacao)}</q><cite>${esc(P.nome)}</cite></blockquote>`:''}
+ <section class="sec" id="perfil"><hr class="rule2"><div class="hd"><span class="cap">${esc(P.sobreKick||'Perfil')}</span></div><h2>${rich(P.sobreTitulo)}</h2>
+  <div class="prof"><div><div class="im" style="margin-bottom:22px">${img(P.fotoSobre||P.foto,'')}</div><div class="cols">${P.sobre.map(t=>`<p>${esc(t)}</p>`).join('')}</div></div>
+   ${P.numeros?`<aside class="side">${P.numeros.map(n=>`<div><b>${esc(n[0])}</b><span>${esc(n[1])}</span></div>`).join('')}</aside>`:''}</div></section>
+ ${P.passos?`<section class="sec"><hr class="rule2"><div class="hd"><span class="cap">Como funciona</span></div><h2>${rich(P.passosTitulo||'Do primeiro contato ao *processo*')}</h2><div class="stp">${P.passos.map(p=>`<div><span><b>${esc(p[0])}</b><p>${esc(p[1])}</p></span></div>`).join('')}</div></section>`:''}
+ <section class="sec" id="qa"><hr class="rule2"><div class="hd"><span class="cap">Entrevista</span></div><h2>Perguntas e <em>respostas</em></h2><div class="qa">${P.faq.map(f=>`<div><p class="q">${esc(f[0])}</p><p class="a">${esc(f[1])}</p></div>`).join('')}</div></section>
+ ${l0?`<section class="sec" id="onde"><div class="box"><span class="cap">Onde ${esc(P.ondeVerbo||'atendo')}</span><b>${esc(l0.endereco)}</b><span>${esc(l0.horario||'')}${l0.extra?' · '+esc(l0.extra):''}</span>${isOn(l0)?'':`<a class="cta ln" href="${mapa(l0.endereco)}" target="_blank" rel="noopener">${I.mapa}Abrir no mapa</a>`}</div></section>`:''}
+ <section class="end"><h2>${rich(P.finalTitulo||'')}</h2>${P.finalTexto?`<p style="color:var(--soft);margin-top:12px">${esc(P.finalTexto)}</p>`:''}<a class="cta" href="${wa(msg)}" target="_blank" rel="noopener">${I.wa}${esc(P.botao||'Falar no WhatsApp')}</a></section>
+ <p class="foot">${esc(P.nome)}${P.registro?' · '+esc(P.registro):''}${P.instagram?' · '+esc(P.instagram):''}${P.aviso?'<br>'+esc(P.aviso):''}</p>`;
+fabInit('#cta');
+}
+</script>
+</body>
+</html>

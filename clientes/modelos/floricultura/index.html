@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jardim Secreto · Faça seu pedido</title>
+<meta name="description" content="Flores frescas de produtores da região, montadas no dia da entrega, com cartão escrito à mão.">
+<meta name="theme-color" content="#f7f2ea">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;1,500&family=Jost:wght@400;500&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<style>
+/* LAYOUT "FLORES": floricultura e presentes. Contagem para a entrega no mesmo dia,
+   filtro por ocasião, buquês com tamanho, um cartão que o cliente escreve e vê pronto
+   na tela, e complementos para levar junto. Data de entrega e quem recebe vão no pedido. */
+:root{--bg:#f7f2ea;--surface:#fffdf8;--ink:#1f3a2d;--soft:#61705f;--line:#e2dccf;--brand:#b0564a;--onbrand:#ffffff;--green:#1f3a2d;--blush:#e9b8ad;--wa:#16a34a;--fh:'Cormorant',Georgia,serif;--fb:'Jost',system-ui,sans-serif;--fs:'Caveat',cursive;--kbar:#1f3a2d;--konbar:#f7f2ea}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--fb);overflow-x:clip}
+h1,h2,h3{font-family:var(--fh);font-weight:500;line-height:1;margin:0}
+p{margin:0}a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
+button,textarea,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+svg{width:20px;height:20px;flex:none}
+.back{display:flex;align-items:center;gap:8px;background:#000;color:#fff;font-weight:700;font-size:14px;padding:10px max(5vw,18px);min-height:44px}
+.back span{opacity:.6;font-weight:500;margin-left:auto}
+.w{width:min(1120px,100%);margin:0 auto;padding:0 18px}
+.ey{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--brand);font-weight:500}
+
+.nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.nav b{font-family:var(--fh);font-size:26px;font-style:italic;font-weight:500}
+.nav a{font-size:14px;border-bottom:1px solid currentColor}
+.hero{display:grid;gap:26px;padding-bottom:10px}
+.frame{position:relative;margin:0 14px 14px 0}
+.frame::before{content:"";position:absolute;inset:14px -14px -14px 14px;border:1px solid var(--ink);border-radius:999px 999px 18px 18px}
+.frame img{position:relative;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:999px 999px 18px 18px}
+.hero h1{font-size:clamp(58px,16vw,120px);font-style:italic;letter-spacing:-.02em;line-height:.9}
+.hero .sl{color:var(--soft);font-size:17px;margin-top:14px;max-width:34ch}
+.clock{display:flex;align-items:center;gap:14px;margin-top:22px;padding:14px 16px;border-radius:18px;background:var(--surface);border:1px solid var(--line)}
+.clock svg{width:28px;height:28px;color:var(--brand)}
+.clock b{display:block;font-family:var(--fh);font-size:24px;line-height:1.1}.clock span{font-size:13.5px;color:var(--soft)}
+
+.occ{margin-top:50px;text-align:center}
+.occ h2{font-size:clamp(40px,11vw,68px);font-style:italic}
+.occ .ch{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px}
+.occ button{border:1px solid var(--ink);background:none;border-radius:99px;padding:9px 18px;font-size:15px}
+.occ button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+
+.bq{display:grid;grid-template-columns:1fr 1fr;gap:26px 12px;margin-top:28px}
+.b{display:flex;flex-direction:column;gap:6px}
+.b .im{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:3/4}.b .im img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
+.b:hover .im img{transform:scale(1.04)}
+.b .tg{position:absolute;left:10px;top:10px;background:var(--bg);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border-radius:99px}
+.b h3{font-size:25px;margin-top:6px}
+.b p{font-size:13.5px;color:var(--soft);line-height:1.4}
+.b .sz{display:flex;gap:4px;flex-wrap:wrap;margin-top:2px}
+.b .sz button{border:1px solid var(--line);background:var(--surface);border-radius:10px;min-width:40px;height:36px;padding:0 10px;font-size:14px}
+.b .pr small{font-size:13px;color:var(--soft);margin-left:6px}
+.b .sz button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.b .pr{font-weight:500;font-size:17px}
+.b .k-add,.b .k-step{width:100%}.b .k-step{justify-content:space-between}
+.b[hidden]{display:none}
+
+/* cartão */
+.note{margin-top:60px;background:var(--green);color:var(--bg);border-radius:32px;padding:28px 20px;display:grid;gap:22px}
+.note h2{font-size:clamp(40px,10vw,60px);font-style:italic}.note>div>p{opacity:.8;margin-top:8px}
+.card{background:#fffdf8;color:#3b2f2a;border-radius:6px;padding:26px 22px 22px;box-shadow:0 18px 40px -18px rgba(0,0,0,.6);transform:rotate(-2deg);min-height:220px;position:relative;display:flex;flex-direction:column}
+.card::before{content:"";position:absolute;top:12px;left:50%;transform:translateX(-50%);width:60px;height:16px;background:rgba(233,184,173,.7)}
+.card .tx{font-family:var(--fs);font-size:27px;line-height:1.2;white-space:pre-wrap;word-break:break-word;flex:1;margin-top:8px}
+.card .tx.ph{opacity:.35}
+.card .de{font-family:var(--fs);font-size:24px;text-align:right;margin-top:12px}
+.note textarea,.note input{width:100%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);border-radius:14px;padding:12px 14px;font-size:16px;color:var(--bg)}
+.note textarea{min-height:96px;resize:vertical}
+.note textarea::placeholder,.note input::placeholder{color:rgba(255,255,255,.55)}
+.note .fm{display:grid;gap:10px}
+.note .fm small{opacity:.7;font-size:13px}
+.note .fm button{min-height:52px;border:0;border-radius:14px;background:var(--bg);color:var(--ink);font-weight:500;display:flex;align-items:center;justify-content:center;gap:8px}
+.note .fm button:disabled{opacity:.5;cursor:not-allowed}
+.ideas{display:flex;gap:6px;flex-wrap:wrap}.note .fm .ideas button{min-height:36px;border:1px solid rgba(255,255,255,.35);background:none;color:var(--bg);border-radius:99px;padding:6px 12px;font-size:13px}
+
+/* complementos */
+.add{margin-top:60px}
+.add h2{font-size:clamp(36px,9vw,54px);font-style:italic}
+.add .row{display:flex;gap:14px;overflow-x:auto;scrollbar-width:none;padding:18px 2px 6px}.add .row::-webkit-scrollbar{display:none}
+.ad{flex:0 0 150px;text-align:center;display:flex;flex-direction:column;gap:6px;align-items:center}
+.ad img{width:130px;height:130px;border-radius:50%;object-fit:cover}
+.ad h3{font-family:var(--fb);font-size:15px;font-weight:500;line-height:1.25}.ad span.pr{font-size:14px;color:var(--soft)}
+.ad .k-add span{display:none}.ad .k-add{width:44px;padding:0}
+
+.about{margin-top:70px;display:grid;gap:20px}
+.about img{border-radius:24px;aspect-ratio:4/3;object-fit:cover;width:100%}
+.about h2{font-size:clamp(38px,10vw,60px);font-style:italic}.about p{color:var(--soft);margin-top:10px}
+.facts{display:grid;margin-top:10px}
+.facts a,.facts div{display:flex;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);font-size:15px}
+.facts svg{color:var(--brand)}.facts b{display:block;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--soft);font-weight:500}
+.foot{text-align:center;color:var(--soft);font-size:12.5px;padding:26px 0 120px}
+.toast{position:fixed;left:50%;top:18px;transform:translate(-50%,-150%);z-index:70;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:99px;transition:transform .3s;white-space:nowrap}
+.toast.on{transform:translate(-50%,0)}
+
+@media(min-width:900px){
+ .w{padding:0 40px}
+ .hero{grid-template-columns:1fr 1fr;align-items:center;gap:60px}
+ .frame{max-width:460px;justify-self:end}
+ .bq{grid-template-columns:repeat(4,1fr);gap:40px 20px}
+ .note{grid-template-columns:1fr 1fr 1fr;align-items:center;padding:50px;gap:40px}
+ .add .row{justify-content:center}
+ .about{grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main class="w" id="m"></main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+/* ===========================================================
+   DADOS DA LOJA — é só editar aqui (o editor também mexe aqui)
+   =========================================================== */
+const LOJA = {
+ "slug": "jardim-secreto",
+ "nome": "Jardim Secreto",
+ "sigla": "JS",
+ "slogan": "Flores frescas de produtores da região, montadas no dia da entrega, com cartão escrito à mão.",
+ "titulo": "Diga com flores",
+ "kicker": "Floricultura de família",
+ "capa": "fotos/e2cbede3921f.jpg",
+ "limiteHoje": "14:00",
+ "ocasioes": [
+  "Amor",
+  "Aniversário",
+  "Agradecer",
+  "Só porque sim"
+ ],
+ "ideias": [
+  "Feliz aniversário! Que seu ano seja tão bonito quanto essas flores.",
+  "Obrigada por tudo. Você faz meus dias melhores.",
+  "Só passei para dizer que te amo."
+ ],
+ "horario": {
+  "dias": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "abre": "08:00",
+  "fecha": "18:00"
+ },
+ "horarioTexto": "Segunda a sábado, 8h às 18h",
+ "endereco": "Rua das Flores, 300",
+ "instagram": "@jardimsecreto",
+ "whatsapp": "5511999999999",
+ "entrega": {
+  "taxa": 15,
+  "retirada": true,
+  "retiradaTexto": "no ateliê"
+ },
+ "pagamentos": [
+  "Pix",
+  "Cartão"
+ ],
+ "pedirData": {
+  "label": "Para quando?",
+  "minDias": 0,
+  "nota": "Pedidos até 14h podem ser entregues no mesmo dia."
+ },
+ "extras": [
+  {
+   "id": "quem",
+   "label": "Quem vai receber",
+   "ph": "Nome e telefone de quem recebe"
+  },
+  {
+   "id": "periodo",
+   "label": "Melhor horário (opcional)",
+   "ph": "Ex.: de manhã, depois das 15h"
+  }
+ ],
+ "dicaObs": "Ex.: é surpresa, não ligar antes",
+ "botaoEnviar": "Enviar pedido no WhatsApp",
+ "botaoContato": "Ajuda para escolher",
+ "sobre": {
+  "titulo": "Flores com história",
+  "texto": "Somos uma floricultura familiar. Compramos direto de produtores da região e montamos cada arranjo no dia da entrega, para chegar fresco.",
+  "img": "fotos/8f4d990becf5.jpg"
+ },
+ "categorias": [
+  {
+   "nome": "Buquês",
+   "buques": true,
+   "itens": [
+    {
+     "nome": "Rosas vermelhas",
+     "preco": 159,
+     "desc": "Rosas colombianas com folhagens e laço de cetim.",
+     "img": "fotos/40bd586ee097.jpg",
+     "tag": "Clássico",
+     "oc": [
+      "Amor",
+      "Aniversário"
+     ],
+     "vars": [
+      {
+       "k": "P",
+       "info": "6 rosas",
+       "preco": 99
+      },
+      {
+       "k": "M",
+       "info": "12 rosas",
+       "preco": 159
+      },
+      {
+       "k": "G",
+       "info": "24 rosas",
+       "preco": 279
+      }
+     ]
+    },
+    {
+     "nome": "Campestre rosé",
+     "preco": 139,
+     "desc": "Rosas, lisianthus e eucalipto em tons de rosa.",
+     "img": "fotos/3a519ec6d01d.jpg",
+     "oc": [
+      "Aniversário",
+      "Agradecer",
+      "Só porque sim"
+     ],
+     "vars": [
+      {
+       "k": "M",
+       "preco": 139
+      },
+      {
+       "k": "G",
+       "preco": 199
+      }
+     ]
+    },
+    {
+     "nome": "Girassóis",
+     "preco": 99,
+     "desc": "Girassóis com eucalipto e papel kraft. Alegria pura.",
+     "img": "fotos/2380b263f131.jpg",
+     "oc": [
+      "Aniversário",
+      "Agradecer",
+      "Só porque sim"
+     ],
+     "vars": [
+      {
+       "k": "P",
+       "info": "3 hastes",
+       "preco": 69
+      },
+      {
+       "k": "M",
+       "info": "5 hastes",
+       "preco": 99
+      },
+      {
+       "k": "G",
+       "info": "10 hastes",
+       "preco": 179
+      }
+     ]
+    },
+    {
+     "nome": "Tulipas no vaso",
+     "preco": 129,
+     "desc": "10 tulipas num vaso de vidro que fica de presente.",
+     "img": "fotos/27c939f53e99.jpg",
+     "tag": "Novo",
+     "oc": [
+      "Agradecer",
+      "Só porque sim"
+     ]
+    },
+    {
+     "nome": "Orquídea",
+     "preco": 129,
+     "desc": "Phalaenopsis em cachepô de cerâmica. Dura semanas.",
+     "img": "fotos/172373c7009e.jpg",
+     "oc": [
+      "Agradecer",
+      "Aniversário"
+     ]
+    },
+    {
+     "nome": "Rosa única",
+     "preco": 39,
+     "desc": "Uma rosa no tubo de vidro com cartão. Simples e certeiro.",
+     "img": "fotos/d94195554b89.jpg",
+     "oc": [
+      "Amor",
+      "Só porque sim"
+     ]
+    },
+    {
+     "nome": "Rosa vermelha no vaso",
+     "preco": 49,
+     "desc": "Uma rosa de haste longa em vaso de vidro.",
+     "img": "fotos/4aa4a8356691.jpg",
+     "oc": [
+      "Amor"
+     ]
+    },
+    {
+     "nome": "Mix colorido",
+     "preco": 149,
+     "desc": "Rosas tingidas em várias cores. Para quem gosta de surpresa.",
+     "img": "fotos/d50870d72699.jpg",
+     "oc": [
+      "Aniversário",
+      "Só porque sim"
+     ]
+    }
+   ]
+  },
+  {
+   "nome": "Complementos",
+   "itens": [
+    {
+     "nome": "Caixa de bombons",
+     "preco": 39,
+     "desc": "12 unidades.",
+     "img": "fotos/b361862dabcb.jpg"
+    },
+    {
+     "nome": "Balões coloridos",
+     "preco": 29,
+     "desc": "5 balões com fita.",
+     "img": "fotos/5eb25d369ea9.jpg"
+    },
+    {
+     "nome": "Ursinho de pelúcia",
+     "preco": 49,
+     "desc": "25 cm, bem macio.",
+     "img": "fotos/b7fd491bd845.jpg"
+    }
+   ]
+  }
+ ]
+};
+{
+/* ===== CARRINHO COMPARTILHADO (catálogos v2) =====
+   Cada layout desenha os produtos do seu jeito e usa:
+   - data-inc="CHAVE" / data-dec="CHAVE" em botões (CHAVE = id do produto, ou "id|variação")
+   - <span data-c="CHAVE"></span> onde deve aparecer o botão Adicionar / − 1 +
+   - C.custom(nome, preco, desc) para itens montados (açaí, meio a meio...)
+   - C.open() para abrir a sacola; C.on(fn) para saber quando algo mudou
+   A sacola, a barra de baixo e a mensagem do WhatsApp ficam todas aqui. */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const brl=v=>Number(v).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rich=s=>esc(s).replace(/\*(.+?)\*/g,'<em>$1</em>');
+const waLink=t=>'https://wa.me/'+String(LOJA.whatsapp).replace(/\D/g,'')+(t?'?text='+encodeURIComponent(t):'');
+const go=u=>{let w=null;try{w=window.open(u,'_blank','noopener')}catch(e){}if(!w)location.href=u};
+const img=(src,alt,eager)=>src?`<img src="${esc(src)}" alt="${esc(alt||'')}"${eager?' fetchpriority="high"':' loading="lazy"'} decoding="async">`:'';
+const SV=(p,f)=>`<svg viewBox="0 0 24 24" fill="${f?'currentColor':'none'}" stroke="${f?'none':'currentColor'}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const IC={
+ wa:SV('<path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .1-1.7-.1a15 15 0 0 1-6.2-5.4c-.6-.9-1-2-1-3 0-1 .6-1.6.9-1.9.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.6 1 1.3 1.8 2.2 2.4.6.4 1.1.6 1.4.7.2.1.4 0 .5-.1l.8-.9c.2-.3.4-.2.6-.1l1.8.8c.3.1.5.2.5.4.1.1.1.6-.1 1.2Z"/>',1),
+ plus:SV('<path d="M12 5v14M5 12h14"/>'),minus:SV('<path d="M5 12h14"/>'),
+ bag:SV('<path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>'),
+ x:SV('<path d="M6 6l12 12M18 6 6 18"/>'),pin:SV('<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/>'),
+ clock:SV('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),insta:SV('<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5v.01"/>'),
+ search:SV('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>'),truck:SV('<path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>'),
+ arrow:SV('<path d="M5 12h14M13 6l6 6-6 6"/>'),heart:SV('<path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20Z"/>'),
+ check:SV('<path d="m5 12.5 4.5 4.5L19 7.5"/>')
+};
+const all=[];(LOJA.categorias||[]).forEach((c,ci)=>c.itens.forEach((it,ii)=>{it.id=it.id||(ci+'-'+ii);it.cat=ci;all.push(it)}));
+const byId=Object.fromEntries(all.map(i=>[i.id,i]));
+const fmtQ=(q,step,unid)=>step&&step<1?String(q).replace('.',',')+' '+(unid||'kg'):String(q);
+/* aberto agora? */
+function status(){const h=LOJA.horario;if(!h)return null;const d=new Date(),dia=d.getDay(),m=d.getHours()*60+d.getMinutes();
+ const t=s=>{const[a,b]=s.split(':');return +a*60+ +b};
+ const open=h.dias.includes(dia)&&(t(h.fecha)>t(h.abre)?(m>=t(h.abre)&&m<t(h.fecha)):(m>=t(h.abre)||m<t(h.fecha)));
+ return{open,txt:open?'Aberto agora · até '+h.fecha:'Fechado agora · abre '+h.abre}}
+const mapa=()=>'https://maps.google.com/?q='+encodeURIComponent(LOJA.endereco||'');
+
+const C=(()=>{
+ const KEY='carrinho2-'+LOJA.slug;
+ let lines={};try{lines=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+ Object.keys(lines).forEach(k=>{const l=lines[k];if(!l||typeof l.preco!=='number'||!l.nome||!(l.q>0))delete lines[k]});
+ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(lines))}catch(e){}};
+ const fns=[];
+ const lineFor=key=>{const[id,v]=key.split('|');const it=byId[id];if(!it)return null;let nome=it.nome,preco=it.preco;
+  if(v){const vv=(it.vars||[]).map(x=>typeof x==='string'?{k:x}:x).find(x=>x.k===v);nome+=' · '+v;if(vv&&vv.preco)preco=vv.preco}
+  return{nome,preco,unid:it.unid,step:it.step||1}};
+ const q=key=>lines[key]?.q||0;
+ function add(key,d,line){const cur=lines[key];const base=cur||line||lineFor(key);if(!base)return;const step=base.step||1;
+  const n=Math.round(((cur?cur.q:0)+d*step)*1000)/1000;if(n<=0)delete lines[key];else lines[key]={...base,q:n};save();
+  $$(`[data-c="${CSS.escape(key)}"]`).forEach(el=>el.innerHTML=ctl(key,el.dataset.lbl));renderBar();if(isOpen())renderCart();fns.forEach(f=>f(key,d));
+  if(d>0){const b=$('#kbar');if(b){b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}}}
+ const count=()=>Object.values(lines).reduce((a,l)=>a+((l.step||1)<1?1:l.q),0);
+ const sub=()=>Object.values(lines).reduce((a,l)=>a+l.preco*l.q,0);
+ function ctl(key,lbl){const n=q(key),l=lines[key]||lineFor(key)||{};
+  return n?`<span class="k-step"><button type="button" data-dec="${esc(key)}" aria-label="Tirar">${IC.minus}</button><span aria-live="polite">${fmtQ(n,l.step,l.unid)}</span><button type="button" data-inc="${esc(key)}" aria-label="Pôr mais">${IC.plus}</button></span>`
+   :`<button type="button" class="k-add" data-inc="${esc(key)}">${IC.plus}<span>${esc(lbl||'Adicionar')}</span></button>`}
+ const custom=(nome,preco,desc)=>add('x'+Date.now().toString(36),1,{nome,preco,desc,step:1});
+
+ /* sacola */
+ const E=LOJA.entrega||{};const X=LOJA.extras||[];
+ const form={modo:E.taxa!=null?'entrega':'retirada',pag:(LOJA.pagamentos||['Pix'])[0],nome:'',end:'',troco:'',obs:'',data:''};
+ try{Object.assign(form,JSON.parse(localStorage.getItem(KEY+'-dados'))||{})}catch(e){}
+ const saveForm=()=>{try{localStorage.setItem(KEY+'-dados',JSON.stringify({nome:form.nome,end:form.end}))}catch(e){}};
+ const frete=()=>form.modo==='entrega'?((E.gratisAcima&&sub()>=E.gratisAcima)?0:(E.taxa||0)):0;
+ const minDate=()=>{const d=new Date();d.setDate(d.getDate()+((LOJA.pedirData||{}).minDias||0));return d.toISOString().slice(0,10)};
+ document.body.insertAdjacentHTML('beforeend',`
+  <button class="k-bar" id="kbar" type="button"></button>
+  <div class="k-scrim" id="kscrim"></div>
+  <aside class="k-cart" id="kcart" role="dialog" aria-modal="true" aria-labelledby="ktitle" aria-hidden="true">
+   <header><h2 id="ktitle">Sua sacola</h2><button type="button" id="kclose" aria-label="Fechar">${IC.x}</button></header>
+   <div class="k-body" id="kbody"></div>
+   <footer><button type="button" class="k-send" id="ksend">${IC.wa}<span>${esc(LOJA.botaoEnviar||'Enviar pedido no WhatsApp')}</span></button></footer>
+  </aside>`);
+ const isOpen=()=>$('#kcart').classList.contains('on');
+ function renderCart(){const n=count(),s=sub();$('#ktitle').textContent=n?`Sua sacola (${n})`:'Sua sacola';
+  if(!n){$('#kbody').innerHTML=`<div class="k-none">${IC.bag}<p><b>Sua sacola está vazia</b></p><p>Toque em <b>Adicionar</b> nos produtos para montar o pedido.</p></div>`;$('#ksend').disabled=true;return}
+  const pags=LOJA.pagamentos||['Pix','Cartão','Dinheiro'];
+  const modos=[];if(E.taxa!=null)modos.push(['entrega','Entrega',E.taxa?brl(E.taxa):'Grátis']);if(E.retirada!==false)modos.push(['retirada','Retirar',E.retiradaTexto||'na loja']);
+  if(!modos.find(m=>m[0]===form.modo))form.modo=modos[0][0];
+  const min=LOJA.pedidoMinimo||0,pd=LOJA.pedirData;
+  $('#kbody').innerHTML=`
+   <div class="k-lines">${Object.entries(lines).map(([k,l])=>`<div class="k-line"><div><b>${esc(l.nome)}</b>${l.desc?`<small>${esc(l.desc)}</small>`:''}<span>${fmtQ(l.q,l.step,l.unid)} × ${brl(l.preco)}${l.unid&&(l.step||1)>=1?'/'+esc(l.unid):''} = <b>${brl(l.q*l.preco)}</b></span></div>${ctl(k)}</div>`).join('')}</div>
+   ${modos.length>1?`<fieldset><legend>Como você quer receber?</legend><div class="k-seg">${modos.map(m=>`<label><input type="radio" name="kmodo" value="${m[0]}" ${form.modo===m[0]?'checked':''}><span>${m[1]}<small>${m[2]}</small></span></label>`).join('')}</div>${E.gratisAcima&&form.modo==='entrega'?`<p class="k-tip">Entrega grátis acima de ${brl(E.gratisAcima)}${s<E.gratisAcima?` · faltam ${brl(E.gratisAcima-s)}`:' ✓'}</p>`:''}</fieldset>`:''}
+   ${pd?`<fieldset><legend>${esc(pd.label||'Para quando?')}</legend><input type="date" id="kdata" min="${minDate()}" value="${esc(form.data)}">${pd.nota?`<p class="k-tip">${esc(pd.nota)}</p>`:''}</fieldset>`:''}
+   <fieldset><legend>Seus dados</legend><input id="knome" autocomplete="name" placeholder="Seu nome" value="${esc(form.nome)}">
+    ${form.modo==='entrega'?`<textarea id="kend" autocomplete="street-address" placeholder="Endereço completo (rua, número, bairro, referência)">${esc(form.end)}</textarea>`:''}</fieldset>
+   ${X.map(x=>`<fieldset><legend>${esc(x.label)}</legend><textarea data-x="${esc(x.id)}" placeholder="${esc(x.ph||'')}">${esc(form['x_'+x.id]||'')}</textarea></fieldset>`).join('')}
+   <fieldset><legend>Pagamento</legend><div class="k-seg">${pags.map(p=>`<label><input type="radio" name="kpag" value="${esc(p)}" ${form.pag===p?'checked':''}><span>${esc(p)}</span></label>`).join('')}</div>
+    ${/dinheiro/i.test(form.pag)?`<input id="ktroco" inputmode="decimal" placeholder="Troco para quanto? (opcional)" value="${esc(form.troco)}">`:''}</fieldset>
+   <fieldset><legend>Observação</legend><textarea id="kobs" placeholder="${esc(LOJA.dicaObs||'Alguma observação sobre o pedido?')}">${esc(form.obs)}</textarea></fieldset>
+   <div class="k-sum"><div><span>Subtotal</span><span>${brl(s)}</span></div>${form.modo==='entrega'?`<div><span>Entrega</span><span>${frete()?brl(frete()):'Grátis'}</span></div>`:''}<div class="k-tot"><span>Total</span><span>${brl(s+frete())}</span></div></div>
+   ${min&&s<min?`<p class="k-err">Pedido mínimo de ${brl(min)}. Faltam ${brl(min-s)}.</p>`:''}<p class="k-err" id="kerr" hidden></p>`;
+  $('#ksend').disabled=!!(min&&s<min)}
+ function renderBar(){const n=count(),b=$('#kbar');if(LOJA.semBarra&&!n){b.hidden=true;return}b.hidden=false;
+  if(n){b.className='k-bar has';b.innerHTML=`<span class="k-n">${n}</span><span class="k-l">Ver sacola</span><span class="k-t">${brl(sub())}</span>`;b.setAttribute('aria-label','Ver sacola, '+n+' itens, '+brl(sub()))}
+  else{b.className='k-bar';b.innerHTML=IC.wa+'<span>'+esc(LOJA.botaoContato||'Chamar no WhatsApp')+'</span>';b.removeAttribute('aria-label')}}
+ let lf;
+ const open=()=>{lf=document.activeElement;renderCart();$('#kcart').classList.add('on');$('#kcart').setAttribute('aria-hidden','false');$('#kscrim').classList.add('on');document.body.style.overflow='hidden';$('#kclose').focus()};
+ const close=()=>{$('#kcart').classList.remove('on');$('#kcart').setAttribute('aria-hidden','true');$('#kscrim').classList.remove('on');document.body.style.overflow='';lf?.focus?.()};
+ $('#kbar').onclick=()=>{if(count())open();else go(waLink('Olá! Vim pelo site da '+LOJA.nome+'.'))};
+ $('#kclose').onclick=close;$('#kscrim').onclick=close;addEventListener('keydown',e=>{if(e.key==='Escape'&&isOpen())close()});
+ document.addEventListener('click',e=>{const i=e.target.closest('[data-inc]'),d=e.target.closest('[data-dec]');if(i)add(i.dataset.inc,1);if(d)add(d.dataset.dec,-1);const o=e.target.closest('[data-open-cart]');if(o)open()});
+ $('#kbody').addEventListener('change',e=>{if(e.target.name==='kmodo'){form.modo=e.target.value;renderCart()}if(e.target.name==='kpag'){form.pag=e.target.value;renderCart()}});
+ $('#kbody').addEventListener('input',e=>{const m={knome:'nome',kend:'end',ktroco:'troco',kobs:'obs',kdata:'data'}[e.target.id];if(m){form[m]=e.target.value;saveForm()}if(e.target.dataset.x)form['x_'+e.target.dataset.x]=e.target.value});
+ $('#ksend').onclick=()=>{const er=$('#kerr');const bad=t=>{er.textContent=t;er.hidden=false;er.scrollIntoView({block:'center',behavior:'smooth'})};
+  if(!form.nome.trim())return bad('Escreva o seu nome para enviar o pedido.');
+  if(form.modo==='entrega'&&!form.end.trim())return bad('Escreva o endereço de entrega.');
+  if(LOJA.pedirData&&!form.data)return bad('Escolha a data.');
+  const L=[`*Novo pedido · ${LOJA.nome}*`,''];
+  Object.values(lines).forEach(l=>{L.push(`${fmtQ(l.q,l.step,l.unid)}${(l.step||1)<1?'':'x'} ${l.nome} · ${brl(l.q*l.preco)}`);if(l.desc)L.push(`   ${l.desc}`)});
+  L.push('',`Subtotal: ${brl(sub())}`);if(form.modo==='entrega')L.push(`Entrega: ${frete()?brl(frete()):'Grátis'}`);L.push(`*Total: ${brl(sub()+frete())}*`,'');
+  L.push(`*Nome:* ${form.nome.trim()}`);L.push(form.modo==='entrega'?`*Entregar em:* ${form.end.trim()}`:`*Vou retirar na loja*`);
+  if(LOJA.pedirData&&form.data)L.push(`*${(LOJA.pedirData.label||'Data').replace(/\?$/,'')}:* ${form.data.split('-').reverse().join('/')}`);
+  X.forEach(x=>{const v=(form['x_'+x.id]||'').trim();if(v)L.push(`*${x.label}:* ${v}`)});
+  L.push(`*Pagamento:* ${form.pag}${/dinheiro/i.test(form.pag)&&form.troco.trim()?` (troco para ${form.troco.trim()})`:''}`);
+  if(form.obs.trim())L.push(`*Obs.:* ${form.obs.trim()}`);
+  go(waLink(L.join('\n')))};
+ const start=()=>{$$('[data-c]').forEach(el=>el.innerHTML=ctl(el.dataset.c,el.dataset.lbl));renderBar()};
+ return{add,q,ctl,custom,count,sub,open,close,start,on:f=>fns.push(f)}
+})();
+/* estilo da sacola (usa as cores de cada loja) */
+document.head.insertAdjacentHTML('beforeend',`<style>
+.k-add{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 14px;border-radius:var(--kr,999px);border:0;background:var(--brand);color:var(--onbrand);font:700 14px/1 var(--fb);cursor:pointer;white-space:nowrap}
+.k-add svg{width:17px;height:17px}
+.k-step{display:inline-flex;align-items:center;gap:2px;border-radius:var(--kr,999px);background:var(--brand);color:var(--onbrand);padding:3px;font:800 15px/1 var(--fb)}
+.k-step button{width:34px;height:34px;border-radius:var(--kr,999px);border:0;background:rgba(255,255,255,.18);color:inherit;display:grid;place-items:center;cursor:pointer}
+.k-step button svg{width:16px;height:16px}.k-step span{min-width:30px;text-align:center;white-space:nowrap;padding:0 4px}
+.k-bar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;min-height:58px;border:0;border-radius:var(--kbr,16px);display:flex;align-items:center;justify-content:center;gap:10px;padding:0 18px;background:var(--wa,#16a34a);color:#fff;font:800 16px/1 var(--fb);box-shadow:0 18px 40px -14px rgba(0,0,0,.5);cursor:pointer}
+.k-bar svg{width:22px;height:22px}
+.k-bar.has{background:var(--kbar,var(--brand));color:var(--konbar,var(--onbrand));justify-content:space-between}
+.k-bar .k-n{min-width:30px;height:30px;border-radius:99px;background:rgba(255,255,255,.22);display:grid;place-items:center;font-size:14px}
+.k-bar .k-l{flex:1;text-align:left}.k-bar.pop{animation:kpop .35s}
+@keyframes kpop{40%{transform:scale(1.04)}}
+.k-scrim{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:60;opacity:0;pointer-events:none;transition:opacity .25s}.k-scrim.on{opacity:1;pointer-events:auto}
+.k-cart{position:fixed;left:0;right:0;bottom:0;max-height:92svh;z-index:61;background:var(--kbg,var(--bg));color:var(--ink);border-radius:22px 22px 0 0;display:flex;flex-direction:column;transform:translateY(105%);visibility:hidden;transition:transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s .3s;font-family:var(--fb)}
+.k-cart.on{transform:none;visibility:visible;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.k-cart header{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--line)}
+.k-cart h2{margin:0;font:800 19px/1.2 var(--fb)}
+.k-cart header button{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);display:grid;place-items:center;cursor:pointer}.k-cart header svg{width:20px;height:20px}
+.k-body{overflow-y:auto;padding:6px 18px 16px;flex:1}
+.k-none{text-align:center;padding:40px 10px;color:var(--soft)}.k-none svg{width:46px;height:46px;opacity:.5}.k-none p{margin:6px 0}
+.k-line{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}
+.k-line b{font-weight:800}.k-line small{display:block;color:var(--soft);font-size:12.5px;line-height:1.35}.k-line>div>span{display:block;color:var(--soft);font-size:13.5px;margin-top:2px}.k-line>div>span b{color:var(--ink)}.k-line .k-step{flex:none}
+.k-cart fieldset{border:0;margin:16px 0 0;padding:0;display:grid;gap:8px}
+.k-cart legend{font-weight:800;font-size:14.5px;margin-bottom:8px;padding:0}
+.k-cart input:not([type=radio]),.k-cart textarea{width:100%;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:12px 14px;font:16px/1.4 var(--fb)}
+.k-cart textarea{min-height:64px;resize:vertical}
+.k-seg{display:flex;flex-wrap:wrap;gap:8px}.k-seg label{flex:1 1 30%;position:relative}
+.k-seg input{position:absolute;opacity:0;inset:0}
+.k-seg span{display:grid;place-items:center;text-align:center;min-height:50px;padding:6px 10px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);font-weight:700;font-size:14.5px;line-height:1.2;cursor:pointer}
+.k-seg small{display:block;font-weight:500;font-size:12px;color:var(--soft)}
+.k-seg input:checked+span{border-color:var(--brand);box-shadow:inset 0 0 0 1px var(--brand)}
+.k-seg input:focus-visible+span{outline:3px solid var(--brand);outline-offset:2px}
+.k-tip{margin:0;font-size:13px;color:var(--soft)}
+.k-sum{margin-top:18px;padding-top:12px;border-top:1px dashed var(--line);display:grid;gap:4px;font-size:15px}
+.k-sum div{display:flex;justify-content:space-between}.k-tot{font-weight:800;font-size:18px;margin-top:4px}
+.k-err{color:#c81e1e;font-weight:700;font-size:14px;margin:10px 0 0}
+.k-cart footer{padding:12px 18px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.k-send{width:100%;min-height:56px;border:0;border-radius:14px;background:var(--wa,#16a34a);color:#fff;font:800 16px/1 var(--fb);display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer}
+.k-send svg{width:22px;height:22px}.k-send:disabled{opacity:.45;cursor:not-allowed}
+@media(min-width:900px){.k-bar{left:auto;right:24px;bottom:24px;width:340px}
+ .k-cart{left:auto;top:0;width:440px;max-height:none;border-radius:0;transform:translateX(105%)}.k-cart.on{transform:none}}
+@media (prefers-reduced-motion:reduce){.k-cart,.k-scrim{transition:none}.k-bar.pop{animation:none}}
+</style>`);
+
+const E=LOJA.entrega||{},OC=LOJA.ocasioes||[];
+const vv=it=>(it.vars||[]).map(x=>typeof x==='string'?{k:x,preco:it.preco}:x);
+const bqs=all.filter(i=>LOJA.categorias[i.cat].buques),add=all.filter(i=>!LOJA.categorias[i.cat].buques);
+/* entrega hoje? */
+const d=new Date(),lim=(LOJA.limiteHoje||'14:00').split(':'),L=new Date(d);L.setHours(+lim[0],+lim[1],0,0);
+const aberto=!LOJA.horario||LOJA.horario.dias.includes(d.getDay());
+const left=L-d,hh=Math.floor(left/36e5),mm=Math.floor(left%36e5/6e4);
+const clk=aberto&&left>0?[`Entrega hoje: faltam ${hh?hh+'h ':''}${mm}min`,`Peça até ${lim[0]}h e entregamos ainda hoje.`]:['Entrega a partir de amanhã',`Pedidos feitos até ${lim[0]}h saem no mesmo dia.`];
+$('#m').innerHTML=`
+ <nav class="nav"><b>${esc(LOJA.nome)}</b>${LOJA.instagram?`<a href="https://instagram.com/${esc(LOJA.instagram.replace('@',''))}" target="_blank" rel="noopener">${esc(LOJA.instagram)}</a>`:''}</nav>
+ <header class="hero"><div><span class="ey">${esc(LOJA.kicker||'Floricultura')}</span><h1 style="margin-top:12px">${esc(LOJA.titulo||LOJA.nome)}</h1><p class="sl">${esc(LOJA.slogan)}</p>
+  <div class="clock">${IC.clock}<div><b>${esc(clk[0])}</b><span>${esc(clk[1])}</span></div></div></div>
+  <div class="frame">${img(LOJA.capa,LOJA.nome,1)}</div></header>
+ <section class="occ" id="buques"><span class="ey">Escolha pela ocasião</span><h2 style="margin-top:8px">${esc(LOJA.buquesTitulo||'Buquês do dia')}</h2>
+  <div class="ch" id="oc"><button type="button" data-oc="" aria-pressed="true">Todos</button>${OC.map(o=>`<button type="button" data-oc="${esc(o)}" aria-pressed="false">${esc(o)}</button>`).join('')}</div></section>
+ <div class="bq">${bqs.map(it=>{const V=vv(it),k0=V.length?it.id+'|'+V[0].k:it.id;return`<article class="b" data-oc="${esc((it.oc||[]).join('|'))}"><div class="im">${img(it.img,it.nome)}${it.tag?`<span class="tg">${esc(it.tag)}</span>`:''}</div><h3>${esc(it.nome)}</h3><p>${esc(it.desc||'')}</p>
+  ${V.length?`<div class="sz">${V.map((v,j)=>`<button type="button" data-id="${it.id}" data-v="${esc(v.k)}" aria-pressed="${!j}">${esc(v.k)}</button>`).join('')}</div>`:''}
+  <span class="pr" id="p${it.id}">${brl(V.length?V[0].preco:it.preco)}${V[0]?.info?`<small>${esc(V[0].info)}</small>`:''}</span><span data-c="${esc(k0)}" id="b${it.id}"></span></article>`}).join('')}</div>
+ <section class="note" id="cartao"><div><span class="ey" style="color:var(--blush)">Cartão grátis</span><h2 style="margin-top:8px">Escreva o cartão</h2><p>A gente escreve à mão, do jeitinho que você mandar, e prende no buquê.</p></div>
+  <div class="card" aria-hidden="true"><p class="tx ph" id="ctx">Sua mensagem aparece aqui...</p><p class="de" id="cde"></p></div>
+  <div class="fm"><div class="ideas">${(LOJA.ideias||[]).map(t=>`<button type="button" data-idea="${esc(t)}">${esc(t.slice(0,22))}…</button>`).join('')}</div>
+   <label><small>Mensagem</small><textarea id="msg" maxlength="220" placeholder="Escreva aqui"></textarea></label>
+   <label><small>Assinado por</small><input id="de" placeholder="Seu nome ou apelido"></label>
+   <button type="button" id="cput" disabled>${IC.plus}Pôr o cartão no pedido</button></div></section>
+ ${add.length?`<section class="add"><span class="ey">Para completar</span><h2 style="margin-top:8px">${esc(LOJA.categorias[add[0].cat].nome)}</h2><div class="row">${add.map(it=>`<article class="ad">${img(it.img,it.nome)}<h3>${esc(it.nome)}</h3><span class="pr">${brl(it.preco)}</span><span data-c="${it.id}"></span></article>`).join('')}</div></section>`:''}
+ <section class="about">${img(LOJA.sobre?.img||LOJA.capa,'')}<div><span class="ey">Quem somos</span><h2 style="margin-top:8px">${esc(LOJA.sobre?.titulo||'')}</h2><p>${esc(LOJA.sobre?.texto||'')}</p>
+  <div class="facts">${LOJA.endereco?`<a href="${mapa()}" target="_blank" rel="noopener">${IC.pin}<span><b>Ateliê</b>${esc(LOJA.endereco)}</span></a>`:''}
+   ${LOJA.horarioTexto?`<div>${IC.clock}<span><b>Horário</b>${esc(LOJA.horarioTexto)}</span></div>`:''}
+   ${E.taxa!=null?`<div>${IC.truck}<span><b>Entrega</b>${brl(E.taxa)} na cidade</span></div>`:''}
+   <a href="${waLink('Olá! Queria ajuda para escolher flores.')}" target="_blank" rel="noopener">${IC.wa}<span><b>WhatsApp</b>Ajuda para escolher</span></a></div></div></section>
+ <p class="foot">${esc(LOJA.nome)} · pedidos pelo WhatsApp</p>`;
+/* cartão ao vivo */
+const draw=()=>{const m=$('#msg').value.trim(),de=$('#de').value.trim();$('#ctx').textContent=m||'Sua mensagem aparece aqui...';$('#ctx').classList.toggle('ph',!m);$('#cde').textContent=de?'— '+de:'';$('#cput').disabled=!m};
+$('#msg').addEventListener('input',draw);$('#de').addEventListener('input',draw);
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.oc!=null){const o=b.dataset.oc;$$('#oc button').forEach(x=>x.setAttribute('aria-pressed',x===b));$$('.b').forEach(a=>a.hidden=!!o&&!a.dataset.oc.split('|').includes(o));return}
+ if(b.closest('.sz')){const it=byId[b.dataset.id],v=vv(it).find(x=>x.k===b.dataset.v);b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  $('#p'+CSS.escape(it.id)).innerHTML=brl(v.preco)+(v.info?`<small>${esc(v.info)}</small>`:'');const s=$('#b'+CSS.escape(it.id)),key=it.id+'|'+v.k;s.dataset.c=key;s.innerHTML=C.ctl(key);return}
+ if(b.dataset.idea){$('#msg').value=b.dataset.idea;draw();return}
+ if(b.id==='cput'){const m=$('#msg').value.trim(),de=$('#de').value.trim();C.custom('Cartão escrito à mão',0,`"${m}"${de?' — '+de:''}`);
+  const t=$('#toast');t.textContent='Cartão no pedido!';t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2200)}});
+C.start();
+}
+</script>
+</body>
+</html>

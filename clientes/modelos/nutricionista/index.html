@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Camila Rocha · Nutricionista</title>
+<meta name="description" content="Plano alimentar que cabe na sua rotina, com comida de verdade e sem cortar o que você ama.">
+<meta name="theme-color" content="#fbf7f0">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800&display=swap" rel="stylesheet">
+<style>
+/* LAYOUT "BENTO": a página inteira é uma grade de blocos de tamanhos diferentes,
+   como uma marmita japonesa. Cada informação mora no seu bloco. */
+:root{--bg:#fbf7f0;--surface:#ffffff;--surface2:#f3ece0;--ink:#1f2a22;--soft:#66705f;--line:#ebe3d5;--line2:#d6cbb8;--brand:#d9512f;--accent:#ffb59e;--deep:#1f3b2c;--deep2:#29493a;--deepink:#f7f4ec;--deepsoft:rgba(247,244,236,.74);--wa:#16a34a;--r:22px;--r2:30px;--fh:'DM Serif Display',Georgia,serif;--fb:'DM Sans',system-ui,sans-serif;--fhw:400;--fhwi:400;--fhls:-.01em;--heropos:50% 25%;--sobrepos:50% 20%}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--fb);overflow-x:clip}
+h1,h2,h3{font-family:var(--fh);font-weight:var(--fhw);letter-spacing:var(--fhls);line-height:1.02;margin:0}
+em{font-style:italic;font-weight:var(--fhwi)}
+p{margin:0}a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.ico{width:20px;height:20px;flex:none}
+.back{display:flex;align-items:center;gap:8px;background:#000;color:#fff;font-weight:700;font-size:14px;padding:10px max(5vw,18px);min-height:44px}
+.back span{opacity:.6;font-weight:500;margin-left:auto}
+.wrap{width:min(1120px,100% - 24px);margin:12px auto 100px}
+.top{display:flex;align-items:center;gap:12px;padding:8px 6px 14px}
+.top img{width:46px;height:46px;border-radius:50%;object-fit:cover;object-position:50% 20%}
+.top b{font-family:var(--fh);font-size:21px;font-weight:var(--fhw);line-height:1}
+.top small{display:block;font-size:13px;color:var(--soft)}
+.top .st{margin-left:auto;display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 12px;white-space:nowrap}
+.top .st i{width:8px;height:8px;border-radius:50%;background:#16a34a}
+@media(max-width:420px){.top .st{display:none}}
+
+.bento{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;grid-auto-flow:dense}
+@media(min-width:860px){.bento{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}}
+.t{position:relative;border-radius:26px;overflow:hidden;background:var(--surface);padding:20px;display:flex;flex-direction:column;gap:8px;min-height:160px}
+.w2{grid-column:span 2}.h2{grid-row:span 2}
+.k{font-size:11.5px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;opacity:.75}
+.t h2{font-size:clamp(30px,7.5vw,44px)}
+.t h3{font-size:clamp(19px,5vw,24px);hyphens:auto;overflow-wrap:break-word}
+@media(max-width:859px){.svc:not(.h2) p{display:none}}
+.t p{font-size:15px}
+.soft{color:var(--soft)}
+.ph{padding:0;color:#fff;justify-content:flex-end}
+.ph>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(0,0,0,.66))}
+.ph .c{position:relative;z-index:1;padding:18px;display:flex;flex-direction:column;gap:6px}
+.ph .tag{position:absolute;z-index:2;top:14px;left:14px;background:rgba(255,255,255,.92);color:#141414;font-size:12px;font-weight:800;padding:5px 10px;border-radius:999px}
+.go{position:absolute;z-index:2;top:14px;right:14px;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.92);color:#141414;display:grid;place-items:center}
+.go svg{width:17px;height:17px}
+.hero{min-height:440px}
+.hero h1{font-size:clamp(50px,13vw,84px)}
+.hero h1 em{display:block;color:var(--accent)}
+.hero p{opacity:.9;max-width:28em}
+@media(min-width:860px){.hero{min-height:560px}}
+.cta{background:var(--brand);color:#fff;justify-content:space-between}
+.cta .big{font-family:var(--fh);font-size:30px;line-height:1.05}
+.cta .wa{width:54px;height:54px;border-radius:50%;background:#fff;color:var(--brand);display:grid;place-items:center}
+.cta .wa svg{width:26px;height:26px}
+.num{background:var(--deep);color:var(--deepink);justify-content:center}
+.num b{font-family:var(--fh);font-size:clamp(44px,11vw,64px);line-height:1;color:var(--accent);font-weight:var(--fhw)}
+.num span{font-size:14px;color:var(--deepsoft)}
+.paper{background:var(--surface2)}
+.t .quote{font-family:var(--fh);font-size:clamp(26px,6vw,34px);line-height:1.15}
+.quote em{color:var(--brand)}
+.svc .price{display:inline-flex;align-self:flex-start;background:var(--brand);color:#fff;font-weight:800;font-size:12.5px;padding:5px 10px;border-radius:999px}
+.list{display:grid;gap:12px;margin-top:6px}
+.list div{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start}
+.list i{width:34px;height:34px;border-radius:50%;background:var(--brand);color:#fff;font-style:normal;font-weight:800;display:grid;place-items:center;font-size:14px}
+.list b{display:block}
+.list p{color:var(--soft);font-size:14px}
+.rv{background:var(--surface)}
+.rv q{font-family:var(--fh);font-size:20px;line-height:1.3;quotes:"“" "”"}
+.rv small{color:var(--soft)}
+.stars{color:#f5b301;letter-spacing:2px}
+.faq details{border-top:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;padding:14px 30px 14px 0;font-weight:700;position:relative;min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:0;top:12px;font-size:22px;color:var(--brand)}
+.faq details[open] summary::after{content:"–"}
+.faq details p{color:var(--soft);padding-bottom:14px;font-size:15px}
+.loc{background:var(--deep);color:var(--deepink)}
+.loc p{color:var(--deepsoft)}
+.loc b{font-family:var(--fh);font-size:22px;font-weight:var(--fhw)}
+.loc .rowl{display:flex;gap:10px;align-items:flex-start}
+.loc .rowl svg{color:var(--accent);margin-top:3px}
+.loc a.b{margin-top:auto;display:inline-flex;align-items:center;gap:8px;align-self:flex-start;background:var(--accent);color:var(--deep);font-weight:800;padding:12px 18px;border-radius:999px;min-height:44px}
+.foot{text-align:center;color:var(--soft);font-size:13px;margin-top:26px}
+.foot a{color:var(--ink);text-decoration:underline}
+.t.lift{transition:transform .2s}.t.lift:hover{transform:translateY(-3px)}
+.fab{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:30;min-height:58px;border-radius:20px;background:var(--wa);color:#fff;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:800;font-size:16px;box-shadow:0 16px 40px -10px rgba(0,0,0,.45);transform:translateY(140%);transition:transform .35s}
+.fab.on{transform:none}.fab svg{width:22px;height:22px}
+@media(min-width:860px){.fab{left:auto;right:24px;bottom:24px;width:320px}}
+.rise{opacity:0;transform:scale(.97);transition:opacity .6s,transform .6s}.rise.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.rise{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <header class="top" id="top"></header>
+ <main class="bento" id="b"></main>
+ <p class="foot" id="foot"></p>
+</div>
+<a class="fab" id="fab" target="_blank" rel="noopener"></a>
+<script>
+/* DADOS DO PROFISSIONAL — é só editar aqui (o editor também). Fotos: troque os links pelos do cliente. */
+const PERFIL = {
+ "nome": "Camila Rocha",
+ "sigla": "CR",
+ "profissao": "Nutricionista · Emagrecimento sem dieta da moda",
+ "registro": "CRN-3 00000",
+ "status": "Vagas para janeiro",
+ "foto": "fotos/f22011567857.jpg",
+ "bio": "Plano alimentar que cabe na sua rotina, com comida de verdade e sem cortar o que você ama.",
+ "selos": [
+  {
+   "ic": "video",
+   "t": "Presencial e on-line"
+  },
+  {
+   "ic": "coracao",
+   "t": "Suporte pelo WhatsApp"
+  }
+ ],
+ "links": [
+  {
+   "ic": "agenda",
+   "k": "Consulta",
+   "t": "Agendar consulta",
+   "s": "Presencial ou on-line",
+   "href": "wa",
+   "img": "fotos/263957d42af9.jpg"
+  },
+  {
+   "ic": "brilho",
+   "k": "Grátis",
+   "t": "E-book de receitas",
+   "s": "Café da manhã em 10 minutos",
+   "href": "wa",
+   "msg": "Olá, Camila! Quero o e-book de receitas.",
+   "img": "fotos/11940124cd84.jpg"
+  },
+  {
+   "ic": "video",
+   "k": "On-line",
+   "t": "Consulta por vídeo",
+   "s": "Atendo todo o Brasil",
+   "href": "wa",
+   "msg": "Olá, Camila! Quero saber da consulta on-line.",
+   "img": "fotos/264907732d5e.jpg"
+  },
+  {
+   "ic": "insta",
+   "k": "Instagram",
+   "t": "Receitas e dicas",
+   "s": "Comida gostosa e de verdade",
+   "href": "https://instagram.com/",
+   "img": "fotos/a48999ba5ac7.jpg"
+  }
+ ],
+ "sobreKick": "Prazer, Camila",
+ "sobreTitulo": "Comer bem *pode ser leve*",
+ "sobre": [
+  "Já ajudei centenas de pessoas a emagrecer sem passar fome e sem cortar o pão do café da manhã.",
+  "No meu método você aprende a montar o prato, entende as escolhas e ganha autonomia para seguir sozinha depois."
+ ],
+ "numeros": [
+  [
+   "800+",
+   "pacientes acompanhados"
+  ],
+  [
+   "30 dias",
+   "de suporte no WhatsApp"
+  ]
+ ],
+ "servicosKick": "Atendimentos",
+ "servicosTitulo": "Um plano *do seu jeito*",
+ "servicosTexto": "Toque no atendimento que combina com você e me chame no WhatsApp.",
+ "servicos": [
+  {
+   "t": "Emagrecimento",
+   "d": "Plano individual com metas realistas, sem dieta restritiva e com acompanhamento.",
+   "dur": "60 min",
+   "img": "fotos/69fe7ed23152.jpg"
+  },
+  {
+   "t": "Nutrição esportiva",
+   "d": "Alimentação para ganhar massa, ter energia e render mais no treino.",
+   "img": "fotos/da7fe3b4ff90.jpg"
+  },
+  {
+   "t": "Reeducação alimentar",
+   "d": "Aprenda a comer bem para a vida toda, com receitas práticas para o dia a dia.",
+   "img": "fotos/6a9f8b2449df.jpg"
+  },
+  {
+   "t": "Consulta on-line",
+   "d": "Atendimento por vídeo para qualquer cidade, com o cardápio no aplicativo.",
+   "img": "fotos/48dd353f65cf.jpg"
+  }
+ ],
+ "galeriaKick": "Comida de verdade",
+ "galeriaTitulo": "Prato bonito, *gostoso e possível*",
+ "galeria": [
+  {
+   "t": "Almoço equilibrado",
+   "img": "fotos/b26b8ce50539.jpg"
+  },
+  {
+   "t": "Salada que sustenta",
+   "img": "fotos/edacb0652496.jpg"
+  },
+  {
+   "t": "Bowl pós-treino",
+   "img": "fotos/e7d4f98ce403.jpg"
+  },
+  {
+   "t": "Feira da semana",
+   "img": "fotos/9180b2849530.jpg"
+  }
+ ],
+ "passosTitulo": "Três passos para *começar*",
+ "passos": [
+  [
+   "Agende",
+   "Escolha presencial ou on-line pelo WhatsApp."
+  ],
+  [
+   "Consulta",
+   "Avaliação, exames e uma conversa sincera sobre a sua rotina."
+  ],
+  [
+   "Plano + suporte",
+   "Cardápio no aplicativo e dúvidas respondidas no WhatsApp."
+  ]
+ ],
+ "depoimentos": [
+  {
+   "n": "Aline P.",
+   "t": "O plano tem pão, arroz e feijão. Pela primeira vez consegui seguir uma alimentação sem sofrer.",
+   "s": "Paciente"
+  },
+  {
+   "n": "Rodrigo F.",
+   "t": "Ganhei massa e parei de sentir fraqueza no treino. As receitas são rápidas de verdade.",
+   "s": "Paciente"
+  },
+  {
+   "n": "Bianca M.",
+   "t": "Faço on-line de outra cidade e o acompanhamento pelo WhatsApp faz toda a diferença.",
+   "s": "Paciente on-line"
+  }
+ ],
+ "faq": [
+  [
+   "A consulta on-line funciona?",
+   "Sim. Fazemos a avaliação por vídeo e você recebe tudo no aplicativo."
+  ],
+  [
+   "Vou passar fome?",
+   "Não. O plano é montado com as quantidades certas para você e com o que você gosta."
+  ],
+  [
+   "Tem retorno?",
+   "Sim, retorno em 30 dias incluso, com ajustes no plano."
+  ],
+  [
+   "Preciso levar exames?",
+   "Se tiver exames recentes, traga. Se não, eu peço os que forem necessários."
+  ]
+ ],
+ "locais": [
+  {
+   "nome": "Consultório",
+   "img": "fotos/f63f647a7e46.jpg",
+   "endereco": "Rua Verde, 45, sala 3 · Vila Mariana",
+   "horario": "Seg a sex, 8h às 18h"
+  },
+  {
+   "nome": "On-line",
+   "endereco": "Atendo todo o Brasil por vídeo",
+   "horario": "Horários flexíveis, inclusive à noite"
+  }
+ ],
+ "fotoFinal": "fotos/911138712fe9.jpg",
+ "finalTitulo": "Bora comer bem *sem sofrer?*",
+ "finalTexto": "Me chame no WhatsApp e vamos montar o seu plano.",
+ "instagram": "@nutri.camilarocha",
+ "whatsapp": "5511999999999",
+ "botao2": "Ver atendimentos",
+ "mensagem": "Olá, Camila! Vim pelo site e gostaria de agendar uma consulta."
+};
+{
+const P=PERFIL;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rich=s=>esc(s).replace(/\*(.+?)\*/g,'<em>$1</em>');
+const wa=t=>'https://wa.me/'+String(P.whatsapp).replace(/\D/g,'')+'?text='+encodeURIComponent(t);
+const S=(p,f)=>`<svg class="ico" viewBox="0 0 24 24" fill="${f?'currentColor':'none'}" stroke="${f?'none':'currentColor'}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const I={
+ wa:S('<path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .1-1.7-.1a15 15 0 0 1-6.2-5.4c-.6-.9-1-2-1-3 0-1 .6-1.6.9-1.9.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.6 1 1.3 1.8 2.2 2.4.6.4 1.1.6 1.4.7.2.1.4 0 .5-.1l.8-.9c.2-.3.4-.2.6-.1l1.8.8c.3.1.5.2.5.4.1.1.1.6-.1 1.2Z"/>',1),
+ agenda:S('<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M8 14h3"/>'),
+ mapa:S('<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/>'),
+ alerta:S('<path d="M12 3 2 20h20L12 3Z"/><path d="M12 10v4M12 17.5v.01"/>'),
+ insta:S('<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5v.01"/>'),
+ relogio:S('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
+ cartao:S('<rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 10h19M6.5 15h4"/>'),
+ escudo:S('<path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/>'),
+ brilho:S('<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/>'),
+ acesso:S('<circle cx="12" cy="4.5" r="1.8"/><path d="M5 8.5h14M12 8.5V14m0 0-3.5 6.5M12 14l3.5 6.5"/>'),
+ coracao:S('<path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20Z"/>'),
+ video:S('<rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="m15.5 10.5 6-3.5v10l-6-3.5"/>'),
+ casa:S('<path d="M3 11 12 4l9 7M5.5 9.5V20h13V9.5"/>'),
+ seta:S('<path d="M7 17 17 7M8 7h9v9"/>'),
+ dir:S('<path d="M5 12h14M13 6l6 6-6 6"/>')
+};
+const ic=k=>I[k]||I.brilho;
+const msg=P.mensagem||'Olá! Vim pelo seu site e gostaria de agendar.';
+const ext=u=>/^https?:/.test(u)?' target="_blank" rel="noopener"':'';
+const img=(src,alt,eager)=>`<img src="${esc(src)}" alt="${esc(alt||'')}"${eager?' fetchpriority="high"':' loading="lazy"'} decoding="async">`;
+const first=P.nome.replace(/^(Dra?\.|Prof\.?a?)\s*/i,'').split(' ')[0];
+const end0=P.locais?.[0]?.endereco||'';
+const mapa=e=>'https://maps.google.com/?q='+encodeURIComponent(e);
+const links=(P.links||[]).map(l=>({...l,href:l.href==='wa'?wa(l.msg||msg):l.href==='mapa'?mapa(end0):l.href}));
+const isOn=l=>/on-?line/i.test(l.nome);
+const prof0=P.profissao.split('·')[0].trim(), prof1=P.profissao.split('·').slice(1).join('·').trim();
+const $=s=>document.querySelector(s);
+/* botão fixo de WhatsApp: aparece quando o primeiro botão sai da tela */
+function fabInit(alvo){const fab=$('#fab');if(!fab)return;fab.href=wa(msg);fab.innerHTML=I.wa+'<span>'+esc(P.botaoFlutuante||P.botao||'Agendar pelo WhatsApp')+'</span>';
+ const t=alvo&&$(alvo);if(t&&'IntersectionObserver' in window){new IntersectionObserver(([e])=>fab.classList.toggle('on',!e.isIntersecting)).observe(t)}else fab.classList.add('on')}
+function riseInit(){if(!('IntersectionObserver' in window)){document.querySelectorAll('.rise').forEach(e=>e.classList.add('in'));return}
+ const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});document.querySelectorAll('.rise').forEach(el=>ro.observe(el))}
+
+const nm=P.nome.split(' '),last=nm.pop();
+$('#top').innerHTML=`${img(P.fotoSobre||P.foto,P.nome)}<div><b>${esc(P.nome)}</b><small>${esc(prof0)}${P.registro?' · '+esc(P.registro):''}</small></div>${P.status?`<span class="st"><i></i>${esc(P.status)}</span>`:''}`;
+const L0=links[0],LR=links.slice(1);
+const tiles=[
+ `<section class="t ph hero w2 h2">${img(P.foto,P.nome,1)}<div class="c"><span class="k">${esc(prof1||prof0)}</span><h1>${esc(nm.join(' '))} <em>${esc(last)}</em></h1><p>${esc(P.bio)}</p></div></section>`,
+ `<a class="t cta w2 lift" id="cta" href="${esc(L0.href)}"${ext(L0.href)}><span class="k">${esc(L0.k||'')}</span><span class="big">${esc(L0.t)}</span><span style="display:flex;align-items:center;justify-content:space-between;gap:10px"><span>${esc(L0.s||'')}</span><span class="wa">${I.wa}</span></span></a>`,
+ ...(P.numeros||[]).slice(0,2).map(n=>`<div class="t num rise"><b>${esc(n[0])}</b><span>${esc(n[1])}</span></div>`),
+ ...LR.map(l=>`<a class="t ph lift rise" href="${esc(l.href)}"${ext(l.href)} style="min-height:200px">${img(l.img,'')}<span class="go">${I.seta}</span><div class="c"><span class="k">${esc(l.k||'')}</span><h3>${esc(l.t)}</h3></div></a>`),
+ `<div class="t paper w2 rise"><span class="k" style="color:var(--brand)">${esc(P.sobreKick||'Sobre')}</span><p class="quote">${rich(P.sobreTitulo)}</p>${P.sobre.map(t=>`<p class="soft">${esc(t)}</p>`).join('')}</div>`,
+ `<div class="t rise"><span class="k" style="color:var(--brand)">${esc(P.servicosKick||'Atendimentos')}</span><h2 style="font-size:clamp(28px,6.5vw,38px)">${rich(P.servicosTitulo||'Como posso *ajudar*')}</h2><p class="soft">${esc(P.servicosTexto||'')}</p></div>`,
+ ...P.servicos.map((s,i)=>`<a class="t ph svc lift rise${i===0?' h2':''}" href="${wa('Olá! Vim pelo site e tenho interesse em: '+s.t)}" target="_blank" rel="noopener" style="min-height:220px">${img(s.img,s.t)}${s.dur||s.preco?`<span class="tag">${esc(s.preco||s.dur)}</span>`:''}<span class="go">${I.seta}</span><div class="c"><h3>${esc(s.t)}</h3><p style="opacity:.9;font-size:14px">${esc(s.d)}</p></div></a>`),
+ `<div class="t w2 rise"><span class="k" style="color:var(--brand)">Como funciona</span><h3>${rich(P.passosTitulo||'Como *funciona*')}</h3><div class="list">${P.passos.map((s,i)=>`<div><i>${i+1}</i><span><b>${esc(s[0])}</b><p>${esc(s[1])}</p></span></div>`).join('')}</div></div>`,
+ ...(P.galeria||[]).slice(0,2).map(g=>`<div class="t ph rise">${img(g.img,g.t)}<div class="c"><span class="k">${esc(g.t||'')}</span></div></div>`),
+ ...(P.depoimentos||[]).slice(0,2).map(d=>`<figure class="t rv rise" style="margin:0"><span class="stars">★★★★★</span><q>${esc(d.t)}</q><small><b>${esc(d.n)}</b> · ${esc(d.s||'')}</small></figure>`),
+ `<div class="t w2 faq rise"><span class="k" style="color:var(--brand)">Dúvidas</span><h3 style="margin-bottom:6px">Perguntas <em style="color:var(--brand)">frequentes</em></h3>${P.faq.map(f=>`<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join('')}</div>`,
+ ...(P.locais||[]).map(l=>`<div class="t loc rise"><span class="k">${esc(l.nome)}</span><div class="rowl">${I.mapa}<p>${esc(l.endereco)}</p></div>${l.horario?`<div class="rowl">${I.relogio}<p>${esc(l.horario)}</p></div>`:''}${isOn(l)?'':`<a class="b" href="${mapa(l.endereco)}" target="_blank" rel="noopener">Abrir no mapa</a>`}</div>`),
+ `<a class="t cta w2 lift rise" href="${wa(msg)}" target="_blank" rel="noopener"><span class="big">${rich(P.finalTitulo||'Vamos conversar?')}</span><span style="display:flex;align-items:center;justify-content:space-between;gap:10px"><span>${esc(P.finalTexto||'')}</span><span class="wa">${I.wa}</span></span></a>`
+];
+$('#b').innerHTML=tiles.join('');
+$('#foot').innerHTML=`${esc(P.nome)} · ${esc(prof0)}${P.instagram?` · <a href="https://instagram.com/${esc(P.instagram.replace('@',''))}" target="_blank" rel="noopener">${esc(P.instagram)}</a>`:''}`;
+fabInit('#cta');riseInit();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thiago Alves · Personal trainer</title>
+<meta name="description" content="Treino com método, acompanhamento de perto e evolução medida todo mês.">
+<meta name="theme-color" content="#0e0e0f">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* LAYOUT "PLANOS": esportivo e direto. Nome gigante, faixa correndo, o visitante escolhe
+   o objetivo (a mensagem do WhatsApp muda) e o centro da página são os planos lado a lado. */
+:root{--bg:#0e0e0f;--surface:#18181b;--surface2:#232326;--ink:#f5f5f4;--soft:#a8a29e;--line:#2a2a2e;--line2:#3f3f46;--brand:#e6ff2b;--accent:#e6ff2b;--deep:#0a0a0a;--deep2:#18181b;--deepink:#fafafa;--deepsoft:rgba(250,250,250,.7);--wa:#16a34a;--r:10px;--r2:16px;--fh:'Anton',Impact,sans-serif;--fb:'Barlow',system-ui,sans-serif;--fhw:400;--fhwi:400;--fhls:.005em;--heropos:50% 25%;--sobrepos:50% 30%}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--fb);overflow-x:clip}
+h1,h2,h3{font-family:var(--fh);font-weight:var(--fhw);letter-spacing:var(--fhls);line-height:.95;margin:0;text-transform:uppercase}
+h2 em{font-style:normal;color:var(--brand)}
+p{margin:0}a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--brand);outline-offset:3px}
+.ico{width:20px;height:20px;flex:none}
+.back{display:flex;align-items:center;gap:8px;background:#000;color:#fff;font-weight:700;font-size:14px;padding:10px max(5vw,18px);min-height:44px}
+.back span{opacity:.6;font-weight:500;margin-left:auto}
+.w{width:min(1120px,100% - 2*max(5vw,20px));margin:0 auto}
+.k{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--brand)}
+.k::before{content:"";width:22px;height:3px;background:var(--brand)}
+.sec{padding:76px 0 0}
+.sec h2{font-size:clamp(46px,13vw,92px);margin-top:12px}
+.lead{color:var(--soft);margin-top:12px;max-width:52ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:0 26px;border-radius:var(--r);font-weight:800;font-size:16px;text-transform:uppercase;letter-spacing:.04em;background:var(--brand);color:#0b0b0c}
+.btn svg{width:22px;height:22px}
+.btn.out{background:none;color:var(--ink);border:2px solid var(--line2)}
+
+/* topo */
+.hero{position:relative;padding:22px 0 0}
+.hero .reg{font-size:12px;color:var(--soft);letter-spacing:.1em;text-transform:uppercase;font-weight:700}
+.hero h1{font-size:clamp(84px,27vw,210px);line-height:.82;margin:14px 0 0;position:relative;z-index:2}
+.hero h1 span{display:block;color:transparent;-webkit-text-stroke:2px var(--brand)}
+.ph{position:relative;margin-top:-34px;border-radius:var(--r);overflow:hidden;aspect-ratio:4/4.6}
+.ph img{width:100%;height:100%;object-fit:cover;object-position:var(--heropos);filter:grayscale(.25) contrast(1.05)}
+.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45),transparent 30%,transparent 60%,rgba(0,0,0,.75))}
+.ph .st{position:absolute;left:14px;bottom:14px;z-index:2;display:flex;gap:8px;align-items:center;font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.06em;background:var(--brand);color:#0b0b0c;padding:7px 12px;border-radius:6px}
+.ph .st i{width:8px;height:8px;border-radius:50%;background:#0b0b0c;animation:bl 1.2s infinite}
+@keyframes bl{50%{opacity:.2}}
+.hi{padding-top:22px}
+.hi .pf{font-family:var(--fh);font-size:30px;text-transform:uppercase;line-height:1}
+.hi p.b{color:var(--soft);margin-top:10px;font-size:17px}
+.hi .bts{display:grid;gap:10px;margin-top:20px}
+
+/* faixa correndo */
+.mq{margin:46px 0 0 calc(50% - 50vw);width:100vw;background:var(--brand);color:#0b0b0c;transform:rotate(-2deg);overflow:hidden;white-space:nowrap;padding:12px 0;font-family:var(--fh);font-size:30px;text-transform:uppercase}
+.mq div{display:inline-block;animation:mq 22s linear infinite}
+.mq span{margin:0 18px}.mq b{font-weight:400;opacity:.45}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* números */
+.nums{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-top:60px}
+.nums div{background:var(--surface);padding:20px 18px}
+.nums b{display:block;font-family:var(--fh);font-size:54px;line-height:1;color:var(--brand)}
+.nums span{color:var(--soft);font-size:13.5px;text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+
+/* objetivo */
+.goal{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.goal button{border:2px solid var(--line2);background:none;border-radius:999px;min-height:48px;padding:0 20px;font-weight:800;font-size:15px;cursor:pointer;text-transform:uppercase;letter-spacing:.04em}
+.goal button[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#0b0b0c}
+.goalout{margin-top:18px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.goalout p{color:var(--soft);font-size:14.5px;flex:1 1 240px}
+
+/* planos */
+.plans{display:grid;grid-auto-flow:column;grid-auto-columns:84%;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:28px calc(-1*max(5vw,20px)) 0;padding:16px max(5vw,20px) 10px;scrollbar-width:none}
+.plans::-webkit-scrollbar{display:none}
+.pl{scroll-snap-align:center;background:var(--surface);border:1px solid var(--line);border-radius:calc(var(--r) + 6px);padding:22px 20px 20px;display:flex;flex-direction:column;position:relative}
+.pl .top{display:flex;flex-direction:column-reverse;align-items:flex-start;gap:10px}
+.pl h3{font-size:34px}
+.pl .tg{font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:5px 9px;border-radius:6px;background:var(--surface2);color:var(--soft);white-space:nowrap}
+.pl .im{margin:16px -20px;aspect-ratio:16/9;overflow:hidden}
+.pl .im img{width:100%;height:100%;object-fit:cover;filter:grayscale(.3)}
+.pl .pr{font-family:var(--fh);font-size:46px;line-height:1}
+.pl .pr small{font-family:var(--fb);font-size:14px;color:var(--soft);font-weight:600;margin-left:4px}
+.pl .ds{color:var(--soft);font-size:14.5px;margin-top:6px}
+.pl ul{list-style:none;padding:0;margin:16px 0 20px;display:grid;gap:9px;flex:1}
+.pl li{display:flex;gap:10px;font-size:15px}
+.pl li::before{content:"";width:18px;height:18px;flex:none;margin-top:2px;border-radius:5px;background:var(--brand) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b0b0c' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/13px no-repeat}
+.pl .btn{width:100%}
+.pl.hot{background:var(--brand);color:#0b0b0c;border-color:var(--brand)}
+.pl.hot .ds,.pl.hot .pr small{color:rgba(0,0,0,.65)}
+.pl.hot .tg{background:#0b0b0c;color:var(--brand)}
+.pl.hot li::before{background-color:#0b0b0c;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e6ff2b' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E")}
+.pl.hot .btn{background:#0b0b0c;color:var(--brand)}
+.swipe{color:var(--soft);font-size:13px;text-align:center;margin-top:4px}
+
+/* links */
+.lks{display:grid;gap:10px;margin-top:26px}
+.lk{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;padding:18px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);transition:border-color .2s,transform .2s}
+.lk:hover{border-color:var(--brand);transform:translateX(4px)}
+.lk .n{font-family:var(--fh);font-size:30px;color:var(--brand);width:42px}
+.lk b{font-family:var(--fh);font-size:24px;text-transform:uppercase;font-weight:400;line-height:1.05;display:block}
+.lk small{color:var(--soft);font-size:14px}
+.lk .ar{width:44px;height:44px;border-radius:10px;background:var(--surface2);display:grid;place-items:center}
+
+/* método */
+.met{display:grid;gap:0;margin-top:26px;border-top:1px solid var(--line)}
+.met div{display:grid;grid-template-columns:76px 1fr;gap:14px;padding:20px 0;border-bottom:1px solid var(--line)}
+.met .n{font-family:var(--fh);font-size:64px;line-height:.8;color:transparent;-webkit-text-stroke:1.5px var(--brand)}
+.met b{font-family:var(--fh);font-size:28px;text-transform:uppercase;font-weight:400;display:block;line-height:1}
+.met p{color:var(--soft);margin-top:6px}
+
+/* fotos */
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:26px}
+.strip img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px;filter:grayscale(1) contrast(1.1);transition:filter .3s}
+.strip img:hover{filter:none}
+.strip img:first-child{grid-column:span 2;grid-row:span 2;aspect-ratio:auto;height:100%}
+.strip img:nth-child(4){grid-column:1/-1;aspect-ratio:21/9}.strip img:nth-child(n+5){display:none}
+
+/* sobre e depoimentos */
+.ab{display:grid;gap:22px;margin-top:26px}
+.ab .pic{border-radius:var(--r);overflow:hidden;aspect-ratio:1}
+.ab .pic img{width:100%;height:100%;object-fit:cover}
+.ab p{color:var(--soft);font-size:16.5px}.ab p+p{margin-top:10px}
+.rvs{display:grid;gap:12px;margin-top:26px}
+.rv{border-left:4px solid var(--brand);background:var(--surface);padding:18px 20px;border-radius:0 var(--r) var(--r) 0;margin:0}
+.rv q{display:block;quotes:none;font-size:17px}
+.rv figcaption{margin-top:10px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:13px;color:var(--brand)}
+
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:20px 0;display:flex;justify-content:space-between;gap:14px;font-family:var(--fh);font-size:24px;text-transform:uppercase;line-height:1.05}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--brand);font-size:30px;line-height:.8;transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 0 20px;color:var(--soft)}
+.loc{margin-top:26px;display:grid;gap:4px;border:1px solid var(--line);border-radius:var(--r);padding:20px;background:var(--surface)}
+.loc b{font-family:var(--fh);font-size:26px;text-transform:uppercase;font-weight:400}
+.loc span{color:var(--soft)}
+.loc .btn{margin-top:12px;justify-self:start}
+.end{text-align:center;padding:96px 0 40px}
+.end h2{font-size:clamp(64px,19vw,170px);line-height:.85;margin-bottom:26px}
+.foot{text-align:center;color:var(--soft);font-size:13px;padding:0 0 110px}
+.fab{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:30;min-height:58px;border-radius:var(--r);background:var(--wa);color:#fff;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;box-shadow:0 16px 40px -10px rgba(0,0,0,.6);transform:translateY(150%);transition:transform .35s}
+.fab.on{transform:none}.fab svg{width:22px;height:22px}
+
+@media(min-width:900px){
+ .hero{display:grid;grid-template-columns:1.25fr 1fr;gap:0 40px;align-items:end;padding-top:40px}
+ .hero h1{grid-column:1/-1;font-size:clamp(120px,15vw,220px)}
+ .hero .ph{grid-column:2;grid-row:2 / span 2;margin-top:-80px}
+ .hi{grid-column:1;grid-row:2;align-self:end}
+ .hi .bts{grid-template-columns:auto auto;justify-content:start}
+ .nums{grid-template-columns:repeat(4,1fr)}
+ .plans{grid-auto-flow:row;grid-template-columns:repeat(3,1fr);overflow:visible;margin:28px 0 0;padding:16px 0 0}
+ .pl.hot{transform:translateY(-14px)}
+ .swipe{display:none}
+ .lks{grid-template-columns:1fr 1fr}
+ .met{grid-template-columns:repeat(3,1fr);gap:0 30px;border-top:0}
+ .met div{grid-template-columns:1fr;border-top:1px solid var(--line)}
+ .ab{grid-template-columns:.8fr 1.2fr;align-items:center}
+ .rvs{grid-template-columns:repeat(3,1fr)}
+ .strip{grid-template-columns:repeat(5,1fr)}.strip img:nth-child(4){grid-column:auto;aspect-ratio:3/4}.strip img:nth-child(n+5){display:block}
+ .fab{left:auto;right:24px;bottom:24px;width:320px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="w" id="m"></div>
+<a class="fab" id="fab" target="_blank" rel="noopener"></a>
+<script>
+/* DADOS DO NEGÓCIO — é só editar aqui (o editor também). Fotos: troque os links pelos do cliente. */
+const PERFIL = {
+ "nome": "Thiago Alves",
+ "sigla": "TA",
+ "profissao": "Personal trainer · Hipertrofia e emagrecimento",
+ "registro": "CREF 000000-G/SP",
+ "status": "2 vagas no horário da manhã",
+ "foto": "fotos/b500a9cf1f67.jpg",
+ "fotoSobre": "fotos/cc806efef3c1.jpg",
+ "bio": "Treino com método, acompanhamento de perto e evolução medida todo mês.",
+ "botao": "Quero começar",
+ "botao2": "Ver planos",
+ "mensagem": "Fala, Thiago! Vim pelo site e quero começar a treinar.",
+ "faixa": [
+  "Hipertrofia",
+  "Emagrecimento",
+  "Condicionamento",
+  "Treino on-line",
+  "Avaliação física"
+ ],
+ "numeros": [
+  [
+   "9",
+   "anos de treino"
+  ],
+  [
+   "400+",
+   "alunos atendidos"
+  ],
+  [
+   "3x",
+   "reavaliação por trimestre"
+  ],
+  [
+   "0",
+   "fidelidade"
+  ]
+ ],
+ "objetivos": [
+  {
+   "t": "Ganhar massa",
+   "d": "Treino de força com progressão de carga e ajuste de alimentação com a sua nutricionista."
+  },
+  {
+   "t": "Emagrecer",
+   "d": "Treino que gasta mais, preserva músculo e cabe na sua rotina, com metas mensais."
+  },
+  {
+   "t": "Condicionamento",
+   "d": "Mais fôlego e disposição para o dia a dia, para correr ou voltar ao esporte."
+  },
+  {
+   "t": "Voltar a treinar",
+   "d": "Começo leve, técnica bem feita e evolução segura, no seu ritmo."
+  }
+ ],
+ "servicosKick": "Planos",
+ "servicosTitulo": "Escolha seu *plano*",
+ "servicosTexto": "Planos mensais, sem fidelidade. A aula experimental é por minha conta.",
+ "planos": [
+  {
+   "nome": "On-line",
+   "tag": "De qualquer lugar",
+   "preco": "R$ 189",
+   "per": "/mês",
+   "desc": "Para quem treina sozinho e quer um plano de verdade.",
+   "img": "fotos/8fca962bae53.jpg",
+   "itens": [
+    "Treino no app com vídeos",
+    "Ajuste semanal pelo WhatsApp",
+    "Avaliação por fotos e medidas"
+   ]
+  },
+  {
+   "nome": "Presencial",
+   "tag": "Mais escolhido",
+   "destaque": true,
+   "preco": "R$ 600",
+   "per": "/mês",
+   "desc": "Treino lado a lado, 2 vezes por semana.",
+   "img": "fotos/004c78170061.jpg",
+   "itens": [
+    "8 aulas no mês",
+    "Avaliação física com bioimpedância",
+    "Treino extra para os outros dias",
+    "Suporte no WhatsApp"
+   ]
+  },
+  {
+   "nome": "Em dupla",
+   "tag": "Treine com alguém",
+   "preco": "R$ 420",
+   "per": "/mês por pessoa",
+   "desc": "Mais motivação e preço menor por pessoa.",
+   "img": "fotos/eb270f3de228.jpg",
+   "itens": [
+    "8 aulas no mês",
+    "Treino adaptado para cada um",
+    "Avaliação física para os dois"
+   ]
+  }
+ ],
+ "links": [
+  {
+   "ic": "brilho",
+   "t": "Aula experimental",
+   "s": "Treine comigo uma vez, sem compromisso",
+   "href": "wa",
+   "msg": "Fala, Thiago! Quero agendar a aula experimental."
+  },
+  {
+   "ic": "video",
+   "t": "Consultoria on-line",
+   "s": "Como funciona o treino no app",
+   "href": "wa",
+   "msg": "Fala, Thiago! Quero saber da consultoria on-line."
+  },
+  {
+   "ic": "mapa",
+   "t": "Academia parceira",
+   "s": "Rua dos Esportes, 500 · Centro",
+   "href": "mapa"
+  },
+  {
+   "ic": "insta",
+   "t": "Instagram",
+   "s": "Treinos, dicas e bastidores",
+   "href": "https://instagram.com/"
+  }
+ ],
+ "passosTitulo": "Do zero ao *resultado*",
+ "passos": [
+  [
+   "Aula experimental",
+   "Conheço sua rotina, seu histórico e o seu objetivo."
+  ],
+  [
+   "Avaliação",
+   "Medidas, bioimpedância, testes e uma meta clara."
+  ],
+  [
+   "Treino e ajuste",
+   "Plano no app e reavaliação para ajustar a rota."
+  ]
+ ],
+ "galeria": [
+  {
+   "t": "Treino de força",
+   "img": "fotos/4ee208e3fb6c.jpg"
+  },
+  {
+   "t": "Funcional",
+   "img": "fotos/5b54226d6b64.jpg"
+  },
+  {
+   "t": "Levantamento",
+   "img": "fotos/c409704ddd85.jpg"
+  },
+  {
+   "t": "Barra",
+   "img": "fotos/4bfe83c14579.jpg"
+  },
+  {
+   "t": "Treino guiado",
+   "img": "fotos/d2dc3531d82f.jpg"
+  }
+ ],
+ "sobreKick": "Sobre",
+ "sobreTitulo": "Disciplina com *estratégia*",
+ "sobre": [
+  "Sou formado em Educação Física e trabalho com treino baseado em ciência, sem fórmula pronta.",
+  "Cada aluno tem um plano próprio, com metas claras e reavaliação a cada mês. O que não é medido não melhora."
+ ],
+ "depoimentos": [
+  {
+   "n": "Rodrigo P.",
+   "t": "Treinava sozinho havia anos sem sair do lugar. Com o método e as reavaliações, finalmente evoluí.",
+   "s": "Presencial"
+  },
+  {
+   "n": "Aline S.",
+   "t": "O treino no app é muito claro e ele responde rápido quando tenho dúvida.",
+   "s": "On-line"
+  },
+  {
+   "n": "Marcos e Júlia",
+   "t": "Treinar em dupla foi o que faltava para a gente não faltar mais.",
+   "s": "Em dupla"
+  }
+ ],
+ "depoTitulo": "Quem treina *fala*",
+ "faq": [
+  [
+   "Preciso ter experiência?",
+   "Não. O treino começa no seu nível."
+  ],
+  [
+   "Atende em casa?",
+   "Sim, em casa ou no condomínio, conforme a região."
+  ],
+  [
+   "Tem fidelidade?",
+   "Não. Os planos são mensais."
+  ],
+  [
+   "O on-line funciona mesmo?",
+   "Sim, com treino em vídeo, ajustes semanais e avaliação por fotos e medidas."
+  ]
+ ],
+ "locais": [
+  {
+   "nome": "Academia parceira",
+   "endereco": "Rua dos Esportes, 500 · Centro",
+   "horario": "Seg a sáb, 6h às 22h"
+  }
+ ],
+ "finalTitulo": "Bora *começar?*",
+ "instagram": "@thiago.personal",
+ "whatsapp": "5511999999999"
+};
+{
+const P=PERFIL;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rich=s=>esc(s).replace(/\*(.+?)\*/g,'<em>$1</em>');
+const wa=t=>'https://wa.me/'+String(P.whatsapp).replace(/\D/g,'')+'?text='+encodeURIComponent(t);
+const S=(p,f)=>`<svg class="ico" viewBox="0 0 24 24" fill="${f?'currentColor':'none'}" stroke="${f?'none':'currentColor'}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const I={
+ wa:S('<path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .1-1.7-.1a15 15 0 0 1-6.2-5.4c-.6-.9-1-2-1-3 0-1 .6-1.6.9-1.9.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.6 1 1.3 1.8 2.2 2.4.6.4 1.1.6 1.4.7.2.1.4 0 .5-.1l.8-.9c.2-.3.4-.2.6-.1l1.8.8c.3.1.5.2.5.4.1.1.1.6-.1 1.2Z"/>',1),
+ agenda:S('<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M8 14h3"/>'),
+ mapa:S('<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/>'),
+ alerta:S('<path d="M12 3 2 20h20L12 3Z"/><path d="M12 10v4M12 17.5v.01"/>'),
+ insta:S('<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5v.01"/>'),
+ relogio:S('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
+ cartao:S('<rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 10h19M6.5 15h4"/>'),
+ escudo:S('<path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/>'),
+ brilho:S('<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/>'),
+ acesso:S('<circle cx="12" cy="4.5" r="1.8"/><path d="M5 8.5h14M12 8.5V14m0 0-3.5 6.5M12 14l3.5 6.5"/>'),
+ coracao:S('<path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20Z"/>'),
+ video:S('<rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="m15.5 10.5 6-3.5v10l-6-3.5"/>'),
+ casa:S('<path d="M3 11 12 4l9 7M5.5 9.5V20h13V9.5"/>'),
+ seta:S('<path d="M7 17 17 7M8 7h9v9"/>'),
+ dir:S('<path d="M5 12h14M13 6l6 6-6 6"/>')
+};
+const ic=k=>I[k]||I.brilho;
+const msg=P.mensagem||'Olá! Vim pelo seu site e gostaria de agendar.';
+const ext=u=>/^https?:/.test(u)?' target="_blank" rel="noopener"':'';
+const img=(src,alt,eager)=>`<img src="${esc(src)}" alt="${esc(alt||'')}"${eager?' fetchpriority="high"':' loading="lazy"'} decoding="async">`;
+const first=P.nome.replace(/^(Dra?\.|Prof\.?a?)\s*/i,'').split(' ')[0];
+const end0=P.locais?.[0]?.endereco||'';
+const mapa=e=>'https://maps.google.com/?q='+encodeURIComponent(e);
+const links=(P.links||[]).map(l=>({...l,href:l.href==='wa'?wa(l.msg||msg):l.href==='mapa'?mapa(end0):l.href}));
+const isOn=l=>/on-?line/i.test(l.nome);
+const prof0=P.profissao.split('·')[0].trim(), prof1=P.profissao.split('·').slice(1).join('·').trim();
+const $=s=>document.querySelector(s);
+/* botão fixo de WhatsApp: aparece quando o primeiro botão sai da tela */
+function fabInit(alvo){const fab=$('#fab');if(!fab)return;fab.href=wa(msg);fab.innerHTML=I.wa+'<span>'+esc(P.botaoFlutuante||P.botao||'Agendar pelo WhatsApp')+'</span>';
+ const t=alvo&&$(alvo);if(t&&'IntersectionObserver' in window){new IntersectionObserver(([e])=>fab.classList.toggle('on',!e.isIntersecting)).observe(t)}else fab.classList.add('on')}
+function riseInit(){if(!('IntersectionObserver' in window)){document.querySelectorAll('.rise').forEach(e=>e.classList.add('in'));return}
+ const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});document.querySelectorAll('.rise').forEach(el=>ro.observe(el))}
+
+const nm=P.nome.split(' '),last=nm.pop();
+const tags=P.faixa||prof1.split(/ e |,/).map(s=>s.trim()).filter(Boolean);
+const mqTxt=[...tags,...tags,...tags].map(t=>`<span>${esc(t)}</span><b>✦</b>`).join('');
+const planos=P.planos||P.servicos.map(s=>({nome:s.t,preco:s.preco||'',desc:s.d,itens:[],img:s.img}));
+const G=P.galeria||[];
+$('#m').innerHTML=`
+ <section class="hero">
+  <h1>${esc(nm.join(' '))}<span>${esc(last)}</span></h1>
+  <div class="ph">${img(P.foto,P.nome,1)}${P.status?`<span class="st"><i></i>${esc(P.status)}</span>`:''}</div>
+  <div class="hi"><p class="reg">${esc(P.registro||'')}</p><p class="pf">${esc(P.profissao.replace(' · ',' / '))}</p><p class="b">${esc(P.bio)}</p>
+   <div class="bts"><a class="btn" id="cta" href="${wa(msg)}" target="_blank" rel="noopener">${I.wa}${esc(P.botao||'Quero começar')}</a><a class="btn out" href="#planos">${esc(P.botao2||'Ver planos')}</a></div></div>
+ </section>
+ <div class="mq" aria-hidden="true"><div>${mqTxt}${mqTxt}</div></div>
+ ${P.numeros?`<div class="nums">${P.numeros.map(n=>`<div><b>${esc(n[0])}</b><span>${esc(n[1])}</span></div>`).join('')}</div>`:''}
+ ${P.objetivos?`<section class="sec"><span class="k">Comece por aqui</span><h2>Qual é o seu <em>objetivo?</em></h2>
+  <div class="goal" role="group" aria-label="Objetivo">${P.objetivos.map((o,i)=>`<button aria-pressed="${i?'false':'true'}" data-i="${i}">${esc(o.t)}</button>`).join('')}</div>
+  <div class="goalout"><p id="gtx">${esc(P.objetivos[0].d)}</p><a class="btn" id="gbt" target="_blank" rel="noopener">${I.wa}Falar sobre isso</a></div></section>`:''}
+ <section class="sec" id="planos"><span class="k">${esc(P.servicosKick||'Planos')}</span><h2>${rich(P.servicosTitulo||'Escolha seu plano')}</h2>${P.servicosTexto?`<p class="lead">${esc(P.servicosTexto)}</p>`:''}
+  <div class="plans">${planos.map(p=>`<article class="pl${p.destaque?' hot':''}"><div class="top"><h3>${esc(p.nome)}</h3>${p.tag?`<span class="tg">${esc(p.tag)}</span>`:''}</div>
+   ${p.img?`<div class="im">${img(p.img,p.nome)}</div>`:''}
+   <p class="pr">${esc(p.preco)}${p.per?`<small>${esc(p.per)}</small>`:''}</p><p class="ds">${esc(p.desc||'')}</p>
+   <ul>${(p.itens||[]).map(i=>`<li>${esc(i)}</li>`).join('')}</ul>
+   <a class="btn" href="${wa('Fala! Quero o plano '+p.nome+'.')}" target="_blank" rel="noopener">Quero este</a></article>`).join('')}</div>
+  <p class="swipe">Arraste para ver os outros planos →</p></section>
+ <section class="sec"><span class="k">Links</span><h2>Atalhos</h2><nav class="lks" aria-label="Links">${links.map((l,i)=>`<a class="lk" href="${esc(l.href)}"${ext(l.href)}><span class="n">${String(i+1).padStart(2,'0')}</span><span><b>${esc(l.t)}</b><small>${esc(l.s||'')}</small></span><span class="ar">${I.seta}</span></a>`).join('')}</nav></section>
+ ${P.passos?`<section class="sec"><span class="k">Método</span><h2>${rich(P.passosTitulo||'Como funciona')}</h2><div class="met">${P.passos.map((p,i)=>`<div><span class="n">${i+1}</span><span><b>${esc(p[0])}</b><p>${esc(p[1])}</p></span></div>`).join('')}</div></section>`:''}
+ ${G.length?`<div class="strip">${G.slice(0,5).map(g=>img(g.img,g.t||'')).join('')}</div>`:''}
+ <section class="sec"><span class="k">${esc(P.sobreKick||'Sobre')}</span><h2>${rich(P.sobreTitulo)}</h2><div class="ab"><div class="pic">${img(P.fotoSobre||P.foto,P.nome)}</div><div>${P.sobre.map(t=>`<p>${esc(t)}</p>`).join('')}</div></div></section>
+ ${P.depoimentos?`<section class="sec"><span class="k">Alunos</span><h2>${rich(P.depoTitulo||'Quem treina *fala*')}</h2><div class="rvs">${P.depoimentos.map(d=>`<figure class="rv"><q>${esc(d.t)}</q><figcaption>${esc(d.n)}${d.s?' · '+esc(d.s):''}</figcaption></figure>`).join('')}</div></section>`:''}
+ <section class="sec"><span class="k">Dúvidas</span><h2>Perguntas</h2><div style="margin-top:16px">${P.faq.map(f=>`<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join('')}</div>
+  ${(P.locais||[]).map(l=>`<div class="loc"><b>${esc(l.nome)}</b><span>${esc(l.endereco)}</span><span>${esc(l.horario||'')}</span>${isOn(l)?'':`<a class="btn out" href="${mapa(l.endereco)}" target="_blank" rel="noopener">${I.mapa}Como chegar</a>`}</div>`).join('')}</section>
+ <section class="end"><h2>${rich(P.finalTitulo||'')}</h2><a class="btn" href="${wa(msg)}" target="_blank" rel="noopener">${I.wa}${esc(P.botao||'Quero começar')}</a></section>
+ <p class="foot">${esc(P.nome)}${P.registro?' · '+esc(P.registro):''}${P.instagram?' · '+esc(P.instagram):''}</p>`;
+/* objetivo: muda o texto e a mensagem do WhatsApp */
+if(P.objetivos){const bs=[...document.querySelectorAll('.goal button')];
+ const set=i=>{bs.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));$('#gtx').textContent=P.objetivos[i].d;$('#gbt').href=wa('Fala! Meu objetivo é '+P.objetivos[i].t.toLowerCase()+'. Como funciona?')};
+ bs.forEach((b,i)=>b.onclick=()=>set(i));set(0)}
+/* no celular, começa mostrando o plano em destaque */
+const pl=$('.plans'),hot=$('.pl.hot');if(pl&&hot&&innerWidth<900)pl.scrollLeft+=hot.getBoundingClientRect().left-pl.getBoundingClientRect().left-(pl.clientWidth-hot.clientWidth)/2;
+fabInit('#cta');
+}
+</script>
+</body>
+</html>

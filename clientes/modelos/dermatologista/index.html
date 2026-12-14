@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dra. Helena Duarte · Dermatologista</title>
+<meta name="description" content="Cuidado da pele com ciência e naturalidade. Tratamentos indicados para você, não para a moda.">
+<meta name="theme-color" content="#f8f3f0">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* LAYOUT "TELA DIVIDIDA": no PC a foto fica fixa à esquerda e o conteúdo rola à direita.
+   No celular a foto vira capa e o conteúdo segue embaixo. Tudo em listas finas, sem cartões. */
+:root{--bg:#f8f3f0;--surface:#ffffff;--surface2:#f1e6e1;--ink:#2e1f24;--soft:#7b6870;--line:#eadcd6;--line2:#d9c4bc;--brand:#8e4a5c;--accent:#f0b9c4;--deep:#3a2330;--deep2:#4a2e3d;--deepink:#fbf1f3;--deepsoft:rgba(251,241,243,.72);--wa:#16a34a;--r:22px;--r2:30px;--fh:'Cormorant Garamond',Georgia,serif;--fb:'Jost',system-ui,sans-serif;--fhw:500;--fhwi:500;--fhls:-.01em;--heropos:50% 30%;--sobrepos:50% 22%}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--fb);overflow-x:clip}
+h1,h2,h3{font-family:var(--fh);font-weight:var(--fhw);letter-spacing:var(--fhls);line-height:1.02;margin:0}
+em{font-style:italic;font-weight:var(--fhwi);color:var(--brand)}
+p{margin:0}a{color:inherit}img{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.ico{width:20px;height:20px;flex:none}
+.back{display:flex;align-items:center;gap:8px;background:#000;color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:10px max(5vw,18px);min-height:44px;position:relative;z-index:5}
+.back span{opacity:.6;font-weight:500;margin-left:auto}
+.lab{font-size:11.5px;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:14px 26px;border-radius:999px;font-weight:700;font-size:15.5px;text-decoration:none;border:0}
+.btn.wa{background:var(--wa);color:#fff}
+.btn.line{border:1.5px solid currentColor}
+.btn svg{width:20px;height:20px}
+
+.shell{display:grid}
+.side{position:relative;height:88svh;min-height:520px;color:#fff;overflow:hidden}
+.side img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--heropos,50% 20%)}
+.side::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25),transparent 18%,transparent 40%,rgba(0,0,0,.72) 78%)}
+.side .in{position:absolute;inset:auto 0 0 0;z-index:2;padding:0 max(6vw,22px) 34px}
+.side .lab{color:rgba(255,255,255,.8)}
+.side h1{font-size:clamp(52px,15vw,104px);margin:10px 0 14px;font-weight:var(--fhw)}
+.side h1 em{color:#fff;display:block}
+.side .ctas{display:flex;flex-wrap:wrap;gap:10px}
+.side .btn.line{color:#fff}
+.reg{position:absolute;z-index:2;top:18px;left:max(6vw,22px);display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;background:rgba(255,255,255,.9);color:#141414;border-radius:999px;padding:7px 13px}.reg i{width:8px;height:8px;border-radius:50%;background:#16a34a}
+.main{padding:0 max(6vw,22px) 120px}
+.col{max-width:620px;margin:0 auto}
+.intro{font-family:var(--fh);font-size:clamp(26px,6.4vw,36px);line-height:1.25;padding:56px 0 34px;border-bottom:1px solid var(--line)}
+@media(min-width:960px){
+ .shell{grid-template-columns:minmax(0,46%) minmax(0,1fr)}
+ .side{position:sticky;top:0;height:100vh;min-height:0}
+ .main{padding:0 64px 120px}
+ .side h1{font-size:clamp(56px,5.6vw,92px)}
+ .side .in{padding-bottom:64px}
+}
+
+/* links como lista */
+.rows{margin:0;padding:0;list-style:none}
+.rows a{display:grid;grid-template-columns:64px minmax(0,1fr) 28px;gap:18px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.rows img{width:64px;height:64px;border-radius:50%;object-fit:cover}
+.rows b{display:block;font-family:var(--fh);font-weight:var(--fhw);font-size:25px;line-height:1.1}
+.rows small{color:var(--soft);font-size:14.5px}
+.rows .ar{color:var(--brand);transition:transform .2s}.rows a:hover .ar{transform:translateX(4px)}
+
+.sec{padding-top:80px}
+.sec h2{font-size:clamp(40px,10vw,58px);margin:12px 0 26px}
+
+/* tratamentos em zigue-zague */
+.zz{display:grid;gap:44px}
+.zz article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:end}
+.zz article:nth-child(even) .ph{order:2}
+.zz .ph{aspect-ratio:3/4;border-radius:180px 180px 6px 6px;overflow:hidden}
+.zz article:nth-child(even) .ph{border-radius:6px 6px 180px 180px}
+.zz img{width:100%;height:100%;object-fit:cover}
+.zz .n{font-family:var(--fh);font-style:italic;font-size:42px;color:var(--brand);line-height:1}
+.zz h3{font-size:clamp(22px,5.8vw,28px);margin:8px 0;hyphens:auto;overflow-wrap:break-word}
+.zz p{color:var(--soft);font-size:15px}
+.zz a{display:inline-flex;margin-top:12px;font-weight:700;font-size:14.5px;color:var(--brand);text-decoration:none;min-height:44px;align-items:center;gap:6px}
+.zz a svg{width:16px;height:16px}
+
+/* sobre como citação */
+.quote{font-family:var(--fh);font-size:clamp(30px,7.6vw,44px);line-height:1.15}
+.quote::before{content:"“";display:block;font-size:90px;line-height:.6;color:var(--brand);margin-bottom:10px}
+.about p{color:var(--soft);margin-top:18px}
+.sig{display:flex;align-items:center;gap:14px;margin-top:26px}
+.sig img{width:58px;height:58px;border-radius:50%;object-fit:cover;object-position:50% 20%}
+.sig b{font-family:var(--fh);font-size:22px;font-weight:var(--fhw);display:block;line-height:1.1}
+.sig small{color:var(--soft)}
+.nums{display:flex;gap:40px;margin-top:30px}
+.nums b{display:block;font-family:var(--fh);font-size:52px;line-height:1;color:var(--brand);font-weight:var(--fhw)}
+.nums span{font-size:13.5px;color:var(--soft)}
+
+.strip{display:grid;grid-auto-flow:column;grid-auto-columns:62%;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 calc(-1*max(6vw,22px));padding:0 max(6vw,22px)}
+.strip::-webkit-scrollbar{display:none}
+.strip figure{margin:0;scroll-snap-align:start}
+.strip img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:6px}
+.strip figcaption{font-size:13px;color:var(--soft);margin-top:8px}
+@media(min-width:960px){.strip{grid-auto-columns:44%;margin:0;padding:0}}
+
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;padding:20px 0;font-family:var(--fh);font-size:22px;line-height:1.25;min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--brand);font-family:var(--fb);font-size:24px;transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq p{color:var(--soft);padding:0 0 20px}
+
+.places{display:grid;gap:26px}
+.pl b{font-family:var(--fh);font-size:26px;font-weight:var(--fhw);display:block}
+.pl p{color:var(--soft)}
+.pl a{display:inline-flex;align-items:center;gap:8px;margin-top:8px;font-weight:700;color:var(--brand);text-decoration:none;min-height:44px}
+.end{margin-top:90px;padding:44px 30px;background:var(--deep);color:var(--deepink);border-radius:var(--r2);text-align:center}
+.end h2{font-size:clamp(36px,9vw,52px);margin-bottom:14px}.end em{color:var(--accent)}
+.end p{color:var(--deepsoft);margin-bottom:24px}
+.foot{margin-top:40px;font-size:13px;color:var(--soft);text-align:center}
+.foot a{color:var(--ink)}
+
+.fab{position:fixed;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:30;min-height:58px;border-radius:999px;background:var(--wa);color:#fff;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:700;font-size:16px;text-decoration:none;box-shadow:0 16px 40px -10px rgba(0,0,0,.45);transform:translateY(140%);transition:transform .35s}
+.fab.on{transform:none}.fab svg{width:22px;height:22px}
+@media(min-width:960px){.fab{left:auto;right:24px;bottom:24px;width:320px}}
+.rise{opacity:0;transform:translateY(16px);transition:opacity .7s,transform .7s}.rise.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.rise{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="shell">
+ <aside class="side" id="side"></aside>
+ <main class="main"><div class="col" id="col"></div></main>
+</div>
+<a class="fab" id="fab" target="_blank" rel="noopener"></a>
+<script>
+/* DADOS DO PROFISSIONAL — é só editar aqui (o editor também). Fotos: troque os links pelos do cliente. */
+const PERFIL = {
+ "nome": "Dra. Helena Duarte",
+ "sigla": "HD",
+ "profissao": "Dermatologista · Pele, cabelo e unhas",
+ "registro": "CRM-SP 00000 · RQE 00000",
+ "status": "Novos horários em janeiro",
+ "foto": "fotos/37675d3dd951.jpg",
+ "bio": "Cuidado da pele com ciência e naturalidade. Tratamentos indicados para você, não para a moda.",
+ "selos": [
+  {
+   "ic": "brilho",
+   "t": "Resultados naturais"
+  },
+  {
+   "ic": "video",
+   "t": "Teleconsulta"
+  }
+ ],
+ "links": [
+  {
+   "ic": "agenda",
+   "k": "Consulta",
+   "t": "Agendar consulta",
+   "s": "Escolha o dia e o consultório",
+   "href": "wa",
+   "img": "fotos/adedd08b23ef.jpg"
+  },
+  {
+   "ic": "video",
+   "k": "Online",
+   "t": "Teleconsulta",
+   "s": "Retornos e dúvidas pelo vídeo",
+   "href": "wa",
+   "msg": "Olá, Dra. Helena! Gostaria de agendar uma teleconsulta.",
+   "img": "fotos/fbaf37e3c19c.jpg"
+  },
+  {
+   "ic": "mapa",
+   "k": "Dois endereços",
+   "t": "Como chegar",
+   "s": "Centro e Jardins",
+   "href": "#onde",
+   "img": "fotos/f55d15629625.jpg"
+  },
+  {
+   "ic": "insta",
+   "k": "Instagram",
+   "t": "Rotina de skincare",
+   "s": "Dicas de pele sem achismo",
+   "href": "https://instagram.com/",
+   "img": "fotos/38245e09ad27.jpg"
+  }
+ ],
+ "sobreKick": "Prazer, Helena",
+ "sobreTitulo": "A pele conta *a sua história*",
+ "sobre": [
+  "Sou dermatologista há mais de dez anos e acredito em tratar a causa, não só o sintoma.",
+  "Meu compromisso é te explicar cada escolha, com calma, para que você decida com segurança o que faz sentido para a sua pele."
+ ],
+ "numeros": [
+  [
+   "10+",
+   "anos de dermatologia"
+  ],
+  [
+   "2",
+   "consultórios"
+  ]
+ ],
+ "servicosKick": "Tratamentos",
+ "servicosTitulo": "Pele saudável, *resultado natural*",
+ "servicosTexto": "Dermatologia clínica e estética no mesmo lugar. Toque no tratamento para falar comigo no WhatsApp.",
+ "servicos": [
+  {
+   "t": "Consulta dermatológica",
+   "d": "Avaliação completa da pele, mapeamento de pintas e prevenção do câncer de pele.",
+   "dur": "50 min",
+   "img": "fotos/9c0b30f634e7.jpg"
+  },
+  {
+   "t": "Tratamento de acne",
+   "d": "Plano clínico, peelings e acompanhamento até a pele ficar sob controle.",
+   "img": "fotos/e019b2445302.jpg"
+  },
+  {
+   "t": "Rejuvenescimento",
+   "d": "Bioestimuladores, toxina e lasers, com indicação criteriosa e mão leve.",
+   "img": "fotos/45eafe15d9ac.jpg"
+  },
+  {
+   "t": "Skincare sob medida",
+   "d": "A rotina certa para o seu tipo de pele, com produtos que cabem no bolso.",
+   "img": "fotos/5d489d678e48.jpg"
+  }
+ ],
+ "galeriaKick": "O consultório",
+ "galeriaTitulo": "Um espaço calmo, *feito para você*",
+ "galeria": [
+  {
+   "t": "Procedimentos",
+   "img": "fotos/3b8b0a5914f7.jpg"
+  },
+  {
+   "t": "Limpeza de pele",
+   "img": "fotos/9853ca0be610.jpg"
+  },
+  {
+   "t": "Dermocosméticos",
+   "img": "fotos/9eb029efa876.jpg"
+  },
+  {
+   "t": "Cuidado em cada detalhe",
+   "img": "fotos/813f252df216.jpg"
+  }
+ ],
+ "passosTitulo": "Simples, do agendamento *ao retorno*",
+ "passos": [
+  [
+   "Agende",
+   "Escolha o melhor dia e consultório pelo WhatsApp."
+  ],
+  [
+   "Consulta sem pressa",
+   "Avaliação detalhada, conversa e plano por escrito."
+  ],
+  [
+   "Acompanhamento",
+   "Retorno incluso para ajustar o tratamento."
+  ]
+ ],
+ "depoimentos": [
+  {
+   "n": "Fernanda L.",
+   "t": "Ela explica o porquê de cada indicação e responde as dúvidas com calma. Me senti ouvida."
+  },
+  {
+   "n": "Renata A.",
+   "t": "Gostei muito da sinceridade. Ela indicou só o que eu precisava, sem empurrar procedimento."
+  },
+  {
+   "n": "Marcos T.",
+   "t": "Consulta longa e atenciosa. O retorno incluso fez diferença para ajustar o tratamento."
+  }
+ ],
+ "faq": [
+  [
+   "Atende convênio?",
+   "Atendimento particular, com nota fiscal para você pedir reembolso ao seu plano."
+  ],
+  [
+   "Quanto tempo dura a consulta?",
+   "Em média 50 minutos, com tempo para tirar todas as dúvidas."
+  ],
+  [
+   "Faz procedimentos no mesmo dia?",
+   "Quando indicado e houver horário, sim. Pergunte ao agendar."
+  ],
+  [
+   "O retorno é cobrado?",
+   "Não. O primeiro retorno em até 30 dias está incluso."
+  ]
+ ],
+ "locais": [
+  {
+   "nome": "Consultório Centro",
+   "img": "fotos/7f79f0fca85f.jpg",
+   "endereco": "Rua das Acácias, 300, sala 52 · Centro",
+   "horario": "Seg, qua e sex, 9h às 18h"
+  },
+  {
+   "nome": "Consultório Jardins",
+   "img": "fotos/fca243b1871a.jpg",
+   "endereco": "Av. Brasil, 1200, sala 801 · Jardins",
+   "horario": "Ter e qui, 9h às 18h"
+  }
+ ],
+ "ondeVerbo": "atendo",
+ "ondeTitulo": "Dois endereços, *mesmo cuidado*",
+ "fotoFinal": "fotos/0698277509b0.jpg",
+ "finalTitulo": "Sua pele em *boas mãos*",
+ "finalTexto": "Agende sua consulta. Respondo pessoalmente no WhatsApp.",
+ "instagram": "@dra.helenaduarte",
+ "whatsapp": "5511999999999",
+ "aviso": "Conteúdo informativo. Não substitui consulta médica.",
+ "mensagem": "Olá, Dra. Helena! Vim pelo site e gostaria de agendar uma consulta."
+};
+{
+const P=PERFIL;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rich=s=>esc(s).replace(/\*(.+?)\*/g,'<em>$1</em>');
+const wa=t=>'https://wa.me/'+String(P.whatsapp).replace(/\D/g,'')+'?text='+encodeURIComponent(t);
+const S=(p,f)=>`<svg class="ico" viewBox="0 0 24 24" fill="${f?'currentColor':'none'}" stroke="${f?'none':'currentColor'}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const I={
+ wa:S('<path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .1-1.7-.1a15 15 0 0 1-6.2-5.4c-.6-.9-1-2-1-3 0-1 .6-1.6.9-1.9.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.6 1 1.3 1.8 2.2 2.4.6.4 1.1.6 1.4.7.2.1.4 0 .5-.1l.8-.9c.2-.3.4-.2.6-.1l1.8.8c.3.1.5.2.5.4.1.1.1.6-.1 1.2Z"/>',1),
+ agenda:S('<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M8 14h3"/>'),
+ mapa:S('<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/>'),
+ alerta:S('<path d="M12 3 2 20h20L12 3Z"/><path d="M12 10v4M12 17.5v.01"/>'),
+ insta:S('<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5v.01"/>'),
+ relogio:S('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
+ cartao:S('<rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 10h19M6.5 15h4"/>'),
+ escudo:S('<path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/>'),
+ brilho:S('<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/>'),
+ acesso:S('<circle cx="12" cy="4.5" r="1.8"/><path d="M5 8.5h14M12 8.5V14m0 0-3.5 6.5M12 14l3.5 6.5"/>'),
+ coracao:S('<path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20Z"/>'),
+ video:S('<rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="m15.5 10.5 6-3.5v10l-6-3.5"/>'),
+ casa:S('<path d="M3 11 12 4l9 7M5.5 9.5V20h13V9.5"/>'),
+ seta:S('<path d="M7 17 17 7M8 7h9v9"/>'),
+ dir:S('<path d="M5 12h14M13 6l6 6-6 6"/>')
+};
+const ic=k=>I[k]||I.brilho;
+const msg=P.mensagem||'Olá! Vim pelo seu site e gostaria de agendar.';
+const ext=u=>/^https?:/.test(u)?' target="_blank" rel="noopener"':'';
+const img=(src,alt,eager)=>`<img src="${esc(src)}" alt="${esc(alt||'')}"${eager?' fetchpriority="high"':' loading="lazy"'} decoding="async">`;
+const first=P.nome.replace(/^(Dra?\.|Prof\.?a?)\s*/i,'').split(' ')[0];
+const end0=P.locais?.[0]?.endereco||'';
+const mapa=e=>'https://maps.google.com/?q='+encodeURIComponent(e);
+const links=(P.links||[]).map(l=>({...l,href:l.href==='wa'?wa(l.msg||msg):l.href==='mapa'?mapa(end0):l.href}));
+const isOn=l=>/on-?line/i.test(l.nome);
+const prof0=P.profissao.split('·')[0].trim(), prof1=P.profissao.split('·').slice(1).join('·').trim();
+const $=s=>document.querySelector(s);
+/* botão fixo de WhatsApp: aparece quando o primeiro botão sai da tela */
+function fabInit(alvo){const fab=$('#fab');if(!fab)return;fab.href=wa(msg);fab.innerHTML=I.wa+'<span>'+esc(P.botaoFlutuante||P.botao||'Agendar pelo WhatsApp')+'</span>';
+ const t=alvo&&$(alvo);if(t&&'IntersectionObserver' in window){new IntersectionObserver(([e])=>fab.classList.toggle('on',!e.isIntersecting)).observe(t)}else fab.classList.add('on')}
+function riseInit(){if(!('IntersectionObserver' in window)){document.querySelectorAll('.rise').forEach(e=>e.classList.add('in'));return}
+ const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});document.querySelectorAll('.rise').forEach(el=>ro.observe(el))}
+
+const nm=P.nome.split(' '),last=nm.pop();
+$('#side').innerHTML=`${img(P.foto,P.nome,1)}
+ ${P.status?`<div class="reg"><i></i>${esc(P.status)}</div>`:''}
+ <div class="in"><p class="lab">${esc(prof0)}${P.registro?' · '+esc(P.registro):''}</p><h1>${esc(nm.join(' '))} <em>${esc(last)}</em></h1>
+ <div class="ctas"><a class="btn wa" id="cta" href="${wa(msg)}" target="_blank" rel="noopener">${I.wa}${esc(P.botao||'Agendar pelo WhatsApp')}</a><a class="btn line" href="#trat">${esc(P.botao2||'Tratamentos')}</a></div></div>`;
+$('#col').innerHTML=`
+ <p class="intro">${esc(P.bio)}</p>
+ <ul class="rows">${links.map(l=>`<li><a href="${esc(l.href)}"${ext(l.href)}>${img(l.img,'')}<span><b>${esc(l.t)}</b><small>${esc(l.s||'')}</small></span><span class="ar">${I.dir}</span></a></li>`).join('')}</ul>
+
+ <section class="sec" id="trat"><p class="lab">${esc(P.servicosKick||'Tratamentos')}</p><h2>${rich(P.servicosTitulo||'Como posso *ajudar*')}</h2>
+  <div class="zz">${P.servicos.map((s,i)=>`<article class="rise"><div class="ph">${img(s.img,s.t)}</div><div><span class="n">${String(i+1).padStart(2,'0')}</span><h3>${esc(s.t)}</h3><p>${esc(s.d)}${s.dur?' · '+esc(s.dur):''}</p><a href="${wa('Olá! Vim pelo site e tenho interesse em: '+s.t)}" target="_blank" rel="noopener">Agendar ${I.dir}</a></div></article>`).join('')}</div></section>
+
+ <section class="sec about rise"><p class="lab">${esc(P.sobreKick||'Sobre')}</p>
+  <p class="quote" style="margin-top:18px;color:var(--ink)">${rich(P.sobreTitulo)}</p>
+  ${P.sobre.map(t=>`<p>${esc(t)}</p>`).join('')}
+  <div class="sig">${img(P.fotoSobre||P.foto,P.nome)}<span><b>${esc(P.nome)}</b><small>${esc(P.registro||prof0)}</small></span></div>
+  ${P.numeros?`<div class="nums">${P.numeros.map(n=>`<div><b>${esc(n[0])}</b><span>${esc(n[1])}</span></div>`).join('')}</div>`:''}
+ </section>
+
+ ${P.galeria?`<section class="sec"><p class="lab">${esc(P.galeriaKick||'O espaço')}</p><h2>${rich(P.galeriaTitulo||'Conheça o *espaço*')}</h2>
+  <div class="strip">${P.galeria.map(g=>`<figure>${img(g.img,g.t)}<figcaption>${esc(g.t||'')}</figcaption></figure>`).join('')}</div></section>`:''}
+
+ <section class="sec"><p class="lab">Dúvidas</p><h2>Perguntas <em>frequentes</em></h2>
+  <div class="faq">${P.faq.map(f=>`<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join('')}</div></section>
+
+ ${P.locais?`<section class="sec" id="onde"><p class="lab">Onde ${esc(P.ondeVerbo||'atendo')}</p><h2>${rich(P.ondeTitulo||'Endereço e *horários*')}</h2>
+  <div class="places">${P.locais.map(l=>`<div class="pl"><b>${esc(l.nome)}</b><p>${esc(l.endereco)}</p>${l.horario?`<p>${esc(l.horario)}</p>`:''}${isOn(l)?'':`<a href="${mapa(l.endereco)}" target="_blank" rel="noopener">${I.mapa}Abrir no mapa</a>`}</div>`).join('')}</div></section>`:''}
+
+ <div class="end"><h2>${rich(P.finalTitulo||'Vamos *conversar?*')}</h2><p>${esc(P.finalTexto||'')}</p><a class="btn wa" href="${wa(msg)}" target="_blank" rel="noopener">${I.wa}${esc(P.botao||'Agendar pelo WhatsApp')}</a></div>
+ <p class="foot">${esc(P.nome)} · ${esc(prof0)}${P.instagram?` · <a href="https://instagram.com/${esc(P.instagram.replace('@',''))}" target="_blank" rel="noopener">${esc(P.instagram)}</a>`:''}${P.aviso?`<br>${esc(P.aviso)}`:''}</p>`;
+fabInit('#cta');riseInit();
+}
+</script>
+</body>
+</html>

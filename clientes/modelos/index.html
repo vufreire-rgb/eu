@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>32 modelos de site para pequenos negócios</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE a confident product shelf for a small-business site kit: clear, warm, quick to scan
+   IDEA a shop window of phones, each one a live store you can open and try
+   PICTURE the 16 phone screens themselves, in a tidy grid of device frames
+   COLOUR deep green ink field for the header (WhatsApp world), white shelf, each card tinted by its own brand colour
+   TYPE Sora for titles, Inter for text
+   LAYOUT header band, filter chips, phone grid 2 cols on phone, 4 on laptop */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6f3,#0e1411);--ink:light-dark(#0f1f17,#e9f1ec);--soft:light-dark(#5b6b62,#9db0a5);--card:light-dark(#fff,#161f1a);--line:light-dark(#dfe6e1,#25322b);--hd:#0b3b2a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Sora,sans-serif;margin:0;line-height:1.05;text-wrap:balance}
+.hd{background:var(--hd);color:#eafff4;padding:clamp(30px,5vw,64px) max(5vw,16px) clamp(26px,4vw,48px);position:relative;overflow:hidden}
+.hd::after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(37,211,102,.35),transparent 65%)}
+.w{max-width:1240px;margin:0 auto;position:relative}
+.hd h1{font-size:clamp(32px,5vw,52px);max-width:16em}
+.hd p{margin:14px 0 0;max-width:42em;opacity:.85;font-size:17px}
+.steps{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.steps span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:7px 14px;font-size:14.5px}
+.tp{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.tp button{border:0;border-radius:14px;padding:12px 18px;min-height:48px;font:700 16px Inter,sans-serif;cursor:pointer;background:rgba(255,255,255,.12);color:#eafff4}
+.tp button.on{background:#25d366;color:#05301e}
+.tp small{display:block;font-weight:500;font-size:13px;opacity:.8}
+.flt{display:flex;flex-wrap:wrap;gap:8px;padding:22px max(5vw,16px) 0;max-width:1240px;margin:0 auto}
+.flt button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 16px;min-height:44px;font:600 15px Inter,sans-serif;cursor:pointer}
+.flt button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2.4vw,28px);padding:22px max(5vw,16px) 40px;max-width:1240px;margin:0 auto}
+@media(min-width:720px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1040px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.m{text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:12px}
+.ph{border-radius:28px;padding:7px;background:#111;box-shadow:0 18px 40px -18px rgba(0,0,0,.45);transition:transform .2s}
+.ph .sp{display:block;width:100%;aspect-ratio:390/780;background-size:400% 400%;background-repeat:no-repeat;border-radius:22px;background-color:#222}
+.m:hover .ph,.m:focus-visible .ph{transform:translateY(-4px)}
+.m:focus-visible{outline:3px solid #25d366;outline-offset:6px;border-radius:28px}
+.t{display:flex;gap:10px;align-items:flex-start}
+.t i{width:12px;height:12px;border-radius:50%;flex:none;margin-top:6px}
+.t b{display:block;font-size:16.5px}
+.t small{color:var(--soft);font-size:14px}
+.ft{text-align:center;color:var(--soft);font-size:14px;padding:0 16px 40px}
+@media (prefers-reduced-motion:reduce){.ph{transition:none}}
+</style>
+</head>
+<body>
+<header class="hd"><div class="w">
+<h1>32 modelos de site para pequenos negócios</h1>
+<p>Sites de uma página, feitos para o celular e bonitos no computador. 16 catálogos em que o cliente monta o carrinho e envia o pedido no WhatsApp, e 16 sites de link da bio para profissionais que levam direto ao agendamento.</p>
+<div class="tp" id="tp" role="tablist"></div>
+</div></header>
+<div class="flt" id="flt" role="group" aria-label="Filtrar por tipo"></div>
+<main class="grid" id="grid"></main>
+<p class="ft">Nomes, registros, números, produtos e preços são exemplos. Toque em um modelo para abrir e testar o carrinho.</p>
+<script>
+{
+const M=[{"f": "01-hamburgueria", "nome": "Brasa Burger", "nicho": "Hamburgueria", "cor": "#ff6a1a", "layout": "Delivery com destaques", "t": "cat", "i": 0}, {"f": "02-acai", "nome": "Açaí da Praia", "nicho": "Açaíteria", "cor": "#6b1fa3", "layout": "Monte seu açaí", "t": "cat", "i": 1}, {"f": "03-confeitaria", "nome": "Doce Ateliê", "nicho": "Confeitaria", "cor": "#b8476a", "layout": "Encomenda com data", "t": "cat", "i": 2}, {"f": "04-pizzaria", "nome": "Forno da Vila", "nicho": "Pizzaria", "cor": "#d9412b", "layout": "Pizza meio a meio", "t": "cat", "i": 3}, {"f": "05-marmitas-fit", "nome": "Prato Leve", "nicho": "Marmitas saudáveis", "cor": "#2f7a46", "layout": "Kit da semana", "t": "cat", "i": 4}, {"f": "06-padaria", "nome": "Pão de Casa", "nicho": "Padaria e café", "cor": "#b4532a", "layout": "Lousa de fornadas", "t": "cat", "i": 5}, {"f": "07-moda-feminina", "nome": "Ateliê Lume", "nicho": "Moda feminina", "cor": "#161412", "layout": "Revista com provador", "t": "cat", "i": 6}, {"f": "08-cosmeticos", "nome": "Bella Glow", "nicho": "Cosméticos e maquiagem", "cor": "#c94f6d", "layout": "Quiz de pele", "t": "cat", "i": 7}, {"f": "09-pet-shop", "nome": "Patinhas Pet", "nicho": "Pet shop", "cor": "#1d2433", "layout": "Cão, gato e banho", "t": "cat", "i": 8}, {"f": "10-floricultura", "nome": "Jardim Secreto", "nicho": "Floricultura", "cor": "#b0564a", "layout": "Ocasiões e cartão", "t": "cat", "i": 9}, {"f": "11-salgados", "nome": "Salgaderia da Tia", "nicho": "Salgados para festa", "cor": "#e8432e", "layout": "Calculadora de festa", "t": "cat", "i": 10}, {"f": "12-hortifruti", "nome": "Feira Fresca", "nicho": "Hortifrúti e cestas", "cor": "#2e8b4e", "layout": "Feira por quilo", "t": "cat", "i": 11}, {"f": "13-semijoias", "nome": "Brilho Bijoux", "nicho": "Semijoias e acessórios", "cor": "#c9a45c", "layout": "Banho e aro", "t": "cat", "i": 12}, {"f": "14-velas-aromas", "nome": "Casa Aroma", "nicho": "Velas e aromas", "cor": "#a8552f", "layout": "Filtro por clima", "t": "cat", "i": 13}, {"f": "15-adega", "nome": "Gelada Delivery", "nicho": "Adega e bebidas", "cor": "#ffd60a", "layout": "Monte seu combo", "t": "cat", "i": 14}, {"f": "16-streetwear", "nome": "URBANO", "nicho": "Moda masculina e streetwear", "cor": "#0e0e0e", "layout": "Drop com estoque", "t": "cat", "i": 15}, {"f": "bio-01-dentista", "nome": "Dr. Rafael Moura", "nicho": "Dentista", "cor": "#0e7490", "layout": "Capa lado a lado", "t": "bio", "i": 0}, {"f": "bio-02-dermatologista", "nome": "Dra. Helena Duarte", "nicho": "Dermatologista", "cor": "#9c6b57", "layout": "Capa centralizada", "t": "bio", "i": 1}, {"f": "bio-03-nutricionista", "nome": "Camila Rocha", "nicho": "Nutricionista", "cor": "#3f7d20", "layout": "Capa pôster", "t": "bio", "i": 2}, {"f": "bio-04-psicologa", "nome": "Mariana Lopes", "nicho": "Psicóloga", "cor": "#7c6a55", "layout": "Capa centralizada", "t": "bio", "i": 3}, {"f": "bio-05-personal-trainer", "nome": "Thiago Alves", "nicho": "Personal trainer", "cor": "#e6ff2b", "layout": "Capa pôster", "t": "bio", "i": 4}, {"f": "bio-06-fisioterapeuta", "nome": "Dr. Lucas Ferreira", "nicho": "Fisioterapeuta", "cor": "#2563eb", "layout": "Capa lado a lado", "t": "bio", "i": 5}, {"f": "bio-07-advogada", "nome": "Dra. Beatriz Campos", "nicho": "Advogada", "cor": "#1e2a44", "layout": "Capa lado a lado", "t": "bio", "i": 6}, {"f": "bio-08-contador", "nome": "André Souza Contabilidade", "nicho": "Contador", "cor": "#0f6e4f", "layout": "Capa pôster", "t": "bio", "i": 7}, {"f": "bio-09-salao-de-beleza", "nome": "Studio Bella", "nicho": "Salão de beleza", "cor": "#b0425a", "layout": "Capa centralizada", "t": "bio", "i": 8}, {"f": "bio-10-barbearia", "nome": "Barbearia Navalha", "nicho": "Barbearia", "cor": "#c8a165", "layout": "Capa pôster", "t": "bio", "i": 9}, {"f": "bio-11-sobrancelhas-cilios", "nome": "Juliana Brows", "nicho": "Sobrancelhas e cílios", "cor": "#a0526a", "layout": "Capa centralizada", "t": "bio", "i": 10}, {"f": "bio-12-nail-designer", "nome": "Nails da Bia", "nicho": "Nail designer", "cor": "#d6337e", "layout": "Capa lado a lado", "t": "bio", "i": 11}, {"f": "bio-13-esteticista", "nome": "Clínica Equilíbrio", "nicho": "Esteticista", "cor": "#2f7d6d", "layout": "Capa centralizada", "t": "bio", "i": 12}, {"f": "bio-14-fotografa", "nome": "Ana Clara Fotografia", "nicho": "Fotógrafa", "cor": "#1d1a17", "layout": "Capa pôster", "t": "bio", "i": 13}, {"f": "bio-15-arquiteta", "nome": "Luiza Prado Arquitetura", "nicho": "Arquiteta e designer de interiores", "cor": "#5b6e4f", "layout": "Capa lado a lado", "t": "bio", "i": 14}, {"f": "bio-16-professora-idiomas", "nome": "Teacher Paula", "nicho": "Professora de idiomas", "cor": "#3b4fd8", "layout": "Capa centralizada", "t": "bio", "i": 15}];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const T=[['cat','Catálogos com carrinho','O pedido chega no WhatsApp'],['bio','Link da bio para profissionais','Agendamento pelo WhatsApp']];
+const FS={cat:[['Todos',()=>true],['Comida e bebida',m=>/burg|aça|confei|pizz|marmit|padar|salgad|adega|hortif/i.test(m.f)],['Moda e beleza',m=>/moda|cosm|semij|street/i.test(m.f)],['Casa, pet e presentes',m=>/pet|flori|velas/i.test(m.f)]],bio:[['Todos',()=>true],['Saúde',m=>/dent|derm|nutri|psic|fisio|personal/i.test(m.f)],['Beleza',m=>/salao|barb|sobranc|nail|estet/i.test(m.f)],['Serviços',m=>/advog|conta|foto|arquit|idioma/i.test(m.f)]]};
+let tab=location.hash==='#bio'?'bio':'cat',cur=0;const tp=document.getElementById('tp');
+const g=document.getElementById('grid'),fl=document.getElementById('flt');
+const draw=()=>{const F=FS[tab];tp.innerHTML=T.map(t=>`<button type="button" role="tab" data-t="${t[0]}" class="${t[0]===tab?'on':''}" aria-selected="${t[0]===tab}">${t[1]}<small>${t[2]}</small></button>`).join('');fl.innerHTML=F.map((f,i)=>`<button type="button" data-i="${i}" class="${i===cur?'on':''}" aria-pressed="${i===cur}">${f[0]}</button>`).join('');
+ g.innerHTML=M.filter(m=>m.t===tab).filter(F[cur][1]).map(m=>`<a class="m" href="${esc(m.f.replace(/^(bio-)?\d+-/,''))}/"><div class="ph"><div class="sp" role="img" aria-label="Modelo ${esc(m.nome)}" style="background-image:url(thumbs/sprite-${m.t}.jpg);background-position:${(m.i%4)*100/3}% ${Math.floor(m.i/4)*100/3}%"></div></div><div class="t"><i style="background:${esc(m.cor)}"></i><span><b>${esc(m.nicho)}</b><small>${esc(m.nome)} · ${esc(m.layout)}</small></span></div></a>`).join('')};
+fl.addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=+b.dataset.i;draw()}});
+tp.addEventListener('click',e=>{const b=e.target.closest('button');if(b){tab=b.dataset.t;cur=0;history.replaceState(null,'',tab==='bio'?'#bio':'#cat');draw()}});
+draw();
+}
+</script>
+</body>
+</html>

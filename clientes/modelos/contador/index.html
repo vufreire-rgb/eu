@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>André Souza Contabilidade · Contador</title>
+<meta name="description" content="Abro, regularizo e organizo a sua empresa sem dor de cabeça e sem pagar imposto a mais.">
+<meta name="theme-color" content="#ece8df">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* LAYOUT "CONVERSA": a página inteira é uma conversa. O profissional se apresenta em balões,
+   os serviços chegam como cartões, as dúvidas são respostas rápidas que o visitante toca,
+   e a barra de baixo é um campo de mensagem que abre o WhatsApp com o texto digitado. */
+:root{--bg:#ece8df;--surface:#ffffff;--surface2:#eef2ef;--ink:#111b21;--soft:#667781;--line:#e4e7e5;--line2:#cfd6d2;--brand:#0c6b4e;--accent:#d9fdd3;--deep:#0c6b4e;--deep2:#0a5a41;--deepink:#ffffff;--deepsoft:rgba(255,255,255,.75);--wa:#16a34a;--r:14px;--r2:20px;--fh:'Plus Jakarta Sans',system-ui,sans-serif;--fb:'Plus Jakarta Sans',system-ui,sans-serif;--fhw:800;--fhwi:800;--fhls:-.02em;--heropos:50% 25%;--sobrepos:50% 55%}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.5 var(--fb);overflow-x:clip}
+h1,h2,h3{font-family:var(--fh);font-weight:var(--fhw);letter-spacing:var(--fhls);line-height:1.15;margin:0}
+p{margin:0}a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.ico{width:20px;height:20px;flex:none}
+.back{display:flex;align-items:center;gap:8px;background:#000;color:#fff;font-weight:700;font-size:14px;padding:10px max(5vw,18px);min-height:44px}
+.back span{opacity:.6;font-weight:500;margin-left:auto}
+.win{width:min(600px,100%);margin:0 auto;min-height:100vh;position:relative;background:var(--bg);
+ background-image:radial-gradient(circle at 10px 10px,color-mix(in srgb,var(--brand) 9%,transparent) 2px,transparent 2.5px),radial-gradient(circle at 30px 30px,color-mix(in srgb,var(--brand) 6%,transparent) 1.5px,transparent 2px);background-size:40px 40px}
+
+/* cabeçalho de conversa */
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--brand);color:#fff}
+.top .av{width:44px;height:44px;border-radius:50%;overflow:hidden;flex:none;border:2px solid rgba(255,255,255,.35)}
+.top .av img{width:100%;height:100%;object-fit:cover}
+.top b{display:block;font-weight:700;font-size:16px;line-height:1.2}
+.top small{font-size:12.5px;opacity:.85;display:flex;align-items:center;gap:6px}
+.top small i{width:7px;height:7px;border-radius:50%;background:#4ade80}
+.top a{margin-left:auto;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.14)}
+
+/* capa de perfil dentro da conversa */
+.card0{margin:18px 14px 6px;background:var(--surface);border-radius:20px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.08);text-align:center}
+.card0 .ph{aspect-ratio:16/8;overflow:hidden}.card0 .ph img{width:100%;height:100%;object-fit:cover;object-position:var(--sobrepos)}
+.card0 .me{width:96px;height:96px;border-radius:50%;overflow:hidden;margin:-48px auto 0;border:4px solid var(--surface);position:relative}
+.card0 .me img{width:100%;height:100%;object-fit:cover;object-position:var(--heropos)}
+.card0 h1{font-size:24px;margin-top:8px;padding:0 16px}
+.card0 p{color:var(--soft);font-size:14px;padding:2px 16px 0}
+.card0 .tg{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:12px 16px 18px}
+.card0 .tg span{font-size:12px;font-weight:600;background:var(--surface2);border-radius:99px;padding:4px 10px}
+
+.day{text-align:center;margin:16px 0 8px}
+.day span{display:inline-block;background:var(--surface);font-size:12px;font-weight:600;color:var(--soft);border-radius:8px;padding:4px 10px;box-shadow:0 1px 1px rgba(0,0,0,.06)}
+.log{padding:0 12px 140px;display:flex;flex-direction:column;gap:6px}
+
+/* balões */
+.b{max-width:86%;padding:8px 11px 6px;border-radius:14px;position:relative;box-shadow:0 1px 1px rgba(0,0,0,.08);font-size:15.5px;line-height:1.45;animation:pop .35s ease-out both}
+.b .t{display:block;text-align:right;font-size:11px;color:var(--soft);margin-top:2px}
+.b.in{align-self:flex-start;background:var(--surface);border-top-left-radius:4px}
+.b.out{align-self:flex-end;background:var(--accent);border-top-right-radius:4px}
+.b.out .t::after{content:" ✓✓";color:#3b9eea;letter-spacing:-2px}
+.b.in+.b.in,.b.out+.b.out{border-radius:14px}
+.b strong{font-weight:700}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+.gap{height:10px}
+.b.img{padding:4px;max-width:78%}
+.b.img img{border-radius:10px;width:100%;aspect-ratio:4/3;object-fit:cover}
+.b.img .cp{display:block;padding:6px 7px 2px}
+.fw{font-size:12px;font-style:italic;color:var(--soft);display:flex;gap:5px;align-items:center;margin-bottom:3px}
+.fw svg{width:13px;height:13px}
+.b .nm{display:block;font-weight:700;font-size:13px;color:var(--brand);margin-top:4px}
+
+/* cartões de serviço dentro do balão */
+.svs{align-self:stretch;display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:12px;margin:2px -12px;padding:2px 12px 6px;scrollbar-width:none}
+.svs::-webkit-scrollbar{display:none}
+.sv{flex:0 0 230px;scroll-snap-align:start;background:var(--surface);border-radius:14px;overflow:hidden;box-shadow:0 1px 1px rgba(0,0,0,.08);display:flex;flex-direction:column}
+.sv img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.sv .tx{padding:10px 12px;flex:1}
+.sv b{display:block;font-weight:700}
+.sv p{font-size:13.5px;color:var(--soft);margin-top:2px}
+.sv .pr{display:block;margin-top:6px;font-weight:800;color:var(--brand);font-size:14px}
+.sv a{display:block;text-align:center;padding:11px;border-top:1px solid var(--line);color:var(--brand);font-weight:700;font-size:14.5px}
+
+/* prévia de link */
+.lp{display:flex;gap:10px;align-items:center;background:color-mix(in srgb,var(--surface2) 70%,var(--surface));border-radius:10px;padding:6px;margin-bottom:4px;border-left:4px solid var(--brand)}
+.lp img{width:54px;height:54px;border-radius:8px;object-fit:cover;flex:none}
+.lp .ii{width:54px;height:54px;border-radius:8px;display:grid;place-items:center;background:var(--surface);color:var(--brand);flex:none}
+.lp b{display:block;font-weight:700;font-size:14.5px;line-height:1.25}
+.lp small{color:var(--soft);font-size:12.5px;line-height:1.3;display:block}
+.b.lks{max-width:92%;padding:6px 6px 4px}
+.b.lks a+a{margin-top:6px}
+
+/* lista numerada no balão */
+.b ol{margin:4px 0 2px;padding-left:20px}.b li{margin:3px 0}
+.stat{display:flex;gap:16px;margin-top:4px}
+.stat b{display:block;font-size:22px;font-weight:800;color:var(--brand);line-height:1.1}.stat span{font-size:12px;color:var(--soft)}
+
+/* local */
+.b.loc{padding:4px;max-width:82%}
+.b.loc .mp{aspect-ratio:16/9;border-radius:10px;overflow:hidden;position:relative}
+.b.loc .mp img{width:100%;height:100%;object-fit:cover}
+.b.loc .mp span{position:absolute;left:50%;top:50%;transform:translate(-50%,-100%);color:#ef4444;filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
+.b.loc .mp span svg{width:38px;height:38px;fill:#ef4444;stroke:#fff}
+.b.loc .cp{display:block;padding:8px 7px 2px}
+.b.loc .cp b{display:block}.b.loc .cp small{color:var(--soft);font-size:13px}
+
+/* digitando */
+.typing{align-self:flex-start;background:var(--surface);border-radius:14px;border-top-left-radius:4px;padding:12px 14px;display:flex;gap:4px;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--soft);animation:ty 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes ty{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+
+/* respostas rápidas e campo de mensagem */
+.dock{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(600px,100%);z-index:30;padding:8px 10px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 34%)}
+.qr{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding:6px 2px 8px}
+.qr::-webkit-scrollbar{display:none}
+.qr button{flex:none;border:1.5px solid var(--brand);background:var(--surface);color:var(--brand);border-radius:99px;min-height:40px;padding:0 15px;font-weight:700;font-size:13.5px;cursor:pointer;white-space:nowrap}
+.qr button:disabled{opacity:.4}
+.cmp{display:flex;gap:8px;align-items:center}
+.cmp label{flex:1;display:flex;align-items:center;background:var(--surface);border-radius:99px;min-height:52px;padding:0 18px;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.cmp input{border:0;outline:0;background:none;width:100%;font-size:16px}
+.cmp button{width:52px;height:52px;border-radius:50%;border:0;background:var(--wa);color:#fff;display:grid;place-items:center;cursor:pointer;flex:none;box-shadow:0 6px 16px -6px rgba(22,163,74,.8)}
+.cmp button svg{width:24px;height:24px}
+.foot{text-align:center;font-size:12px;color:var(--soft);margin-top:18px}
+
+@media(min-width:900px){
+ body{background:linear-gradient(160deg,color-mix(in srgb,var(--brand) 22%,var(--bg)),var(--bg) 55%)}
+ .win{margin:28px auto 0;border-radius:28px 28px 0 0;box-shadow:0 30px 80px -30px rgba(0,0,0,.35);overflow:clip}
+ .top{border-radius:28px 28px 0 0}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="win">
+ <header class="top" id="top"></header>
+ <div id="m"></div>
+</div>
+<div class="dock"><div class="qr" id="qr" aria-label="Perguntas rápidas"></div>
+ <form class="cmp" id="cmp"><label><span class="sr" style="position:absolute;left:-9999px">Mensagem</span><input id="txt" autocomplete="off" placeholder="Escreva sua mensagem"></label><button aria-label="Enviar pelo WhatsApp" id="cta"></button></form></div>
+<script>
+/* DADOS DO NEGÓCIO — é só editar aqui (o editor também). Fotos: troque os links pelos do cliente. */
+const PERFIL = {
+ "nome": "André Souza Contabilidade",
+ "sigla": "AS",
+ "profissao": "Contador · MEI e pequenas empresas",
+ "registro": "CRC-SP 000000/O",
+ "status": "online · responde em minutos",
+ "foto": "fotos/6ea69a636bea.jpg",
+ "fotoSobre": "fotos/b82b9d09cbc0.jpg",
+ "bio": "Abro, regularizo e organizo a sua empresa sem dor de cabeça e sem pagar imposto a mais.",
+ "selos": [
+  {
+   "t": "Atendimento 100% digital"
+  },
+  {
+   "t": "Abertura de empresa rápida"
+  },
+  {
+   "t": "Plano com valor fechado"
+  }
+ ],
+ "botao": "Falar com o contador",
+ "mensagem": "Olá, André! Vim pelo site e preciso de ajuda com a minha empresa.",
+ "pergunta1": "Oi, André! Tenho um negócio pequeno. Com o que você pode me ajudar?",
+ "pergunta2": "E como funciona para começar?",
+ "servicosTexto": "Olha o que eu faço. Toque no serviço para pedir um orçamento:",
+ "servicos": [
+  {
+   "t": "MEI em dia",
+   "d": "Declaração anual, guias e emissão de notas.",
+   "preco": "a partir de R$ 89/mês",
+   "img": "fotos/ce7d1abf07d7.jpg"
+  },
+  {
+   "t": "Abertura de empresa",
+   "d": "CNPJ, alvarás e escolha do regime certo.",
+   "preco": "orçamento no WhatsApp",
+   "img": "fotos/ad540ad769b5.jpg"
+  },
+  {
+   "t": "Contabilidade mensal",
+   "d": "Impostos, folha de pagamento e relatórios simples.",
+   "preco": "a partir de R$ 290/mês",
+   "img": "fotos/8aefddf7c1d2.jpg"
+  },
+  {
+   "t": "Imposto de renda",
+   "d": "Declaração de pessoa física, sem erro e sem malha fina.",
+   "preco": "a partir de R$ 180",
+   "img": "fotos/17f6f6e8c974.jpg"
+  }
+ ],
+ "links": [
+  {
+   "ic": "casa",
+   "t": "Abrir minha empresa",
+   "s": "Do MEI à LTDA, com o regime certo",
+   "href": "wa",
+   "msg": "Olá, André! Quero abrir minha empresa.",
+   "img": "fotos/8a663129cb6f.jpg"
+  },
+  {
+   "ic": "escudo",
+   "t": "Trocar de contador",
+   "s": "Eu cuido da transição para você",
+   "href": "wa",
+   "msg": "Olá, André! Quero trocar de contador.",
+   "img": "fotos/c899e8711e6f.jpg"
+  },
+  {
+   "ic": "insta",
+   "t": "Instagram",
+   "s": "Dicas rápidas de impostos",
+   "href": "https://instagram.com/",
+   "img": "fotos/837f10616449.jpg"
+  }
+ ],
+ "sobre": [
+  "Atendo pequenos negócios que querem foco no que fazem de melhor.",
+  "Tudo é digital: você manda os documentos pelo WhatsApp e recebe um relatório simples todo mês."
+ ],
+ "numeros": [
+  [
+   "200+",
+   "empresas atendidas"
+  ],
+  [
+   "24h",
+   "para responder"
+  ],
+  [
+   "0",
+   "multas por atraso"
+  ]
+ ],
+ "galeria": [
+  {
+   "t": "Reunião de planejamento com clientes",
+   "img": "fotos/8bf3813a158d.jpg"
+  }
+ ],
+ "passos": [
+  [
+   "Conversa",
+   "entendo o seu negócio por aqui mesmo."
+  ],
+  [
+   "Proposta",
+   "plano e valor fechado, sem surpresa."
+  ],
+  [
+   "Pronto",
+   "eu cuido de tudo e você acompanha."
+  ]
+ ],
+ "depoimentos": [
+  {
+   "n": "Paula, confeitaria",
+   "t": "Abri meu MEI com o André em dois dias e hoje não esqueço mais nenhuma guia."
+  },
+  {
+   "n": "Diego, oficina",
+   "t": "Troquei de contador no meio do ano e ele resolveu tudo com o antigo. Zero dor de cabeça."
+  }
+ ],
+ "faq": [
+  [
+   "Atende outras cidades?",
+   "Sim, o atendimento é todo on-line, para qualquer cidade do Brasil."
+  ],
+  [
+   "Quanto custa abrir uma empresa?",
+   "Depende do tipo de empresa. Eu mando o orçamento certinho na primeira conversa."
+  ],
+  [
+   "Posso trocar de contador a qualquer momento?",
+   "Pode sim. Eu faço a transição com o contador antigo."
+  ],
+  [
+   "Vocês emitem nota fiscal para mim?",
+   "Eu te ensino a emitir e, no plano mensal, posso emitir por você."
+  ]
+ ],
+ "locais": [
+  {
+   "nome": "Escritório",
+   "img": "fotos/b3457baf4d7a.jpg",
+   "endereco": "Rua do Comércio, 90, sala 12 · Centro",
+   "horario": "Seg a sex, 8h às 18h"
+  }
+ ],
+ "finalTexto": "Tem mais alguma dúvida? Toque em uma pergunta aqui embaixo ou escreva a sua mensagem.",
+ "instagram": "@andresouza.contabil",
+ "whatsapp": "5511999999999"
+};
+{
+const P=PERFIL;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rich=s=>esc(s).replace(/\*(.+?)\*/g,'<em>$1</em>');
+const wa=t=>'https://wa.me/'+String(P.whatsapp).replace(/\D/g,'')+'?text='+encodeURIComponent(t);
+const S=(p,f)=>`<svg class="ico" viewBox="0 0 24 24" fill="${f?'currentColor':'none'}" stroke="${f?'none':'currentColor'}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const I={
+ wa:S('<path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .1-1.7-.1a15 15 0 0 1-6.2-5.4c-.6-.9-1-2-1-3 0-1 .6-1.6.9-1.9.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.6 1 1.3 1.8 2.2 2.4.6.4 1.1.6 1.4.7.2.1.4 0 .5-.1l.8-.9c.2-.3.4-.2.6-.1l1.8.8c.3.1.5.2.5.4.1.1.1.6-.1 1.2Z"/>',1),
+ agenda:S('<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M8 14h3"/>'),
+ mapa:S('<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/>'),
+ alerta:S('<path d="M12 3 2 20h20L12 3Z"/><path d="M12 10v4M12 17.5v.01"/>'),
+ insta:S('<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5v.01"/>'),
+ relogio:S('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
+ cartao:S('<rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 10h19M6.5 15h4"/>'),
+ escudo:S('<path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/>'),
+ brilho:S('<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/>'),
+ acesso:S('<circle cx="12" cy="4.5" r="1.8"/><path d="M5 8.5h14M12 8.5V14m0 0-3.5 6.5M12 14l3.5 6.5"/>'),
+ coracao:S('<path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20Z"/>'),
+ video:S('<rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="m15.5 10.5 6-3.5v10l-6-3.5"/>'),
+ casa:S('<path d="M3 11 12 4l9 7M5.5 9.5V20h13V9.5"/>'),
+ seta:S('<path d="M7 17 17 7M8 7h9v9"/>'),
+ dir:S('<path d="M5 12h14M13 6l6 6-6 6"/>')
+};
+const ic=k=>I[k]||I.brilho;
+const msg=P.mensagem||'Olá! Vim pelo seu site e gostaria de agendar.';
+const ext=u=>/^https?:/.test(u)?' target="_blank" rel="noopener"':'';
+const img=(src,alt,eager)=>`<img src="${esc(src)}" alt="${esc(alt||'')}"${eager?' fetchpriority="high"':' loading="lazy"'} decoding="async">`;
+const first=P.nome.replace(/^(Dra?\.|Prof\.?a?)\s*/i,'').split(' ')[0];
+const end0=P.locais?.[0]?.endereco||'';
+const mapa=e=>'https://maps.google.com/?q='+encodeURIComponent(e);
+const links=(P.links||[]).map(l=>({...l,href:l.href==='wa'?wa(l.msg||msg):l.href==='mapa'?mapa(end0):l.href}));
+const isOn=l=>/on-?line/i.test(l.nome);
+const prof0=P.profissao.split('·')[0].trim(), prof1=P.profissao.split('·').slice(1).join('·').trim();
+const $=s=>document.querySelector(s);
+/* botão fixo de WhatsApp: aparece quando o primeiro botão sai da tela */
+function fabInit(alvo){const fab=$('#fab');if(!fab)return;fab.href=wa(msg);fab.innerHTML=I.wa+'<span>'+esc(P.botaoFlutuante||P.botao||'Agendar pelo WhatsApp')+'</span>';
+ const t=alvo&&$(alvo);if(t&&'IntersectionObserver' in window){new IntersectionObserver(([e])=>fab.classList.toggle('on',!e.isIntersecting)).observe(t)}else fab.classList.add('on')}
+function riseInit(){if(!('IntersectionObserver' in window)){document.querySelectorAll('.rise').forEach(e=>e.classList.add('in'));return}
+ const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});document.querySelectorAll('.rise').forEach(el=>ro.observe(el))}
+
+const hr=(h,m)=>String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');
+let mm=0;const tm=()=>hr(9+Math.floor(mm/60),(mm+=2)%60);
+const bi=(html,cls='')=>`<div class="b in ${cls}">${html}<span class="t">${tm()}</span></div>`;
+const bo=(html,cls='')=>`<div class="b out ${cls}">${html}<span class="t">${tm()}</span></div>`;
+const fwd='<span class="fw"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l6 6-6 6M21 12H9a6 6 0 0 0-6 6"/></svg>Encaminhada</span>';
+const l0=P.locais?.[0];
+$('#top').innerHTML=`<span class="av">${img(P.foto,'')}</span><span><b>${esc(P.nome)}</b><small><i></i>${esc(P.status||'online')}</small></span><a href="${wa(msg)}" target="_blank" rel="noopener" aria-label="Abrir no WhatsApp">${I.wa}</a>`;
+$('#m').innerHTML=`
+ <div class="card0"><div class="ph">${img(P.fotoSobre||P.foto,'')}</div><div class="me">${img(P.foto,P.nome,1)}</div>
+  <h1>${esc(P.nome)}</h1><p>${esc(P.profissao)}${P.registro?' · '+esc(P.registro):''}</p>
+  <div class="tg">${(P.selos||[]).map(s=>`<span>${esc(s.t||s)}</span>`).join('')}</div></div>
+ <div class="day"><span>Hoje</span></div>
+ <div class="log" id="log">
+  ${bi(`Oi! Eu sou o <strong>${esc(first)}</strong>, ${esc(prof0.toLowerCase())}.`)}
+  ${bi(esc(P.bio))}
+  ${bo(esc(P.pergunta1||'Oi! Com o que você pode me ajudar?'))}
+  ${bi(esc(P.servicosTexto||'Olha só o que eu faço. Toque para pedir um orçamento:'))}
+  <div class="svs">${P.servicos.map(s=>`<div class="sv">${s.img?img(s.img,s.t):''}<div class="tx"><b>${esc(s.t)}</b><p>${esc(s.d)}</p>${s.preco?`<span class="pr">${esc(s.preco)}</span>`:''}</div><a href="${wa('Olá! Quero saber mais sobre: '+s.t)}" target="_blank" rel="noopener">Quero esse</a></div>`).join('')}</div>
+  <div class="gap"></div>
+  ${bo(esc(P.pergunta2||'E como funciona?'))}
+  ${P.passos?bi(`É bem simples:<ol>${P.passos.map(p=>`<li><strong>${esc(p[0])}:</strong> ${esc(p[1])}</li>`).join('')}</ol>`):''}
+  ${bi(`${P.sobre.map(esc).join(' ')}${P.numeros?`<span class="stat">${P.numeros.map(n=>`<span><b>${esc(n[0])}</b><span>${esc(n[1])}</span></span>`).join('')}</span>`:''}`)}
+  ${P.galeria?bi(`${img(P.galeria[0].img,P.galeria[0].t||'')}<span class="cp">${esc(P.galeria[0].t||'')}</span>`,'img'):''}
+  <div class="gap"></div>
+  ${bi(`<span style="display:block;padding:2px 5px 6px">Deixo aqui os links úteis:</span>${links.map(l=>`<a class="lp" href="${esc(l.href)}"${ext(l.href)}>${l.img?img(l.img,''):`<span class="ii">${ic(l.ic)}</span>`}<span><b>${esc(l.t)}</b><small>${esc(l.s||'')}</small></span></a>`).join('')}`,'lks')}
+  ${P.depoimentos?`<div class="gap"></div>${P.depoimentos.map(d=>bi(`${fwd}${esc(d.t)}<span class="nm">${esc(d.n)}${d.s?' · '+esc(d.s):''}</span>`)).join('')}`:''}
+  ${l0?`<div class="gap"></div>${bo('E onde fica o escritório?')}${bi(`<div class="mp">${img(l0.img||P.foto,'')}<span>${I.mapa}</span></div><span class="cp"><b>${esc(l0.endereco)}</b><small>${esc(l0.horario||'')}${l0.extra?' · '+esc(l0.extra):''}</small>${isOn(l0)?'':`<br><a href="${mapa(l0.endereco)}" target="_blank" rel="noopener" style="color:var(--brand);font-weight:700;font-size:14px">Abrir no mapa →</a>`}</span>`,'loc')}`:''}
+  <div class="gap"></div>
+  ${bi(esc(P.finalTexto||'Tem mais alguma dúvida? Toque em uma pergunta abaixo ou me mande uma mensagem.'))}
+  <span id="end"></span>
+ </div>`;
+/* respostas rápidas: o visitante toca, a pergunta aparece, "digitando..." e a resposta */
+const log=$('#log'),end=$('#end');
+const add=h=>{end.insertAdjacentHTML('beforebegin',h)};
+$('#qr').innerHTML=P.faq.map((f,i)=>`<button type="button" data-i="${i}">${esc(f[0])}</button>`).join('');
+$('#qr').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;b.disabled=true;const f=P.faq[b.dataset.i];
+ add(bo(esc(f[0])));add('<div class="typing" id="ty"><i></i><i></i><i></i></div>');
+ const go=()=>{$('#ty')?.remove();add(bi(esc(f[1])));end.scrollIntoView({behavior:'smooth',block:'end'})};
+ end.scrollIntoView({behavior:'smooth',block:'end'});
+ matchMedia('(prefers-reduced-motion:reduce)').matches?go():setTimeout(go,900)});
+/* campo de mensagem: abre o WhatsApp com o texto digitado */
+$('#cta').innerHTML=I.wa;
+$('#cmp').addEventListener('submit',e=>{e.preventDefault();const t=$('#txt').value.trim();window.open(wa(t||msg),'_blank','noopener')});
+}
+</script>
+</body>
+</html>

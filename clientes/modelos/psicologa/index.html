@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mariana Castro · Psicóloga</title>
+<meta name="description" content="Um espaço seguro para você se escutar, entender o que sente e viver com mais leveza.">
+<meta name="theme-color" content="#ece8f3">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400;1,500&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<style>
+/* LAYOUT "CARTA": a página é uma carta pessoal, em coluna estreita, com saudação,
+   texto corrido, P.S. com os links e assinatura à mão. */
+:root{--bg:#ece8f3;--surface:#fffdf9;--surface2:#ece8f4;--ink:#25213a;--soft:#6c6684;--line:#e3def0;--line2:#cbc3e0;--brand:#6b5b95;--accent:#d2c5f5;--deep:#2d2742;--deep2:#3a3354;--deepink:#f6f3fd;--deepsoft:rgba(246,243,253,.72);--wa:#16a34a;--r:24px;--r2:34px;--fh:'Lora',Georgia,serif;--fb:'Nunito Sans',system-ui,sans-serif;--fs:'Caveat',cursive;--fhw:400;--fhwi:400;--fhls:-.015em;--heropos:45% 25%;--sobrepos:45% 25%}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.75 var(--fh);overflow-x:clip}
+p{margin:0}a{color:inherit}img{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.ico{width:20px;height:20px;flex:none}
+.back{display:flex;align-items:center;gap:8px;background:#000;color:#fff;text-decoration:none;font:700 14px var(--fb);padding:10px max(5vw,18px);min-height:44px}
+.back span{opacity:.6;font-weight:500;margin-left:auto}
+.sans{font-family:var(--fb)}
+.paper{width:min(680px,100% - 24px);margin:22px auto 110px;background:var(--surface);border-radius:6px;padding:clamp(28px,7vw,64px) clamp(22px,7vw,70px);box-shadow:0 1px 0 var(--line),0 30px 60px -40px rgba(40,30,70,.35);position:relative}
+.paper::before{content:"";position:absolute;inset:0;border-radius:6px;background:repeating-linear-gradient(180deg,transparent 0 33px,var(--line) 33px 34px);opacity:.35;pointer-events:none}
+.paper>*{position:relative}
+.head{display:flex;align-items:center;gap:14px;font-family:var(--fb);font-size:13.5px;color:var(--soft)}
+.head img{width:54px;height:54px;border-radius:50%;object-fit:cover;object-position:50% 20%}
+.head b{display:block;color:var(--ink);font-size:15px}
+.hi{font-family:var(--fs);font-size:clamp(44px,12vw,64px);line-height:1;color:var(--brand);margin:34px 0 18px}
+.paper p+p{margin-top:16px}
+.paper em{color:var(--brand)}
+.hl{background:linear-gradient(transparent 62%,var(--accent) 62%);text-decoration:none;font-weight:500}
+.ph{margin:30px -8px;display:grid;grid-template-columns:1.2fr 1fr;gap:12px;align-items:end}
+.ph figure{margin:0}
+.ph img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:4px}
+.ph figure:nth-child(2) img{aspect-ratio:1}
+.ph figcaption{font-family:var(--fs);font-size:22px;color:var(--soft);margin-top:4px;line-height:1.1}
+h2{font-family:var(--fh);font-weight:500;font-style:italic;font-size:26px;line-height:1.2;margin:42px 0 14px;color:var(--ink)}
+.svc{list-style:none;margin:0;padding:0;counter-reset:r}
+.svc li{padding:16px 0;border-top:1px dashed var(--line2);display:grid;grid-template-columns:44px 1fr;gap:4px 12px}
+.svc li::before{counter-increment:r;content:counter(r,lower-roman)".";font-style:italic;color:var(--brand);grid-row:span 3}
+.svc b{font-weight:500;font-size:20px}
+.svc span{font-family:var(--fb);font-size:15.5px;color:var(--soft);line-height:1.55}
+.svc a{font-family:var(--fb);font-size:14.5px;font-weight:700;color:var(--brand);text-decoration:none;min-height:40px;display:inline-flex;align-items:center;gap:6px}
+.svc a svg{width:15px;height:15px}
+.ps{margin-top:36px;padding:22px 0 0;border-top:1px solid var(--line2)}
+.ps>b{font-family:var(--fs);font-size:30px;color:var(--brand);font-weight:400}
+.ps ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px}
+.ps a{display:flex;align-items:center;gap:12px;padding:10px 0;text-decoration:none;min-height:48px}
+.ps a svg{color:var(--brand)}
+.ps a b{font-weight:500}
+.ps a small{font-family:var(--fb);color:var(--soft);font-size:14px;display:block;line-height:1.3}
+.faq details{border-top:1px dashed var(--line2)}
+.faq summary{list-style:none;cursor:pointer;padding:14px 0;font-style:italic;min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"— ";color:var(--brand)}
+.faq details p{font-family:var(--fb);font-size:15.5px;color:var(--soft);padding:0 0 16px 22px;line-height:1.6}
+.env{margin-top:16px;border:1.5px dashed var(--line2);border-radius:10px;padding:20px;display:grid;gap:12px;position:relative;font-family:var(--fb);font-size:15.5px}
+.env .stamp{position:absolute;top:14px;right:14px;width:64px;height:76px;border:2px solid var(--brand);border-radius:4px;display:grid;place-items:center;text-align:center;font-family:var(--fs);color:var(--brand);font-size:18px;line-height:1;transform:rotate(6deg);padding:4px;background:var(--surface)}
+.env b{display:block}
+.env.st>div{padding-right:80px}
+.env p{color:var(--soft)}
+.env a{color:var(--brand);font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:6px;min-height:44px}
+.bye{margin-top:44px}
+.bye .sig{font-family:var(--fs);font-size:clamp(46px,12vw,62px);line-height:1;color:var(--ink);margin-top:6px}
+.bye small{font-family:var(--fb);color:var(--soft);font-size:13.5px;display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:14px 26px;border-radius:999px;font:700 16px var(--fb);text-decoration:none;background:var(--wa);color:#fff;margin-top:28px}
+.btn svg{width:20px;height:20px}
+.note{font-family:var(--fb);font-size:13px;color:var(--soft);text-align:center;width:min(680px,100% - 24px);margin:-90px auto 110px}
+.note a{color:var(--ink)}
+.fab{position:fixed;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:30;min-height:58px;border-radius:999px;background:var(--wa);color:#fff;display:flex;align-items:center;justify-content:center;gap:10px;font:700 16px var(--fb);text-decoration:none;box-shadow:0 16px 40px -10px rgba(0,0,0,.4);transform:translateY(140%);transition:transform .35s}
+.fab.on{transform:none}.fab svg{width:22px;height:22px}
+@media(min-width:860px){.fab{left:auto;right:24px;bottom:24px;width:320px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<article class="paper" id="c"></article>
+<p class="note" id="note"></p>
+<a class="fab" id="fab" target="_blank" rel="noopener"></a>
+<script>
+/* DADOS DO PROFISSIONAL — é só editar aqui (o editor também). Fotos: troque os links pelos do cliente. */
+const PERFIL = {
+ "nome": "Mariana Castro",
+ "sigla": "MC",
+ "profissao": "Psicóloga · Ansiedade e autoestima",
+ "registro": "CRP 06/00000",
+ "status": "Horários à noite disponíveis",
+ "foto": "fotos/d2bcb110bb68.jpg",
+ "bio": "Um espaço seguro para você se escutar, entender o que sente e viver com mais leveza.",
+ "selos": [
+  {
+   "ic": "video",
+   "t": "On-line e presencial"
+  },
+  {
+   "ic": "escudo",
+   "t": "Sigilo total"
+  }
+ ],
+ "carta": {
+  "saudacao": "Oi, que bom que você chegou até aqui.",
+  "convite": "Se fizer sentido para você,",
+  "conviteLink": "me mande uma mensagem no WhatsApp",
+  "conviteFim": "Eu respondo pessoalmente, com calma e sem compromisso.",
+  "despedida": "Com carinho,"
+ },
+ "botao": "Agendar uma conversa",
+ "botao2": "Como posso ajudar",
+ "mensagem": "Olá, Mariana! Vim pelo seu site e gostaria de saber mais sobre a terapia.",
+ "links": [
+  {
+   "ic": "coracao",
+   "k": "Primeiro passo",
+   "t": "Agendar primeira sessão",
+   "s": "Vamos ver se faz sentido para você",
+   "href": "wa",
+   "img": "fotos/707f8b457949.jpg"
+  },
+  {
+   "ic": "video",
+   "k": "On-line",
+   "t": "Terapia on-line",
+   "s": "De qualquer lugar, com sigilo",
+   "href": "wa",
+   "msg": "Olá, Mariana! Gostaria de saber sobre a terapia on-line.",
+   "img": "fotos/6304058d2c2e.jpg"
+  },
+  {
+   "ic": "mapa",
+   "k": "Consultório",
+   "t": "Como chegar",
+   "s": "Rua Harmonia, 120 · Centro",
+   "href": "mapa",
+   "img": "fotos/b830255457f0.jpg"
+  },
+  {
+   "ic": "insta",
+   "k": "Instagram",
+   "t": "Reflexões diárias",
+   "s": "Textos curtos para respirar",
+   "href": "https://instagram.com/",
+   "img": "fotos/5559d4720a68.jpg"
+  }
+ ],
+ "sobreKick": "Prazer, Mariana",
+ "sobreTitulo": "Você não precisa dar conta de *tudo sozinha*",
+ "sobre": [
+  "A terapia é um lugar para pausar, olhar para si com gentileza e entender o que está pesando.",
+  "Trabalho com Terapia Cognitivo-Comportamental, com escuta atenta, sem julgamentos e no seu ritmo."
+ ],
+ "numeros": [
+  [
+   "8",
+   "anos de clínica"
+  ],
+  [
+   "100%",
+   "de sigilo"
+  ]
+ ],
+ "servicosKick": "Atendimentos",
+ "servicosTitulo": "Como posso *te acompanhar*",
+ "servicosTexto": "Toque no atendimento e me mande uma mensagem. Respondo com calma e sem compromisso.",
+ "servicos": [
+  {
+   "t": "Psicoterapia individual",
+   "d": "Sessões semanais para ansiedade, estresse e autoconhecimento.",
+   "dur": "50 min",
+   "img": "fotos/722200865a2f.jpg"
+  },
+  {
+   "t": "Autoestima",
+   "d": "Para quem vive se cobrando e quer aprender a se tratar com mais carinho.",
+   "img": "fotos/3722308f256f.jpg"
+  },
+  {
+   "t": "Burnout",
+   "d": "Apoio para quem está esgotado pelo trabalho e não consegue desligar.",
+   "img": "fotos/e11818dc4656.jpg"
+  },
+  {
+   "t": "Terapia on-line",
+   "d": "O mesmo cuidado, por vídeo, com horários flexíveis e inclusive à noite.",
+   "img": "fotos/48dd353f65cf.jpg"
+  }
+ ],
+ "galeriaKick": "O consultório",
+ "galeriaTitulo": "Um lugar para *respirar*",
+ "galeriaTexto": "Sala silenciosa, luz natural e café passado na hora.",
+ "galeria": [
+  {
+   "t": "Sala de atendimento",
+   "img": "fotos/22a7b97a712d.jpg"
+  },
+  {
+   "t": "Espera tranquila",
+   "img": "fotos/fdd0de03cc4f.jpg"
+  },
+  {
+   "t": "Pausa",
+   "img": "fotos/0e63572998c8.jpg"
+  },
+  {
+   "t": "Acolhimento",
+   "img": "fotos/bb962c1b5b99.jpg"
+  }
+ ],
+ "passosTitulo": "O começo é *mais leve* do que parece",
+ "passos": [
+  [
+   "Primeiro contato",
+   "Me chame no WhatsApp e tire suas dúvidas, sem compromisso."
+  ],
+  [
+   "Sessão inicial",
+   "Conversamos sobre o que te trouxe até aqui e como posso ajudar."
+  ],
+  [
+   "Processo",
+   "Encontros semanais no seu ritmo, presencial ou on-line."
+  ]
+ ],
+ "faq": [
+  [
+   "A terapia on-line funciona?",
+   "Sim. Para a maioria das pessoas, ela tem a mesma eficácia da presencial."
+  ],
+  [
+   "Quanto tempo dura o processo?",
+   "Depende de cada pessoa. Revisamos juntas a cada etapa como você está."
+  ],
+  [
+   "Emite recibo?",
+   "Sim, recibo para reembolso no seu plano de saúde e para o imposto de renda."
+  ],
+  [
+   "E se eu não souber o que falar?",
+   "Tudo bem. Eu conduzo a conversa e a gente começa por onde for mais fácil."
+  ]
+ ],
+ "locais": [
+  {
+   "nome": "Consultório",
+   "img": "fotos/6a1e11991f9b.jpg",
+   "endereco": "Rua Harmonia, 120, sala 4 · Centro",
+   "horario": "Seg a sex, 8h às 20h"
+  },
+  {
+   "nome": "On-line",
+   "endereco": "Atendimento por vídeo para todo o Brasil",
+   "horario": "Inclusive à noite"
+  }
+ ],
+ "fotoFinal": "fotos/5a4b0a34fe78.jpg",
+ "finalTitulo": "Dê o *primeiro passo*",
+ "finalTexto": "Me mande uma mensagem. Respondo com carinho e sem compromisso.",
+ "instagram": "@psi.marianacastro",
+ "whatsapp": "5511999999999",
+ "aviso": "Em caso de emergência emocional, ligue 188 (CVV), gratuito e 24 horas."
+};
+{
+const P=PERFIL;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rich=s=>esc(s).replace(/\*(.+?)\*/g,'<em>$1</em>');
+const wa=t=>'https://wa.me/'+String(P.whatsapp).replace(/\D/g,'')+'?text='+encodeURIComponent(t);
+const S=(p,f)=>`<svg class="ico" viewBox="0 0 24 24" fill="${f?'currentColor':'none'}" stroke="${f?'none':'currentColor'}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const I={
+ wa:S('<path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .1-1.7-.1a15 15 0 0 1-6.2-5.4c-.6-.9-1-2-1-3 0-1 .6-1.6.9-1.9.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.6 1 1.3 1.8 2.2 2.4.6.4 1.1.6 1.4.7.2.1.4 0 .5-.1l.8-.9c.2-.3.4-.2.6-.1l1.8.8c.3.1.5.2.5.4.1.1.1.6-.1 1.2Z"/>',1),
+ agenda:S('<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M8 14h3"/>'),
+ mapa:S('<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/>'),
+ alerta:S('<path d="M12 3 2 20h20L12 3Z"/><path d="M12 10v4M12 17.5v.01"/>'),
+ insta:S('<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5v.01"/>'),
+ relogio:S('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
+ cartao:S('<rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 10h19M6.5 15h4"/>'),
+ escudo:S('<path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/>'),
+ brilho:S('<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/>'),
+ acesso:S('<circle cx="12" cy="4.5" r="1.8"/><path d="M5 8.5h14M12 8.5V14m0 0-3.5 6.5M12 14l3.5 6.5"/>'),
+ coracao:S('<path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20Z"/>'),
+ video:S('<rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="m15.5 10.5 6-3.5v10l-6-3.5"/>'),
+ casa:S('<path d="M3 11 12 4l9 7M5.5 9.5V20h13V9.5"/>'),
+ seta:S('<path d="M7 17 17 7M8 7h9v9"/>'),
+ dir:S('<path d="M5 12h14M13 6l6 6-6 6"/>')
+};
+const ic=k=>I[k]||I.brilho;
+const msg=P.mensagem||'Olá! Vim pelo seu site e gostaria de agendar.';
+const ext=u=>/^https?:/.test(u)?' target="_blank" rel="noopener"':'';
+const img=(src,alt,eager)=>`<img src="${esc(src)}" alt="${esc(alt||'')}"${eager?' fetchpriority="high"':' loading="lazy"'} decoding="async">`;
+const first=P.nome.replace(/^(Dra?\.|Prof\.?a?)\s*/i,'').split(' ')[0];
+const end0=P.locais?.[0]?.endereco||'';
+const mapa=e=>'https://maps.google.com/?q='+encodeURIComponent(e);
+const links=(P.links||[]).map(l=>({...l,href:l.href==='wa'?wa(l.msg||msg):l.href==='mapa'?mapa(end0):l.href}));
+const isOn=l=>/on-?line/i.test(l.nome);
+const prof0=P.profissao.split('·')[0].trim(), prof1=P.profissao.split('·').slice(1).join('·').trim();
+const $=s=>document.querySelector(s);
+/* botão fixo de WhatsApp: aparece quando o primeiro botão sai da tela */
+function fabInit(alvo){const fab=$('#fab');if(!fab)return;fab.href=wa(msg);fab.innerHTML=I.wa+'<span>'+esc(P.botaoFlutuante||P.botao||'Agendar pelo WhatsApp')+'</span>';
+ const t=alvo&&$(alvo);if(t&&'IntersectionObserver' in window){new IntersectionObserver(([e])=>fab.classList.toggle('on',!e.isIntersecting)).observe(t)}else fab.classList.add('on')}
+function riseInit(){if(!('IntersectionObserver' in window)){document.querySelectorAll('.rise').forEach(e=>e.classList.add('in'));return}
+ const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});document.querySelectorAll('.rise').forEach(el=>ro.observe(el))}
+
+const C=P.carta||{};
+$('#c').innerHTML=`
+ <div class="head">${img(P.foto,P.nome,1)}<span><b>${esc(P.nome)}</b>${esc(P.profissao)}${P.registro?' · '+esc(P.registro):''}</span></div>
+ <p class="hi">${esc(C.saudacao||'Oi, que bom que você chegou.')}</p>
+ <p>${esc(P.bio)}</p>
+ ${P.sobre.map(t=>`<p>${esc(t)}</p>`).join('')}
+ <p>${esc(C.convite||'Se quiser conversar,')} <a class="hl" id="cta" href="${wa(msg)}" target="_blank" rel="noopener">${esc(C.conviteLink||'me mande uma mensagem no WhatsApp')}</a>. ${esc(C.conviteFim||'Eu respondo pessoalmente.')}</p>
+ <div class="ph">${img(P.fotoSobre||P.foto,P.nome)}${P.galeria?.[0]?`<figure>${img(P.galeria[0].img,P.galeria[0].t)}<figcaption>${esc(P.galeria[0].t||'')}</figcaption></figure>`:''}</div>
+ <h2>${rich(P.servicosTitulo||'Como posso te acompanhar')}</h2>
+ <ol class="svc">${P.servicos.map(s=>`<li><b>${esc(s.t)}</b><span>${esc(s.d)}${s.dur?' · '+esc(s.dur):''}</span><a href="${wa('Olá! Vim pelo site e tenho interesse em: '+s.t)}" target="_blank" rel="noopener">Quero saber mais ${I.dir}</a></li>`).join('')}</ol>
+ <h2>${rich(P.passosTitulo||'Como começa')}</h2>
+ ${P.passos.map((s,i)=>`<p><em>${['Primeiro','Depois','Por fim'][i]||esc(s[0])}:</em> ${esc(s[1])}</p>`).join('')}
+ <h2>Perguntas que costumo receber</h2>
+ <div class="faq">${P.faq.map(f=>`<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join('')}</div>
+ ${P.locais?`<h2>Onde a gente se encontra</h2>${P.locais.map(l=>`<div class="env${isOn(l)?'':' st'}">${isOn(l)?'':'<span class="stamp">com<br>carinho</span>'}<div><b>${esc(l.nome)}</b><p>${esc(l.endereco)}</p>${l.horario?`<p>${esc(l.horario)}</p>`:''}</div>${isOn(l)?'':`<a href="${mapa(l.endereco)}" target="_blank" rel="noopener">${I.mapa}Abrir no mapa</a>`}</div>`).join('')}`:''}
+ <div class="bye"><p>${esc(C.despedida||'Com carinho,')}</p><p class="sig">${esc(P.nome.split(' ')[0])}</p><small>${esc(P.nome)} · ${esc(P.registro||prof0)}</small>
+  <a class="btn" href="${wa(msg)}" target="_blank" rel="noopener">${I.wa}${esc(P.botao||'Agendar pelo WhatsApp')}</a></div>
+ <div class="ps"><b>P.S.</b><ul>${links.map(l=>`<li><a href="${esc(l.href)}"${ext(l.href)}>${ic(l.ic)}<span><b>${esc(l.t)}</b><small>${esc(l.s||'')}</small></span></a></li>`).join('')}</ul></div>`;
+$('#note').innerHTML=`${P.instagram?`<a href="https://instagram.com/${esc(P.instagram.replace('@',''))}" target="_blank" rel="noopener">${esc(P.instagram)}</a>`:''}${P.aviso?`<br>${esc(P.aviso)}`:''}`;
+fabInit('#cta');
+}
+</script>
+</body>
+</html>

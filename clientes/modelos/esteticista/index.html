@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Clínica Equilíbrio · Estética facial e corporal</title>
+<meta name="description" content="Pele bonita e corpo cuidado, com protocolos personalizados, tecnologia e tempo só para você.">
+<meta name="theme-color" content="#f3f5f0">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* LAYOUT "APP": parece um aplicativo. Perfil com capa e avatar, abas no topo
+   (Início, Tratamentos, Clínica, Dúvidas) e barra de navegação fixa embaixo,
+   com o botão de agendar no meio. */
+:root{--bg:#f3f5f0;--surface:#ffffff;--surface2:#e4ebdf;--ink:#1e2a22;--soft:#5f6d63;--line:#dde5d8;--line2:#c3d0bb;--brand:#4f6f52;--accent:#cfe3bf;--deep:#1f2e24;--deep2:#2a3d30;--deepink:#f2f7ef;--deepsoft:rgba(242,247,239,.72);--wa:#16a34a;--r:24px;--r2:32px;--fh:'Cormorant',Georgia,serif;--fb:'Manrope',system-ui,sans-serif;--fhw:600;--fhwi:500;--fhls:-.01em;--heropos:50% 40%;--sobrepos:50% 40%}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.55 var(--fb);overflow-x:clip}
+h1,h2,h3{font-family:var(--fh);font-weight:var(--fhw);letter-spacing:var(--fhls);line-height:1.1;margin:0}
+h1 em,h2 em{font-style:italic;font-weight:var(--fhwi);color:var(--brand)}
+p{margin:0}a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.ico{width:20px;height:20px;flex:none}
+.back{display:flex;align-items:center;gap:8px;background:#000;color:#fff;font-weight:700;font-size:14px;padding:10px max(5vw,18px);min-height:44px}
+.back span{opacity:.6;font-weight:500;margin-left:auto}
+.app{width:min(520px,100%);margin:0 auto;background:var(--bg);min-height:100vh;position:relative;padding-bottom:110px}
+
+/* barra do topo */
+.bar{display:flex;align-items:center;gap:10px;padding:12px 16px}
+.bar .lg{width:36px;height:36px;border-radius:12px;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px;letter-spacing:.04em}
+.bar b{font-weight:800;font-size:15px;line-height:1.2}.bar small{display:block;font-size:12px;color:var(--soft)}
+.bar .sh{margin-left:auto;width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;cursor:pointer}
+
+/* perfil */
+.cover{margin:0 16px;border-radius:var(--r2);overflow:hidden;aspect-ratio:16/10;position:relative}
+.cover img{width:100%;height:100%;object-fit:cover;object-position:var(--heropos)}
+.cover .st{position:absolute;left:12px;top:12px;background:rgba(255,255,255,.92);border-radius:99px;padding:6px 12px;font-size:12.5px;font-weight:700;display:flex;gap:7px;align-items:center}
+.cover .st i{width:8px;height:8px;border-radius:50%;background:#22c55e}
+.prof{padding:0 20px;margin-top:-40px;position:relative}
+.av{width:84px;height:84px;border-radius:26px;border:4px solid var(--bg);overflow:hidden;background:var(--surface)}
+.av img{width:100%;height:100%;object-fit:cover;object-position:var(--sobrepos)}
+.prof h1{font-size:34px;margin-top:10px}
+.prof .pf{color:var(--soft);font-size:14px;margin-top:2px}
+.stats{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;margin-top:16px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:12px 6px;text-align:center}
+.stats div+div{border-left:1px solid var(--line)}
+.stats b{display:block;font-weight:800;font-size:17px;line-height:1.2}.stats span{font-size:11.5px;color:var(--soft)}
+.acts{display:grid;grid-template-columns:1fr auto;gap:10px;margin-top:14px}
+.b1{display:flex;align-items:center;justify-content:center;gap:9px;min-height:52px;border-radius:16px;background:var(--brand);color:#fff;font-weight:800}
+.b2{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 18px;border-radius:16px;background:var(--surface2);font-weight:700}
+.b1 svg,.b2 svg{width:20px;height:20px}
+
+/* abas */
+.tabs{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);margin-top:20px;padding:8px 16px;border-bottom:1px solid var(--line)}
+.tabs div{display:grid;grid-template-columns:repeat(4,1fr);background:var(--surface2);border-radius:14px;padding:4px}
+.tabs button{border:0;background:none;min-height:40px;border-radius:11px;font-weight:700;font-size:13.5px;color:var(--soft);cursor:pointer;transition:background .2s,color .2s}
+.tabs button[aria-selected=true]{background:var(--surface);color:var(--ink);box-shadow:0 2px 8px -3px rgba(0,0,0,.18)}
+.pane{padding:18px 16px 0;display:none;animation:fd .35s}
+.pane.on{display:block}
+@keyframes fd{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.lbl{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);margin:24px 4px 10px}
+.lbl:first-child{margin-top:4px}
+
+/* início */
+.promo{display:grid;grid-template-columns:1fr 112px;gap:10px;align-items:center;background:var(--deep);color:var(--deepink);border-radius:var(--r2);padding:18px;overflow:hidden}
+.promo h2{font-size:26px}.promo h2 em{color:var(--accent)}
+.promo p{color:var(--deepsoft);font-size:13.5px;margin:6px 0 12px}
+.promo .go{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:12px;background:var(--wa);color:#fff;font-weight:800;font-size:13.5px}
+.promo .go svg{width:18px;height:18px}
+.promo img{width:112px;height:140px;object-fit:cover;border-radius:16px}
+.grp{background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.row{display:flex;align-items:center;gap:13px;padding:12px 14px;min-height:66px}
+.row+.row{border-top:1px solid var(--line)}
+.row img{width:44px;height:44px;border-radius:13px;object-fit:cover;flex:none}
+.row .ii{width:44px;height:44px;border-radius:13px;background:var(--surface2);color:var(--brand);display:grid;place-items:center;flex:none}
+.row .tx{flex:1;line-height:1.3}.row b{font-weight:700;display:block}.row small{color:var(--soft);font-size:13px}
+.row .chev{color:var(--line2)}
+.mini{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:0 16px 4px;scrollbar-width:none}
+.mini::-webkit-scrollbar{display:none}
+.mini button{flex:0 0 152px;scroll-snap-align:start;border:0;padding:0;background:var(--surface);border-radius:18px;overflow:hidden;text-align:left;cursor:pointer;border:1px solid var(--line)}
+.mini img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.mini span{display:block;padding:9px 11px 11px;font-weight:700;font-size:13.5px;line-height:1.25}
+.mini small{display:block;color:var(--brand);font-weight:800;font-size:12.5px;margin-top:2px}
+
+/* tratamentos */
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-bottom:12px}
+.chips span{flex:none;padding:8px 14px;border-radius:99px;background:var(--surface);border:1px solid var(--line);font-size:13px;font-weight:700}
+.chips span:first-child{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tr{display:grid;grid-template-columns:96px 1fr;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:10px;margin-bottom:10px}
+.tr img{width:96px;height:100%;min-height:112px;object-fit:cover;border-radius:14px}
+.tr h3{font-family:var(--fb);font-weight:800;font-size:16px;letter-spacing:0;margin-top:4px}
+.tr p{color:var(--soft);font-size:13.5px;margin-top:3px;line-height:1.4}
+.tr .ft{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+.tr .pr{font-weight:800;color:var(--brand);font-size:15px}
+.tr .du{font-size:12px;color:var(--soft);background:var(--surface2);border-radius:8px;padding:3px 8px;display:inline-flex;gap:4px;align-items:center}
+.tr .du svg{width:13px;height:13px}
+.tr .ag{margin-left:auto;min-height:36px;padding:0 14px;border-radius:11px;background:var(--brand);color:#fff;font-weight:800;font-size:13px;display:inline-flex;align-items:center}
+.note{font-size:12.5px;color:var(--soft);text-align:center;margin-top:6px}
+
+/* clínica */
+.abt{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px}
+.abt h2{font-size:28px;margin-bottom:8px}
+.abt p{color:var(--soft);font-size:14.5px}.abt p+p{margin-top:8px}
+.gal{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:6px;height:240px}
+.gal img{width:100%;height:100%;object-fit:cover;border-radius:14px}
+.gal img:first-child{grid-row:span 2}
+.tl{position:relative;padding-left:30px}
+.tl::before{content:"";position:absolute;left:10px;top:8px;bottom:8px;width:2px;background:var(--line2)}
+.tl div{position:relative;padding:6px 0 14px}
+.tl div::before{content:"";position:absolute;left:-26px;top:10px;width:14px;height:14px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 4px var(--bg)}
+.tl b{display:block}.tl p{color:var(--soft);font-size:14px}
+.rv{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:0 16px 4px;scrollbar-width:none}
+.rv figure{flex:0 0 82%;scroll-snap-align:start;margin:0;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:16px}
+.rv .stars{color:#e0a526;letter-spacing:2px;font-size:14px}
+.rv q{display:block;quotes:none;margin-top:6px;font-size:14.5px}
+.rv figcaption{display:flex;align-items:center;gap:9px;margin-top:12px;font-weight:700;font-size:13.5px}
+.rv figcaption i{width:30px;height:30px;border-radius:50%;background:var(--surface2);display:grid;place-items:center;font-style:normal;font-size:12px;color:var(--brand);font-weight:800}
+.loc{background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.loc img{width:100%;aspect-ratio:2/1;object-fit:cover}
+.loc .tx{padding:14px 16px 16px}.loc b{display:block}.loc small{display:block;color:var(--soft);font-size:13.5px;margin-top:2px}
+.loc .b2{margin-top:12px;width:100%}
+
+/* dúvidas */
+details{background:var(--surface);border:1px solid var(--line);border-radius:16px;margin-bottom:8px}
+summary{list-style:none;cursor:pointer;padding:15px 16px;display:flex;justify-content:space-between;gap:12px;font-weight:700}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--soft);border-bottom:2px solid var(--soft);transform:rotate(45deg);margin-top:4px;transition:transform .2s;flex:none}
+details[open] summary::after{transform:rotate(-135deg);margin-top:9px}
+details p{padding:0 16px 16px;color:var(--soft);font-size:14.5px}
+.help{text-align:center;background:var(--surface2);border-radius:20px;padding:20px;margin-top:16px}
+.help h2{font-size:24px}.help p{color:var(--soft);font-size:14px;margin:4px 0 12px}
+
+/* barra de navegação fixa */
+.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(520px,100%);z-index:30;background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);align-items:end;padding:6px 6px calc(8px + env(safe-area-inset-bottom))}
+.nav button,.nav a{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:700;color:var(--soft);min-height:50px;justify-content:center;cursor:pointer}
+.nav [aria-current=true]{color:var(--brand)}
+.nav .mid{position:relative;top:-14px}
+.nav .mid span{width:58px;height:58px;border-radius:20px;background:var(--wa);color:#fff;display:grid;place-items:center;box-shadow:0 12px 24px -10px rgba(22,163,74,.75)}
+.nav .mid svg{width:26px;height:26px}
+.nav .mid{color:var(--ink)}
+
+@media(min-width:900px){
+ body{background:linear-gradient(135deg,var(--surface2),var(--bg) 60%)}
+ .app{margin:32px auto;border-radius:36px;box-shadow:0 40px 90px -40px rgba(0,0,0,.35);min-height:auto;overflow:clip}
+ .nav{bottom:20px;border-radius:24px;border:1px solid var(--line);width:500px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="app" id="m"></div>
+<script>
+/* DADOS DO NEGÓCIO — é só editar aqui (o editor também). Fotos: troque os links pelos do cliente. */
+const PERFIL = {
+ "nome": "Clínica Equilíbrio",
+ "sigla": "CE",
+ "nota": "4,9 ★",
+ "notaTexto": "no Google",
+ "promoTitulo": "Avaliação *gratuita*",
+ "profissao": "Estética facial e corporal · Protocolos personalizados",
+ "status": "Avaliação gratuita",
+ "foto": "fotos/3714cac958b9.jpg",
+ "fotoSobre": "fotos/c5b28028d723.jpg",
+ "bio": "Pele bonita e corpo cuidado, com protocolos personalizados, tecnologia e tempo só para você.",
+ "selos": [
+  {
+   "ic": "brilho",
+   "t": "Aparelhos modernos"
+  },
+  {
+   "ic": "cartao",
+   "t": "Pacotes em até 6x"
+  }
+ ],
+ "botao": "Agendar avaliação",
+ "botao2": "Ver tratamentos",
+ "mensagem": "Olá! Vim pelo site e quero agendar uma avaliação.",
+ "links": [
+  {
+   "ic": "agenda",
+   "k": "Gratuita",
+   "t": "Agendar avaliação",
+   "s": "Conversa e análise da pele",
+   "href": "wa",
+   "img": "fotos/15932e7c1cb9.jpg"
+  },
+  {
+   "ic": "coracao",
+   "k": "Presente",
+   "t": "Vale-presente",
+   "s": "Presenteie com um dia de cuidado",
+   "href": "wa",
+   "msg": "Olá! Quero um vale-presente.",
+   "img": "fotos/8002682bbc85.jpg"
+  },
+  {
+   "ic": "mapa",
+   "k": "Clínica",
+   "t": "Como chegar",
+   "s": "Av. das Palmeiras, 410 · Centro",
+   "href": "mapa",
+   "img": "fotos/446e110dfed2.jpg"
+  },
+  {
+   "ic": "insta",
+   "k": "Instagram",
+   "t": "Protocolos e dicas",
+   "s": "Cuidados para fazer em casa",
+   "href": "https://instagram.com/",
+   "img": "fotos/22245073911d.jpg"
+  }
+ ],
+ "sobreKick": "Sobre a clínica",
+ "sobreTitulo": "Cuidado que dá *para sentir*",
+ "sobre": [
+  "Cada protocolo começa com uma avaliação para entender a sua pele, o seu corpo e o seu objetivo.",
+  "Ambiente tranquilo, com música baixa, aromas e uma equipe que atende sem pressa."
+ ],
+ "numeros": [
+  [
+   "4",
+   "esteticistas"
+  ],
+  [
+   "Grátis",
+   "avaliação inicial"
+  ]
+ ],
+ "servicosKick": "Tratamentos",
+ "servicosTitulo": "Protocolos *para você*",
+ "servicosTexto": "Preços de referência. Toque no tratamento e agende pelo WhatsApp.",
+ "servicos": [
+  {
+   "t": "Limpeza de pele",
+   "d": "Extração, peeling suave e máscara calmante.",
+   "dur": "1h20",
+   "preco": "R$ 160",
+   "img": "fotos/59b50da6dc29.jpg"
+  },
+  {
+   "t": "Drenagem linfática",
+   "d": "Ajuda a reduzir o inchaço e melhora a circulação.",
+   "dur": "1h",
+   "preco": "R$ 120",
+   "img": "fotos/4e0c500b8343.jpg"
+  },
+  {
+   "t": "Massagem relaxante",
+   "d": "Pedras quentes e óleos para desligar da rotina.",
+   "dur": "1h",
+   "preco": "R$ 140",
+   "img": "fotos/dccea43c4ce7.jpg"
+  },
+  {
+   "t": "Pacotes",
+   "d": "Protocolos de 5 ou 10 sessões com desconto.",
+   "preco": "em até 6x",
+   "img": "fotos/fd959c8caf68.jpg"
+  }
+ ],
+ "galeriaKick": "A clínica",
+ "galeriaTitulo": "Um respiro *no seu dia*",
+ "galeria": [
+  {
+   "t": "Sala de tratamento",
+   "img": "fotos/8a111b38e414.jpg"
+  },
+  {
+   "t": "Massagem",
+   "img": "fotos/aad009a5f59b.jpg"
+  },
+  {
+   "t": "Cosméticos",
+   "img": "fotos/1dfe80848e3b.jpg"
+  },
+  {
+   "t": "Pedras quentes",
+   "img": "fotos/3d31c9e2d5dc.jpg"
+  }
+ ],
+ "passosTitulo": "Como *funciona*",
+ "passos": [
+  [
+   "Avaliação",
+   "Conversa e análise da pele ou do corpo, sem custo."
+  ],
+  [
+   "Protocolo",
+   "Plano de sessões indicado para você, com valores claros."
+  ],
+  [
+   "Acompanhamento",
+   "Revisamos juntas a cada sessão."
+  ]
+ ],
+ "depoimentos": [
+  {
+   "n": "Daniela R.",
+   "t": "Ambiente lindo e muito calmo. A limpeza de pele foi cuidadosa do começo ao fim.",
+   "s": "Cliente"
+  },
+  {
+   "n": "Elaine M.",
+   "t": "Ganhei um vale-presente e virei cliente. A drenagem é o meu momento da semana.",
+   "s": "Cliente"
+  },
+  {
+   "n": "Sabrina T.",
+   "t": "Equipe atenciosa e explica tudo antes. Senti que o protocolo foi feito para mim.",
+   "s": "Cliente"
+  }
+ ],
+ "faq": [
+  [
+   "A avaliação é paga?",
+   "Não, a avaliação inicial é gratuita."
+  ],
+  [
+   "Limpeza de pele dói?",
+   "Pode haver um leve desconforto na extração, mas passa rápido."
+  ],
+  [
+   "Parcelam pacotes?",
+   "Sim, em até 6x no cartão."
+  ],
+  [
+   "Tem vale-presente?",
+   "Sim, para qualquer tratamento ou valor."
+  ]
+ ],
+ "locais": [
+  {
+   "nome": "Clínica Equilíbrio",
+   "img": "fotos/6aa2655d8b30.jpg",
+   "endereco": "Av. das Palmeiras, 410 · Centro",
+   "horario": "Seg a sex, 9h às 20h · Sáb, 9h às 14h",
+   "extra": "Pix, cartão e pacotes em até 6x"
+  }
+ ],
+ "ondeVerbo": "estamos",
+ "fotoFinal": "fotos/fc605759aa9a.jpg",
+ "finalTitulo": "Reserve um tempo *para você*",
+ "finalTexto": "Agende a sua avaliação gratuita pelo WhatsApp.",
+ "instagram": "@clinicaequilibrio",
+ "whatsapp": "5511999999999"
+};
+{
+const P=PERFIL;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rich=s=>esc(s).replace(/\*(.+?)\*/g,'<em>$1</em>');
+const wa=t=>'https://wa.me/'+String(P.whatsapp).replace(/\D/g,'')+'?text='+encodeURIComponent(t);
+const S=(p,f)=>`<svg class="ico" viewBox="0 0 24 24" fill="${f?'currentColor':'none'}" stroke="${f?'none':'currentColor'}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const I={
+ wa:S('<path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .1-1.7-.1a15 15 0 0 1-6.2-5.4c-.6-.9-1-2-1-3 0-1 .6-1.6.9-1.9.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.6 1 1.3 1.8 2.2 2.4.6.4 1.1.6 1.4.7.2.1.4 0 .5-.1l.8-.9c.2-.3.4-.2.6-.1l1.8.8c.3.1.5.2.5.4.1.1.1.6-.1 1.2Z"/>',1),
+ agenda:S('<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M8 14h3"/>'),
+ mapa:S('<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/>'),
+ alerta:S('<path d="M12 3 2 20h20L12 3Z"/><path d="M12 10v4M12 17.5v.01"/>'),
+ insta:S('<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5v.01"/>'),
+ relogio:S('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
+ cartao:S('<rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 10h19M6.5 15h4"/>'),
+ escudo:S('<path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/>'),
+ brilho:S('<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/>'),
+ acesso:S('<circle cx="12" cy="4.5" r="1.8"/><path d="M5 8.5h14M12 8.5V14m0 0-3.5 6.5M12 14l3.5 6.5"/>'),
+ coracao:S('<path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20Z"/>'),
+ video:S('<rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="m15.5 10.5 6-3.5v10l-6-3.5"/>'),
+ casa:S('<path d="M3 11 12 4l9 7M5.5 9.5V20h13V9.5"/>'),
+ seta:S('<path d="M7 17 17 7M8 7h9v9"/>'),
+ dir:S('<path d="M5 12h14M13 6l6 6-6 6"/>')
+};
+const ic=k=>I[k]||I.brilho;
+const msg=P.mensagem||'Olá! Vim pelo seu site e gostaria de agendar.';
+const ext=u=>/^https?:/.test(u)?' target="_blank" rel="noopener"':'';
+const img=(src,alt,eager)=>`<img src="${esc(src)}" alt="${esc(alt||'')}"${eager?' fetchpriority="high"':' loading="lazy"'} decoding="async">`;
+const first=P.nome.replace(/^(Dra?\.|Prof\.?a?)\s*/i,'').split(' ')[0];
+const end0=P.locais?.[0]?.endereco||'';
+const mapa=e=>'https://maps.google.com/?q='+encodeURIComponent(e);
+const links=(P.links||[]).map(l=>({...l,href:l.href==='wa'?wa(l.msg||msg):l.href==='mapa'?mapa(end0):l.href}));
+const isOn=l=>/on-?line/i.test(l.nome);
+const prof0=P.profissao.split('·')[0].trim(), prof1=P.profissao.split('·').slice(1).join('·').trim();
+const $=s=>document.querySelector(s);
+/* botão fixo de WhatsApp: aparece quando o primeiro botão sai da tela */
+function fabInit(alvo){const fab=$('#fab');if(!fab)return;fab.href=wa(msg);fab.innerHTML=I.wa+'<span>'+esc(P.botaoFlutuante||P.botao||'Agendar pelo WhatsApp')+'</span>';
+ const t=alvo&&$(alvo);if(t&&'IntersectionObserver' in window){new IntersectionObserver(([e])=>fab.classList.toggle('on',!e.isIntersecting)).observe(t)}else fab.classList.add('on')}
+function riseInit(){if(!('IntersectionObserver' in window)){document.querySelectorAll('.rise').forEach(e=>e.classList.add('in'));return}
+ const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});document.querySelectorAll('.rise').forEach(el=>ro.observe(el))}
+
+const Q='<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3a2.6 2.6 0 0 1 5 .9c0 1.7-2.5 2.3-2.5 3.8M12 17.2v.01"/></svg>';
+const ini=n=>n.split(' ').map(w=>w[0]).slice(0,2).join('');
+const l0=P.locais?.[0];
+const nums=(P.numeros||[]).slice(0,2);
+const T=[['inicio','Início',I.casa],['tratamentos',P.abaServicos||'Tratamentos',I.brilho],['sobre',P.abaSobre||'Clínica',I.coracao],['duvidas','Dúvidas',Q]];
+const clock=I.relogio;
+$('#m').innerHTML=`
+ <div class="bar"><span class="lg">${esc(P.sigla)}</span><div><b>${esc(P.nome)}</b><small>${esc(prof0)}</small></div>
+  <button class="sh" id="sh" aria-label="Compartilhar">${I.seta}</button></div>
+ <div class="cover">${img(P.foto,P.nome,1)}${P.status?`<span class="st"><i></i>${esc(P.status)}</span>`:''}</div>
+ <div class="prof"><div class="av">${img(P.fotoSobre||P.foto,'')}</div>
+  <h1>${esc(P.nome)}</h1><p class="pf">${esc(P.bio)}</p>
+  <div class="stats">${nums.map(n=>`<div><b>${esc(n[0])}</b><span>${esc(n[1])}</span></div>`).join('')}${P.nota?`<div><b>${esc(P.nota)}</b><span>${esc(P.notaTexto||'avaliações')}</span></div>`:''}</div>
+  <div class="acts"><a class="b1" id="cta" href="${wa(msg)}" target="_blank" rel="noopener">${I.wa}${esc(P.botao||'Agendar')}</a>${end0?`<a class="b2" href="${mapa(end0)}" target="_blank" rel="noopener" aria-label="Como chegar">${I.mapa}</a>`:''}</div></div>
+ <nav class="tabs" aria-label="Seções"><div role="tablist">${T.map((t,i)=>`<button role="tab" id="t-${t[0]}" aria-controls="p-${t[0]}" aria-selected="${i?'false':'true'}">${esc(t[1])}</button>`).join('')}</div></nav>
+
+ <section class="pane on" id="p-inicio" role="tabpanel">
+  <div class="promo"><div><h2>${rich(P.promoTitulo||P.finalTitulo||'')}</h2><p>${esc(P.finalTexto||'')}</p><a class="go" href="${wa(msg)}" target="_blank" rel="noopener">${I.wa}${esc(P.botao||'Agendar')}</a></div>${img(P.fotoFinal||P.foto,'')}</div>
+  <p class="lbl">Links</p>
+  <div class="grp">${links.map(l=>`<a class="row" href="${esc(l.href)}"${ext(l.href)}>${l.img?img(l.img,''):`<span class="ii">${ic(l.ic)}</span>`}<span class="tx"><b>${esc(l.t)}</b><small>${esc(l.s||'')}</small></span><span class="chev">${I.dir}</span></a>`).join('')}</div>
+  <p class="lbl">${esc(P.servicosKick||'Serviços')} em destaque</p>
+  <div class="mini">${P.servicos.map(s=>`<button data-go="tratamentos">${img(s.img,'')}<span>${esc(s.t)}<small>${esc(s.preco||'')}</small></span></button>`).join('')}</div>
+ </section>
+
+ <section class="pane" id="p-tratamentos" role="tabpanel">
+  <div class="chips"><span>Todos</span>${P.servicos.map(s=>`<span>${esc(s.t)}</span>`).join('')}</div>
+  ${P.servicos.map(s=>`<article class="tr">${img(s.img,s.t)}<div><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p><div class="ft"><span class="pr">${esc(s.preco||'')}</span>${s.dur?`<span class="du">${clock}${esc(s.dur)}</span>`:''}<a class="ag" href="${wa('Olá! Quero agendar: '+s.t)}" target="_blank" rel="noopener">Agendar</a></div></div></article>`).join('')}
+  ${P.servicosTexto?`<p class="note">${esc(P.servicosTexto)}</p>`:''}
+ </section>
+
+ <section class="pane" id="p-sobre" role="tabpanel">
+  <div class="abt"><p class="lbl" style="margin:0 0 6px">${esc(P.sobreKick||'Sobre')}</p><h2>${rich(P.sobreTitulo)}</h2>${P.sobre.map(t=>`<p>${esc(t)}</p>`).join('')}</div>
+  ${P.galeria?`<p class="lbl">${esc(P.galeriaKick||'Fotos')}</p><div class="gal">${P.galeria.slice(0,3).map(g=>img(g.img,g.t||'')).join('')}</div>`:''}
+  ${P.passos?`<p class="lbl">Como funciona</p><div class="tl">${P.passos.map(p=>`<div><b>${esc(p[0])}</b><p>${esc(p[1])}</p></div>`).join('')}</div>`:''}
+  ${P.depoimentos?`<p class="lbl">O que dizem</p><div class="rv">${P.depoimentos.map(d=>`<figure><span class="stars" aria-hidden="true">★★★★★</span><q>${esc(d.t)}</q><figcaption><i>${esc(ini(d.n))}</i>${esc(d.n)}</figcaption></figure>`).join('')}</div>`:''}
+  ${l0?`<p class="lbl">Onde ${esc(P.ondeVerbo||'estamos')}</p><div class="loc">${img(l0.img||P.foto,l0.nome)}<div class="tx"><b>${esc(l0.endereco)}</b><small>${esc(l0.horario||'')}</small>${l0.extra?`<small>${esc(l0.extra)}</small>`:''}${isOn(l0)?'':`<a class="b2" href="${mapa(l0.endereco)}" target="_blank" rel="noopener">${I.mapa}Abrir no mapa</a>`}</div></div>`:''}
+ </section>
+
+ <section class="pane" id="p-duvidas" role="tabpanel">
+  ${P.faq.map(f=>`<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join('')}
+  <div class="help"><h2>Ficou alguma dúvida?</h2><p>Responda pelo WhatsApp, sem compromisso.</p><a class="b1" href="${wa('Olá! Vim pelo site e tenho uma dúvida.')}" target="_blank" rel="noopener">${I.wa}Perguntar no WhatsApp</a></div>
+ </section>
+ <p style="text-align:center;color:var(--soft);font-size:12.5px;margin-top:26px">${esc(P.nome)}${P.instagram?' · '+esc(P.instagram):''}</p>`;
+document.body.insertAdjacentHTML('beforeend',`<nav class="nav" aria-label="Navegação">
+ <button data-go="inicio">${I.casa}Início</button><button data-go="tratamentos">${I.brilho}${esc(T[1][1])}</button>
+ <a class="mid" href="${wa(msg)}" target="_blank" rel="noopener"><span>${I.wa}</span>Agendar</a>
+ <button data-go="sobre">${I.coracao}${esc(T[2][1])}</button><button data-go="duvidas">${Q}Dúvidas</button></nav>`);
+/* abas: troca o painel, guarda no endereço (#tratamentos) e volta ao topo das abas */
+const go=(k,scroll)=>{if(!T.some(t=>t[0]===k))k='inicio';
+ T.forEach(t=>{const on=t[0]===k;$('#p-'+t[0]).classList.toggle('on',on);$('#t-'+t[0]).setAttribute('aria-selected',on)});
+ document.querySelectorAll('.nav [data-go]').forEach(b=>b.setAttribute('aria-current',b.dataset.go===k));
+ if(scroll){const y=$('.tabs').getBoundingClientRect().top+scrollY-0;if(scrollY>y)scrollTo({top:y})}
+ history.replaceState(null,'',k==='inicio'?location.pathname:'#'+k)};
+T.forEach(t=>$('#t-'+t[0]).onclick=()=>go(t[0],1));
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go,1)});
+go(location.hash.slice(1)||'inicio');
+$('#sh').onclick=()=>{if(navigator.share)navigator.share({title:P.nome,url:location.href}).catch(()=>{});else navigator.clipboard?.writeText(location.href)};
+}
+</script>
+</body>
+</html>

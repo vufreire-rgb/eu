@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Casa Aroma · Faça seu pedido</title>
+<meta name="description" content="Velas de cera de coco e soja derramadas à mão em pequenos lotes, com pavio de algodão e óleos essenciais.">
+<meta name="theme-color" content="#f4efe8">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* LAYOUT "AROMA": velas e aromas. Tons de linho e terracota, filtro por clima
+   (relaxar, aconchego, frescor, energia), cada vela mostra as notas de saída,
+   coração e fundo com a intensidade, caixa de mini velas para montar e um
+   guia da primeira queima. */
+:root{--bg:#f4efe8;--surface:#fbf8f3;--ink:#2b2420;--soft:#7b6f66;--line:#e4dacd;--brand:#a8552f;--onbrand:#ffffff;--sage:#7d8b6a;--tint:#efe4d6;--dark:#231c18;--wa:#16a34a;--fh:'Fraunces',Georgia,serif;--fb:'Manrope',system-ui,sans-serif;--kbar:#231c18;--konbar:#f6eee4;--kr:99px}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.6 var(--fb);overflow-x:clip}
+h1,h2,h3{font-family:var(--fh);font-weight:400;line-height:1.02;margin:0;letter-spacing:-.01em}
+h1 em,h2 em{font-style:italic;color:var(--brand)}
+p{margin:0}a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
+button,select{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+svg{width:20px;height:20px;flex:none}
+.back{display:flex;align-items:center;gap:8px;background:#000;color:#fff;font-weight:700;font-size:14px;padding:10px max(5vw,18px);min-height:44px}
+.back span{opacity:.6;font-weight:500;margin-left:auto}
+.w{width:min(1120px,100%);margin:0 auto;padding:0 18px}
+.kk{font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--soft);font-weight:600}
+
+.hero{padding:14px 12px 0}
+.hero .fr{position:relative;border-radius:26px;overflow:hidden;min-height:min(78svh,640px);display:flex;align-items:flex-end}
+.hero .fr>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .fr::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(30,20,14,.78))}
+.hero .tx{position:relative;z-index:2;padding:26px 22px;color:#fbf6ef}
+.hero .kk{color:#f1dcc6}
+.hero h1{font-size:clamp(46px,13vw,104px);margin-top:8px}
+.hero h1 em{color:#f3c9a3}
+.hero p.sl{max-width:36ch;margin-top:10px;color:#efe4d6}
+.hero .lg{position:absolute;z-index:2;top:16px;left:16px;background:var(--bg);color:var(--ink);border-radius:99px;padding:7px 14px;font-family:var(--fh);font-size:18px;font-style:italic}
+.pills{display:flex;gap:8px;flex-wrap:wrap;padding:14px 6px 0}
+.pills span{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:13px;color:var(--soft);background:var(--surface)}
+.pills span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--sage)}
+
+.mood{margin-top:46px;text-align:center}
+.mood h2{font-size:clamp(32px,8.5vw,54px)}
+.mood .mp{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:20px}
+.mood button{display:flex;align-items:center;gap:12px;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:18px;padding:12px;transition:border-color .2s,transform .2s}
+.mood button i{width:42px;height:42px;border-radius:50%;flex:none;background:var(--g);box-shadow:inset 0 0 0 3px rgba(255,255,255,.55)}
+.mood button b{display:block;font-size:15px}.mood button small{display:block;font-size:12px;color:var(--soft);line-height:1.3}
+.mood button[aria-pressed=true]{border-color:var(--ink);transform:translateY(-2px)}
+.mood .st{margin-top:14px;font-size:14px;color:var(--soft);min-height:1.6em}
+.mood .st button{all:unset;cursor:pointer;text-decoration:underline;color:var(--brand);margin-left:6px}
+
+.sec{margin-top:54px}
+.sec>header{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.sec h2{font-size:clamp(30px,8vw,46px)}
+.sec>header p{color:var(--soft);font-size:13.5px;max-width:24ch;text-align:right}
+.list{display:grid;gap:16px;margin-top:20px}
+.vc{display:grid;grid-template-columns:118px 1fr;gap:14px;background:var(--surface);border-radius:20px;padding:12px;border:1px solid var(--line);transition:opacity .3s}
+.vc.off{display:none}
+.vc .ph{border-radius:14px;overflow:hidden;aspect-ratio:3/4;position:relative;align-self:start}
+.vc .ph img{width:100%;height:100%;object-fit:cover}
+.vc .tg{position:absolute;left:6px;top:6px;background:var(--bg);font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:99px}
+.vc h3{font-size:23px;line-height:1.05}
+.vc .cl{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}
+.vc .cl span{font-size:11px;padding:2px 8px;border-radius:99px;background:var(--tint);color:var(--ink)}
+.notes{margin-top:10px;display:grid;gap:3px;font-size:13px}
+.notes div{display:grid;grid-template-columns:64px 1fr;gap:8px;align-items:baseline}
+.notes b{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);font-weight:600}
+.meta{display:flex;gap:12px;align-items:center;margin-top:8px;font-size:12px;color:var(--soft);flex-wrap:wrap}
+.int{display:inline-flex;gap:3px;align-items:center}
+.int i{width:7px;height:7px;border-radius:50%;border:1px solid var(--brand)}.int i.f{background:var(--brand)}
+.vc .desc{font-size:13px;color:var(--soft);margin-top:8px;line-height:1.45}
+.sz{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.sz button{border:1px solid var(--line);background:none;border-radius:10px;padding:5px 10px;font-size:12.5px;line-height:1.25;text-align:left}
+.sz button small{display:block;color:var(--soft);font-size:11px}
+.sz button[aria-pressed=true]{border-color:var(--ink);background:var(--bg)}
+.vc .bt{display:flex;align-items:center;justify-content:space-between;gap:8px 10px;margin-top:12px;flex-wrap:wrap}
+.vc .pr{font-family:var(--fh);font-size:22px;line-height:1.1}.vc .pr s{display:block;font-family:var(--fb);font-size:12px;color:var(--soft)}
+.vc .k-add{border-radius:99px}
+
+.box{margin-top:60px;background:var(--dark);color:#f6eee4;border-radius:26px;padding:26px 18px;display:grid;gap:18px}
+.box h2{font-size:clamp(32px,8.5vw,50px)}.box h2 em{color:#f3c9a3}
+.box p{color:#d9cbbb;font-size:14.5px}
+.box .kk{color:#cdb79f}
+.slots{display:grid;gap:10px}
+.slot{display:grid;grid-template-columns:38px 1fr;gap:10px;align-items:center}
+.slot b{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;border:1px dashed #8d7a68;font-family:var(--fh);font-size:18px;color:#f3c9a3}
+.slot.ok b{border-style:solid;background:#f3c9a3;color:var(--dark)}
+.slot select{width:100%;background:#2e2520;border:1px solid #4a3d33;border-radius:12px;padding:12px;color:#f6eee4;font-size:15px}
+.box .ft{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid #4a3d33;padding-top:14px}
+.box .ft .pr{font-family:var(--fh);font-size:30px}
+.box .go{border:0;border-radius:99px;background:#f3c9a3;color:var(--dark);font-weight:700;padding:13px 20px}
+.box .go:disabled{opacity:.45;cursor:not-allowed}
+.box .boxph{border-radius:18px;overflow:hidden;aspect-ratio:4/3}.box .boxph img{width:100%;height:100%;object-fit:cover}
+
+.rit{margin-top:60px;display:grid;gap:20px}
+.rit .ph{border-radius:22px;overflow:hidden;aspect-ratio:4/3}.rit .ph img{width:100%;height:100%;object-fit:cover}
+.rit h2{font-size:clamp(30px,8vw,46px)}
+.rit ol{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:14px;counter-reset:r}
+.rit li{display:grid;grid-template-columns:44px 1fr;gap:12px;counter-increment:r}
+.rit li::before{content:counter(r);font-family:var(--fh);font-style:italic;font-size:34px;line-height:1;color:var(--brand)}
+.rit li b{display:block}.rit li span{color:var(--soft);font-size:14px}
+
+.about{margin-top:60px;text-align:center;padding:36px 8px;border-top:1px solid var(--line)}
+.about h2{font-size:clamp(30px,8vw,46px)}.about p{color:var(--soft);max-width:46ch;margin:12px auto 0}
+.facts{display:grid;gap:10px;margin-top:10px}
+.facts>*{display:flex;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;font-size:14.5px}
+.facts svg{color:var(--brand)}
+.facts small{display:block;color:var(--soft);font-size:12px}
+.foot{text-align:center;color:var(--soft);font-size:12.5px;padding:28px 0 120px}
+
+@media(min-width:900px){
+ .w{padding:0 40px}
+ .hero{padding:18px 18px 0}.hero .tx{padding:44px 48px}.hero .fr{min-height:600px}
+ .pills{justify-content:center}
+ .mood .mp{grid-template-columns:repeat(4,1fr);max-width:960px;margin:24px auto 0}
+ .list{grid-template-columns:1fr 1fr;gap:20px}
+ .vc{grid-template-columns:170px 1fr;padding:14px}
+ .box{grid-template-columns:1fr 1fr;padding:44px;gap:36px;align-items:center}
+ .box .boxph{grid-row:span 3;aspect-ratio:auto;height:100%}
+ .rit{grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+ .facts{grid-template-columns:repeat(3,1fr)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main id="m"></main>
+<script>
+/* ===========================================================
+   DADOS DA LOJA — é só editar aqui (o editor também mexe aqui)
+   =========================================================== */
+const LOJA = {
+ "slug": "casa-aroma",
+ "nome": "Casa Aroma",
+ "sigla": "CA",
+ "kicker": "Ateliê de velas · cera vegetal",
+ "titulo": "Feito *devagar*",
+ "slogan": "Velas de cera de coco e soja derramadas à mão em pequenos lotes, com pavio de algodão e óleos essenciais.",
+ "capa": "fotos/e002e51e60a8.jpg",
+ "selos": [
+  "Cera vegetal",
+  "Pavio de algodão",
+  "Envio para todo o Brasil"
+ ],
+ "climas": [
+  {
+   "t": "Relaxar",
+   "d": "Para desacelerar à noite",
+   "g": "radial-gradient(circle at 30% 30%,#e7dcf3,#a98cc9)"
+  },
+  {
+   "t": "Aconchego",
+   "d": "Casa quentinha, dia de chuva",
+   "g": "radial-gradient(circle at 30% 30%,#f7dcbc,#b8743f)"
+  },
+  {
+   "t": "Frescor",
+   "d": "Banheiro, cozinha, manhãs",
+   "g": "radial-gradient(circle at 30% 30%,#e2f0dc,#7fa877)"
+  },
+  {
+   "t": "Energia",
+   "d": "Para trabalhar e receber",
+   "g": "radial-gradient(circle at 30% 30%,#fff1c4,#e8a23a)"
+  }
+ ],
+ "horarioTexto": "Segunda a sexta, 9h às 18h",
+ "instagram": "@casaaroma",
+ "whatsapp": "5511999999999",
+ "entrega": {
+  "taxa": 18,
+  "gratisAcima": 250,
+  "retiradaTexto": "no ateliê"
+ },
+ "endereco": "Rua Harmonia, 51",
+ "pagamentos": [
+  "Pix",
+  "Cartão"
+ ],
+ "dicaObs": "Ex.: é presente, escrever um cartão para a Ana",
+ "botaoEnviar": "Enviar pedido no WhatsApp",
+ "rodape": "velas feitas à mão",
+ "caixa": {
+  "titulo": "Monte sua *caixa*",
+  "nome": "Caixa com 3 mini velas",
+  "texto": "Escolha 3 mini velas de 80 g. Vai numa caixa de papel kraft com fita e cartão escrito à mão.",
+  "qtd": 3,
+  "preco": 99,
+  "img": "fotos/34fc9fce040e.jpg",
+  "aromas": [
+   "Lavanda & baunilha",
+   "Flor de laranjeira",
+   "Madeira & âmbar",
+   "Figo & cedro",
+   "Algodão limpo",
+   "Capim-limão",
+   "Canela & cravo"
+  ]
+ },
+ "ritual": {
+  "titulo": "A primeira queima *importa*",
+  "img": "fotos/64f4f5970f04.jpg",
+  "passos": [
+   [
+    "Deixe derreter até a borda",
+    "Na primeira vez, acenda por 2 a 3 horas. Assim a vela não afunda no meio."
+   ],
+   [
+    "Apare o pavio",
+    "Antes de cada uso, corte o pavio em 5 mm. A chama fica bonita e não faz fumaça."
+   ],
+   [
+    "Apague sem soprar",
+    "Use a tampa ou um abafador. O cheiro de fumaça não se mistura ao aroma."
+   ]
+  ]
+ },
+ "sobre": {
+  "titulo": "Feito em pequenos lotes",
+  "texto": "Cada vela é derramada à mão no nosso ateliê e descansa duas semanas antes de sair, para o aroma ficar mais forte."
+ },
+ "categorias": [
+  {
+   "nome": "Velas",
+   "sub": "Pote de vidro reaproveitável",
+   "itens": [
+    {
+     "nome": "Lavanda & baunilha",
+     "preco": 79,
+     "img": "fotos/09c72dd57e03.jpg",
+     "tag": "Mais vendida",
+     "clima": [
+      0,
+      1
+     ],
+     "notas": [
+      "Bergamota",
+      "Lavanda francesa",
+      "Baunilha e almíscar"
+     ],
+     "intens": 3,
+     "dura": "40 h de queima",
+     "vars": [
+      {
+       "k": "180 g",
+       "info": "40 h",
+       "preco": 79
+      },
+      {
+       "k": "350 g",
+       "info": "75 h",
+       "preco": 129
+      }
+     ]
+    },
+    {
+     "nome": "Flor de laranjeira",
+     "preco": 79,
+     "img": "fotos/90f23b5a655b.jpg",
+     "clima": [
+      2,
+      3
+     ],
+     "notas": [
+      "Laranja doce",
+      "Flor de laranjeira",
+      "Cedro claro"
+     ],
+     "intens": 3,
+     "dura": "40 h de queima",
+     "vars": [
+      {
+       "k": "180 g",
+       "info": "40 h",
+       "preco": 79
+      },
+      {
+       "k": "350 g",
+       "info": "75 h",
+       "preco": 129
+      }
+     ]
+    },
+    {
+     "nome": "Madeira & âmbar",
+     "preco": 89,
+     "img": "fotos/51ecf8142085.jpg",
+     "clima": [
+      1
+     ],
+     "notas": [
+      "Pimenta rosa",
+      "Âmbar",
+      "Sândalo e couro"
+     ],
+     "intens": 5,
+     "dura": "45 h de queima",
+     "vars": [
+      {
+       "k": "220 g",
+       "info": "45 h",
+       "preco": 89
+      },
+      {
+       "k": "400 g",
+       "info": "85 h",
+       "preco": 139
+      }
+     ]
+    },
+    {
+     "nome": "Figo & cedro",
+     "preco": 89,
+     "img": "fotos/c89f5d4ad11a.jpg",
+     "tag": "Novo",
+     "clima": [
+      1,
+      0
+     ],
+     "notas": [
+      "Folha de figo",
+      "Figo maduro",
+      "Cedro do Atlas"
+     ],
+     "intens": 4,
+     "dura": "45 h de queima"
+    },
+    {
+     "nome": "Algodão limpo",
+     "preco": 79,
+     "img": "fotos/202c583168c3.jpg",
+     "clima": [
+      2,
+      0
+     ],
+     "notas": [
+      "Aldeídos",
+      "Lírio",
+      "Almíscar branco"
+     ],
+     "intens": 2,
+     "dura": "40 h de queima"
+    },
+    {
+     "nome": "Capim-limão",
+     "preco": 79,
+     "desc": "Pote de cerâmica feito por uma ceramista da cidade.",
+     "img": "fotos/0fae6fcb0828.jpg",
+     "clima": [
+      3,
+      2
+     ],
+     "notas": [
+      "Capim-limão",
+      "Gengibre",
+      "Vetiver"
+     ],
+     "intens": 4,
+     "dura": "pavio de madeira, 35 h"
+    }
+   ]
+  },
+  {
+   "nome": "Difusores",
+   "sub": "Varetas de fibra, duram cerca de 60 dias",
+   "itens": [
+    {
+     "nome": "Difusor lavanda",
+     "preco": 99,
+     "img": "fotos/417526354f58.jpg",
+     "clima": [
+      0
+     ],
+     "notas": [
+      "Bergamota",
+      "Lavanda",
+      "Baunilha"
+     ],
+     "intens": 3,
+     "dura": "250 ml · 60 dias"
+    },
+    {
+     "nome": "Difusor capim-limão",
+     "preco": 99,
+     "img": "fotos/a9ab9bfe3f77.jpg",
+     "clima": [
+      2,
+      3
+     ],
+     "notas": [
+      "Capim-limão",
+      "Gengibre",
+      "Vetiver"
+     ],
+     "intens": 3,
+     "dura": "250 ml · 60 dias"
+    },
+    {
+     "nome": "Difusor madeira & âmbar",
+     "preco": 109,
+     "img": "fotos/c85b87fb9c58.jpg",
+     "clima": [
+      1
+     ],
+     "notas": [
+      "Pimenta rosa",
+      "Âmbar",
+      "Sândalo"
+     ],
+     "intens": 4,
+     "dura": "250 ml · 60 dias"
+    },
+    {
+     "nome": "Refil para difusor",
+     "preco": 59,
+     "desc": "Troque só o líquido e reaproveite o frasco e as varetas.",
+     "img": "fotos/1779e048d1ab.jpg",
+     "clima": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "dura": "250 ml",
+     "vars": [
+      {
+       "k": "Lavanda"
+      },
+      {
+       "k": "Capim-limão"
+      },
+      {
+       "k": "Madeira & âmbar"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "nome": "Presentes",
+   "sub": "Embalados com fita e cartão",
+   "itens": [
+    {
+     "nome": "Kit Relaxa",
+     "preco": 169,
+     "desc": "Vela lavanda 180 g, difusor lavanda e sachê perfumado.",
+     "img": "fotos/2f49cc9c50ac.jpg",
+     "tag": "Presente",
+     "de": 189,
+     "clima": [
+      0
+     ]
+    },
+    {
+     "nome": "Vela com recado",
+     "preco": 89,
+     "desc": "Vela 180 g com laço e uma frase escrita à mão no pote. Diga a frase na observação.",
+     "img": "fotos/24f251102297.jpg",
+     "clima": [
+      0,
+      1
+     ]
+    },
+    {
+     "nome": "Vela de viagem",
+     "preco": 45,
+     "desc": "Lata de 100 g com tampa, cabe na mala. 25 h de queima.",
+     "img": "fotos/354b742a6f8d.jpg",
+     "clima": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "vars": [
+      {
+       "k": "Lavanda"
+      },
+      {
+       "k": "Laranjeira"
+      },
+      {
+       "k": "Âmbar"
+      }
+     ]
+    },
+    {
+     "nome": "Trio de velas pilar",
+     "preco": 69,
+     "desc": "Três velas sem perfume, de 7, 10 e 15 cm. Para mesa posta e jantar.",
+     "img": "fotos/049a5a4aaf94.jpg",
+     "clima": [
+      1
+     ],
+     "dura": "até 60 h cada"
+    }
+   ]
+  }
+ ]
+};
+{
+/* ===== CARRINHO COMPARTILHADO (catálogos v2) =====
+   Cada layout desenha os produtos do seu jeito e usa:
+   - data-inc="CHAVE" / data-dec="CHAVE" em botões (CHAVE = id do produto, ou "id|variação")
+   - <span data-c="CHAVE"></span> onde deve aparecer o botão Adicionar / − 1 +
+   - C.custom(nome, preco, desc) para itens montados (açaí, meio a meio...)
+   - C.open() para abrir a sacola; C.on(fn) para saber quando algo mudou
+   A sacola, a barra de baixo e a mensagem do WhatsApp ficam todas aqui. */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const brl=v=>Number(v).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rich=s=>esc(s).replace(/\*(.+?)\*/g,'<em>$1</em>');
+const waLink=t=>'https://wa.me/'+String(LOJA.whatsapp).replace(/\D/g,'')+(t?'?text='+encodeURIComponent(t):'');
+const go=u=>{let w=null;try{w=window.open(u,'_blank','noopener')}catch(e){}if(!w)location.href=u};
+const img=(src,alt,eager)=>src?`<img src="${esc(src)}" alt="${esc(alt||'')}"${eager?' fetchpriority="high"':' loading="lazy"'} decoding="async">`:'';
+const SV=(p,f)=>`<svg viewBox="0 0 24 24" fill="${f?'currentColor':'none'}" stroke="${f?'none':'currentColor'}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const IC={
+ wa:SV('<path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .1-1.7-.1a15 15 0 0 1-6.2-5.4c-.6-.9-1-2-1-3 0-1 .6-1.6.9-1.9.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.6 1 1.3 1.8 2.2 2.4.6.4 1.1.6 1.4.7.2.1.4 0 .5-.1l.8-.9c.2-.3.4-.2.6-.1l1.8.8c.3.1.5.2.5.4.1.1.1.6-.1 1.2Z"/>',1),
+ plus:SV('<path d="M12 5v14M5 12h14"/>'),minus:SV('<path d="M5 12h14"/>'),
+ bag:SV('<path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>'),
+ x:SV('<path d="M6 6l12 12M18 6 6 18"/>'),pin:SV('<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/>'),
+ clock:SV('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),insta:SV('<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5v.01"/>'),
+ search:SV('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>'),truck:SV('<path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>'),
+ arrow:SV('<path d="M5 12h14M13 6l6 6-6 6"/>'),heart:SV('<path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20Z"/>'),
+ check:SV('<path d="m5 12.5 4.5 4.5L19 7.5"/>')
+};
+const all=[];(LOJA.categorias||[]).forEach((c,ci)=>c.itens.forEach((it,ii)=>{it.id=it.id||(ci+'-'+ii);it.cat=ci;all.push(it)}));
+const byId=Object.fromEntries(all.map(i=>[i.id,i]));
+const fmtQ=(q,step,unid)=>step&&step<1?String(q).replace('.',',')+' '+(unid||'kg'):String(q);
+/* aberto agora? */
+function status(){const h=LOJA.horario;if(!h)return null;const d=new Date(),dia=d.getDay(),m=d.getHours()*60+d.getMinutes();
+ const t=s=>{const[a,b]=s.split(':');return +a*60+ +b};
+ const open=h.dias.includes(dia)&&(t(h.fecha)>t(h.abre)?(m>=t(h.abre)&&m<t(h.fecha)):(m>=t(h.abre)||m<t(h.fecha)));
+ return{open,txt:open?'Aberto agora · até '+h.fecha:'Fechado agora · abre '+h.abre}}
+const mapa=()=>'https://maps.google.com/?q='+encodeURIComponent(LOJA.endereco||'');
+
+const C=(()=>{
+ const KEY='carrinho2-'+LOJA.slug;
+ let lines={};try{lines=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+ Object.keys(lines).forEach(k=>{const l=lines[k];if(!l||typeof l.preco!=='number'||!l.nome||!(l.q>0))delete lines[k]});
+ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(lines))}catch(e){}};
+ const fns=[];
+ const lineFor=key=>{const[id,v]=key.split('|');const it=byId[id];if(!it)return null;let nome=it.nome,preco=it.preco;
+  if(v){const vv=(it.vars||[]).map(x=>typeof x==='string'?{k:x}:x).find(x=>x.k===v);nome+=' · '+v;if(vv&&vv.preco)preco=vv.preco}
+  return{nome,preco,unid:it.unid,step:it.step||1}};
+ const q=key=>lines[key]?.q||0;
+ function add(key,d,line){const cur=lines[key];const base=cur||line||lineFor(key);if(!base)return;const step=base.step||1;
+  const n=Math.round(((cur?cur.q:0)+d*step)*1000)/1000;if(n<=0)delete lines[key];else lines[key]={...base,q:n};save();
+  $$(`[data-c="${CSS.escape(key)}"]`).forEach(el=>el.innerHTML=ctl(key,el.dataset.lbl));renderBar();if(isOpen())renderCart();fns.forEach(f=>f(key,d));
+  if(d>0){const b=$('#kbar');if(b){b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}}}
+ const count=()=>Object.values(lines).reduce((a,l)=>a+((l.step||1)<1?1:l.q),0);
+ const sub=()=>Object.values(lines).reduce((a,l)=>a+l.preco*l.q,0);
+ function ctl(key,lbl){const n=q(key),l=lines[key]||lineFor(key)||{};
+  return n?`<span class="k-step"><button type="button" data-dec="${esc(key)}" aria-label="Tirar">${IC.minus}</button><span aria-live="polite">${fmtQ(n,l.step,l.unid)}</span><button type="button" data-inc="${esc(key)}" aria-label="Pôr mais">${IC.plus}</button></span>`
+   :`<button type="button" class="k-add" data-inc="${esc(key)}">${IC.plus}<span>${esc(lbl||'Adicionar')}</span></button>`}
+ const custom=(nome,preco,desc)=>add('x'+Date.now().toString(36),1,{nome,preco,desc,step:1});
+
+ /* sacola */
+ const E=LOJA.entrega||{};const X=LOJA.extras||[];
+ const form={modo:E.taxa!=null?'entrega':'retirada',pag:(LOJA.pagamentos||['Pix'])[0],nome:'',end:'',troco:'',obs:'',data:''};
+ try{Object.assign(form,JSON.parse(localStorage.getItem(KEY+'-dados'))||{})}catch(e){}
+ const saveForm=()=>{try{localStorage.setItem(KEY+'-dados',JSON.stringify({nome:form.nome,end:form.end}))}catch(e){}};
+ const frete=()=>form.modo==='entrega'?((E.gratisAcima&&sub()>=E.gratisAcima)?0:(E.taxa||0)):0;
+ const minDate=()=>{const d=new Date();d.setDate(d.getDate()+((LOJA.pedirData||{}).minDias||0));return d.toISOString().slice(0,10)};
+ document.body.insertAdjacentHTML('beforeend',`
+  <button class="k-bar" id="kbar" type="button"></button>
+  <div class="k-scrim" id="kscrim"></div>
+  <aside class="k-cart" id="kcart" role="dialog" aria-modal="true" aria-labelledby="ktitle" aria-hidden="true">
+   <header><h2 id="ktitle">Sua sacola</h2><button type="button" id="kclose" aria-label="Fechar">${IC.x}</button></header>
+   <div class="k-body" id="kbody"></div>
+   <footer><button type="button" class="k-send" id="ksend">${IC.wa}<span>${esc(LOJA.botaoEnviar||'Enviar pedido no WhatsApp')}</span></button></footer>
+  </aside>`);
+ const isOpen=()=>$('#kcart').classList.contains('on');
+ function renderCart(){const n=count(),s=sub();$('#ktitle').textContent=n?`Sua sacola (${n})`:'Sua sacola';
+  if(!n){$('#kbody').innerHTML=`<div class="k-none">${IC.bag}<p><b>Sua sacola está vazia</b></p><p>Toque em <b>Adicionar</b> nos produtos para montar o pedido.</p></div>`;$('#ksend').disabled=true;return}
+  const pags=LOJA.pagamentos||['Pix','Cartão','Dinheiro'];
+  const modos=[];if(E.taxa!=null)modos.push(['entrega','Entrega',E.taxa?brl(E.taxa):'Grátis']);if(E.retirada!==false)modos.push(['retirada','Retirar',E.retiradaTexto||'na loja']);
+  if(!modos.find(m=>m[0]===form.modo))form.modo=modos[0][0];
+  const min=LOJA.pedidoMinimo||0,pd=LOJA.pedirData;
+  $('#kbody').innerHTML=`
+   <div class="k-lines">${Object.entries(lines).map(([k,l])=>`<div class="k-line"><div><b>${esc(l.nome)}</b>${l.desc?`<small>${esc(l.desc)}</small>`:''}<span>${fmtQ(l.q,l.step,l.unid)} × ${brl(l.preco)}${l.unid&&(l.step||1)>=1?'/'+esc(l.unid):''} = <b>${brl(l.q*l.preco)}</b></span></div>${ctl(k)}</div>`).join('')}</div>
+   ${modos.length>1?`<fieldset><legend>Como você quer receber?</legend><div class="k-seg">${modos.map(m=>`<label><input type="radio" name="kmodo" value="${m[0]}" ${form.modo===m[0]?'checked':''}><span>${m[1]}<small>${m[2]}</small></span></label>`).join('')}</div>${E.gratisAcima&&form.modo==='entrega'?`<p class="k-tip">Entrega grátis acima de ${brl(E.gratisAcima)}${s<E.gratisAcima?` · faltam ${brl(E.gratisAcima-s)}`:' ✓'}</p>`:''}</fieldset>`:''}
+   ${pd?`<fieldset><legend>${esc(pd.label||'Para quando?')}</legend><input type="date" id="kdata" min="${minDate()}" value="${esc(form.data)}">${pd.nota?`<p class="k-tip">${esc(pd.nota)}</p>`:''}</fieldset>`:''}
+   <fieldset><legend>Seus dados</legend><input id="knome" autocomplete="name" placeholder="Seu nome" value="${esc(form.nome)}">
+    ${form.modo==='entrega'?`<textarea id="kend" autocomplete="street-address" placeholder="Endereço completo (rua, número, bairro, referência)">${esc(form.end)}</textarea>`:''}</fieldset>
+   ${X.map(x=>`<fieldset><legend>${esc(x.label)}</legend><textarea data-x="${esc(x.id)}" placeholder="${esc(x.ph||'')}">${esc(form['x_'+x.id]||'')}</textarea></fieldset>`).join('')}
+   <fieldset><legend>Pagamento</legend><div class="k-seg">${pags.map(p=>`<label><input type="radio" name="kpag" value="${esc(p)}" ${form.pag===p?'checked':''}><span>${esc(p)}</span></label>`).join('')}</div>
+    ${/dinheiro/i.test(form.pag)?`<input id="ktroco" inputmode="decimal" placeholder="Troco para quanto? (opcional)" value="${esc(form.troco)}">`:''}</fieldset>
+   <fieldset><legend>Observação</legend><textarea id="kobs" placeholder="${esc(LOJA.dicaObs||'Alguma observação sobre o pedido?')}">${esc(form.obs)}</textarea></fieldset>
+   <div class="k-sum"><div><span>Subtotal</span><span>${brl(s)}</span></div>${form.modo==='entrega'?`<div><span>Entrega</span><span>${frete()?brl(frete()):'Grátis'}</span></div>`:''}<div class="k-tot"><span>Total</span><span>${brl(s+frete())}</span></div></div>
+   ${min&&s<min?`<p class="k-err">Pedido mínimo de ${brl(min)}. Faltam ${brl(min-s)}.</p>`:''}<p class="k-err" id="kerr" hidden></p>`;
+  $('#ksend').disabled=!!(min&&s<min)}
+ function renderBar(){const n=count(),b=$('#kbar');if(LOJA.semBarra&&!n){b.hidden=true;return}b.hidden=false;
+  if(n){b.className='k-bar has';b.innerHTML=`<span class="k-n">${n}</span><span class="k-l">Ver sacola</span><span class="k-t">${brl(sub())}</span>`;b.setAttribute('aria-label','Ver sacola, '+n+' itens, '+brl(sub()))}
+  else{b.className='k-bar';b.innerHTML=IC.wa+'<span>'+esc(LOJA.botaoContato||'Chamar no WhatsApp')+'</span>';b.removeAttribute('aria-label')}}
+ let lf;
+ const open=()=>{lf=document.activeElement;renderCart();$('#kcart').classList.add('on');$('#kcart').setAttribute('aria-hidden','false');$('#kscrim').classList.add('on');document.body.style.overflow='hidden';$('#kclose').focus()};
+ const close=()=>{$('#kcart').classList.remove('on');$('#kcart').setAttribute('aria-hidden','true');$('#kscrim').classList.remove('on');document.body.style.overflow='';lf?.focus?.()};
+ $('#kbar').onclick=()=>{if(count())open();else go(waLink('Olá! Vim pelo site da '+LOJA.nome+'.'))};
+ $('#kclose').onclick=close;$('#kscrim').onclick=close;addEventListener('keydown',e=>{if(e.key==='Escape'&&isOpen())close()});
+ document.addEventListener('click',e=>{const i=e.target.closest('[data-inc]'),d=e.target.closest('[data-dec]');if(i)add(i.dataset.inc,1);if(d)add(d.dataset.dec,-1);const o=e.target.closest('[data-open-cart]');if(o)open()});
+ $('#kbody').addEventListener('change',e=>{if(e.target.name==='kmodo'){form.modo=e.target.value;renderCart()}if(e.target.name==='kpag'){form.pag=e.target.value;renderCart()}});
+ $('#kbody').addEventListener('input',e=>{const m={knome:'nome',kend:'end',ktroco:'troco',kobs:'obs',kdata:'data'}[e.target.id];if(m){form[m]=e.target.value;saveForm()}if(e.target.dataset.x)form['x_'+e.target.dataset.x]=e.target.value});
+ $('#ksend').onclick=()=>{const er=$('#kerr');const bad=t=>{er.textContent=t;er.hidden=false;er.scrollIntoView({block:'center',behavior:'smooth'})};
+  if(!form.nome.trim())return bad('Escreva o seu nome para enviar o pedido.');
+  if(form.modo==='entrega'&&!form.end.trim())return bad('Escreva o endereço de entrega.');
+  if(LOJA.pedirData&&!form.data)return bad('Escolha a data.');
+  const L=[`*Novo pedido · ${LOJA.nome}*`,''];
+  Object.values(lines).forEach(l=>{L.push(`${fmtQ(l.q,l.step,l.unid)}${(l.step||1)<1?'':'x'} ${l.nome} · ${brl(l.q*l.preco)}`);if(l.desc)L.push(`   ${l.desc}`)});
+  L.push('',`Subtotal: ${brl(sub())}`);if(form.modo==='entrega')L.push(`Entrega: ${frete()?brl(frete()):'Grátis'}`);L.push(`*Total: ${brl(sub()+frete())}*`,'');
+  L.push(`*Nome:* ${form.nome.trim()}`);L.push(form.modo==='entrega'?`*Entregar em:* ${form.end.trim()}`:`*Vou retirar na loja*`);
+  if(LOJA.pedirData&&form.data)L.push(`*${(LOJA.pedirData.label||'Data').replace(/\?$/,'')}:* ${form.data.split('-').reverse().join('/')}`);
+  X.forEach(x=>{const v=(form['x_'+x.id]||'').trim();if(v)L.push(`*${x.label}:* ${v}`)});
+  L.push(`*Pagamento:* ${form.pag}${/dinheiro/i.test(form.pag)&&form.troco.trim()?` (troco para ${form.troco.trim()})`:''}`);
+  if(form.obs.trim())L.push(`*Obs.:* ${form.obs.trim()}`);
+  go(waLink(L.join('\n')))};
+ const start=()=>{$$('[data-c]').forEach(el=>el.innerHTML=ctl(el.dataset.c,el.dataset.lbl));renderBar()};
+ return{add,q,ctl,custom,count,sub,open,close,start,on:f=>fns.push(f)}
+})();
+/* estilo da sacola (usa as cores de cada loja) */
+document.head.insertAdjacentHTML('beforeend',`<style>
+.k-add{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 14px;border-radius:var(--kr,999px);border:0;background:var(--brand);color:var(--onbrand);font:700 14px/1 var(--fb);cursor:pointer;white-space:nowrap}
+.k-add svg{width:17px;height:17px}
+.k-step{display:inline-flex;align-items:center;gap:2px;border-radius:var(--kr,999px);background:var(--brand);color:var(--onbrand);padding:3px;font:800 15px/1 var(--fb)}
+.k-step button{width:34px;height:34px;border-radius:var(--kr,999px);border:0;background:rgba(255,255,255,.18);color:inherit;display:grid;place-items:center;cursor:pointer}
+.k-step button svg{width:16px;height:16px}.k-step span{min-width:30px;text-align:center;white-space:nowrap;padding:0 4px}
+.k-bar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;min-height:58px;border:0;border-radius:var(--kbr,16px);display:flex;align-items:center;justify-content:center;gap:10px;padding:0 18px;background:var(--wa,#16a34a);color:#fff;font:800 16px/1 var(--fb);box-shadow:0 18px 40px -14px rgba(0,0,0,.5);cursor:pointer}
+.k-bar svg{width:22px;height:22px}
+.k-bar.has{background:var(--kbar,var(--brand));color:var(--konbar,var(--onbrand));justify-content:space-between}
+.k-bar .k-n{min-width:30px;height:30px;border-radius:99px;background:rgba(255,255,255,.22);display:grid;place-items:center;font-size:14px}
+.k-bar .k-l{flex:1;text-align:left}.k-bar.pop{animation:kpop .35s}
+@keyframes kpop{40%{transform:scale(1.04)}}
+.k-scrim{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:60;opacity:0;pointer-events:none;transition:opacity .25s}.k-scrim.on{opacity:1;pointer-events:auto}
+.k-cart{position:fixed;left:0;right:0;bottom:0;max-height:92svh;z-index:61;background:var(--kbg,var(--bg));color:var(--ink);border-radius:22px 22px 0 0;display:flex;flex-direction:column;transform:translateY(105%);visibility:hidden;transition:transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s .3s;font-family:var(--fb)}
+.k-cart.on{transform:none;visibility:visible;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.k-cart header{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--line)}
+.k-cart h2{margin:0;font:800 19px/1.2 var(--fb)}
+.k-cart header button{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);display:grid;place-items:center;cursor:pointer}.k-cart header svg{width:20px;height:20px}
+.k-body{overflow-y:auto;padding:6px 18px 16px;flex:1}
+.k-none{text-align:center;padding:40px 10px;color:var(--soft)}.k-none svg{width:46px;height:46px;opacity:.5}.k-none p{margin:6px 0}
+.k-line{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}
+.k-line b{font-weight:800}.k-line small{display:block;color:var(--soft);font-size:12.5px;line-height:1.35}.k-line>div>span{display:block;color:var(--soft);font-size:13.5px;margin-top:2px}.k-line>div>span b{color:var(--ink)}.k-line .k-step{flex:none}
+.k-cart fieldset{border:0;margin:16px 0 0;padding:0;display:grid;gap:8px}
+.k-cart legend{font-weight:800;font-size:14.5px;margin-bottom:8px;padding:0}
+.k-cart input:not([type=radio]),.k-cart textarea{width:100%;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:12px 14px;font:16px/1.4 var(--fb)}
+.k-cart textarea{min-height:64px;resize:vertical}
+.k-seg{display:flex;flex-wrap:wrap;gap:8px}.k-seg label{flex:1 1 30%;position:relative}
+.k-seg input{position:absolute;opacity:0;inset:0}
+.k-seg span{display:grid;place-items:center;text-align:center;min-height:50px;padding:6px 10px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);font-weight:700;font-size:14.5px;line-height:1.2;cursor:pointer}
+.k-seg small{display:block;font-weight:500;font-size:12px;color:var(--soft)}
+.k-seg input:checked+span{border-color:var(--brand);box-shadow:inset 0 0 0 1px var(--brand)}
+.k-seg input:focus-visible+span{outline:3px solid var(--brand);outline-offset:2px}
+.k-tip{margin:0;font-size:13px;color:var(--soft)}
+.k-sum{margin-top:18px;padding-top:12px;border-top:1px dashed var(--line);display:grid;gap:4px;font-size:15px}
+.k-sum div{display:flex;justify-content:space-between}.k-tot{font-weight:800;font-size:18px;margin-top:4px}
+.k-err{color:#c81e1e;font-weight:700;font-size:14px;margin:10px 0 0}
+.k-cart footer{padding:12px 18px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.k-send{width:100%;min-height:56px;border:0;border-radius:14px;background:var(--wa,#16a34a);color:#fff;font:800 16px/1 var(--fb);display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer}
+.k-send svg{width:22px;height:22px}.k-send:disabled{opacity:.45;cursor:not-allowed}
+@media(min-width:900px){.k-bar{left:auto;right:24px;bottom:24px;width:340px}
+ .k-cart{left:auto;top:0;width:440px;max-height:none;border-radius:0;transform:translateX(105%)}.k-cart.on{transform:none}}
+@media (prefers-reduced-motion:reduce){.k-cart,.k-scrim{transition:none}.k-bar.pop{animation:none}}
+</style>`);
+
+const E=LOJA.entrega||{},CL=LOJA.climas||[],CX=LOJA.caixa;
+const em=t=>esc(t||'').replace(/\*(.+?)\*/g,'<em>$1</em>');
+let mood=-1;const pick={};
+const vs=it=>(it.vars||[]).map(x=>typeof x==='string'?{k:x}:x);
+const key=it=>{const v=vs(it);return v.length?it.id+'|'+(pick[it.id]||v[0].k):it.id};
+const price=it=>{const v=vs(it);const s=v.find(x=>x.k===(pick[it.id]||v[0]?.k));return s?.preco||it.preco};
+const dots=n=>`<span class="int" title="Intensidade ${n} de 5">${[1,2,3,4,5].map(i=>`<i class="${i<=n?'f':''}"></i>`).join('')}</span>`;
+const card=it=>{const v=vs(it);return`<article class="vc" data-id="${it.id}" data-cl="${(it.clima||[]).join(',')}">
+ <div class="ph">${img(it.img,it.nome)}${it.tag?`<span class="tg">${esc(it.tag)}</span>`:''}</div>
+ <div><h3>${esc(it.nome)}</h3>
+ ${it.clima?`<div class="cl">${it.clima.map(c=>`<span>${esc(CL[c]?.t||'')}</span>`).join('')}</div>`:''}
+ ${it.notas?`<div class="notes"><div><b>Saída</b><span>${esc(it.notas[0])}</span></div><div><b>Coração</b><span>${esc(it.notas[1])}</span></div><div><b>Fundo</b><span>${esc(it.notas[2])}</span></div></div>`:''}
+ ${it.desc?`<p class="desc">${esc(it.desc)}</p>`:''}
+ ${(it.intens||it.dura)?`<div class="meta">${it.intens?`<span>Intensidade ${dots(it.intens)}</span>`:''}${it.dura?`<span>${esc(it.dura)}</span>`:''}</div>`:''}
+ ${v.length?`<div class="sz" role="group" aria-label="Tamanho">${v.map((x,i)=>`<button type="button" data-sz="${esc(x.k)}" data-id="${it.id}" aria-pressed="${!i}">${esc(x.k)}${x.info?`<small>${esc(x.info)}</small>`:''}</button>`).join('')}</div>`:''}
+ <div class="bt"><span class="pr" data-pr="${it.id}">${it.de?`<s>${brl(it.de)}</s>`:''}${brl(price(it))}</span><span class="ctl" data-it="${it.id}"></span></div></div></article>`};
+$('#m').innerHTML=`
+ <header class="hero"><div class="fr">${img(LOJA.capa,LOJA.nome,1)}<span class="lg">${esc(LOJA.nome)}</span>
+  <div class="tx"><p class="kk">${esc(LOJA.kicker||'')}</p><h1>${em(LOJA.titulo||LOJA.nome)}</h1><p class="sl">${esc(LOJA.slogan)}</p></div></div>
+  ${LOJA.selos?`<div class="pills">${LOJA.selos.map(s=>`<span>${esc(s)}</span>`).join('')}</div>`:''}</header>
+ <div class="w">
+ ${CL.length?`<section class="mood"><p class="kk">Escolha pelo clima</p><h2>Como você quer que a casa <em>fique?</em></h2>
+  <div class="mp" role="group" aria-label="Clima">${CL.map((c,i)=>`<button type="button" data-mood="${i}" aria-pressed="false" style="--g:${esc(c.g)}"><i></i><span><b>${esc(c.t)}</b><small>${esc(c.d)}</small></span></button>`).join('')}</div>
+  <p class="st" id="st" aria-live="polite"></p></section>`:''}
+ ${LOJA.categorias.map((c,ci)=>`<section class="sec" id="c${ci}"><header><h2>${esc(c.nome)}</h2>${c.sub?`<p>${esc(c.sub)}</p>`:''}</header><div class="list">${c.itens.map(card).join('')}</div></section>`).join('')}
+ ${CX?`<section class="box" id="caixa">${CX.img?`<div class="boxph">${img(CX.img,'')}</div>`:''}<div><p class="kk">Para presentear</p><h2>${em(CX.titulo)}</h2><p style="margin-top:10px">${esc(CX.texto)}</p></div>
+  <div class="slots">${Array.from({length:CX.qtd},(_,i)=>`<label class="slot" data-s="${i}"><b>${i+1}</b><select aria-label="Fragrância ${i+1}"><option value="">Escolha a fragrância</option>${CX.aromas.map(a=>`<option>${esc(a)}</option>`).join('')}</select></label>`).join('')}</div>
+  <div class="ft"><span class="pr">${brl(CX.preco)}</span><button type="button" class="go" disabled>Faltam ${CX.qtd} fragrâncias</button></div></section>`:''}
+ ${LOJA.ritual?`<section class="rit"><div class="ph">${img(LOJA.ritual.img,'')}</div><div><p class="kk">Cuidados</p><h2>${em(LOJA.ritual.titulo)}</h2><ol>${LOJA.ritual.passos.map(p=>`<li><p><b>${esc(p[0])}</b><span>${esc(p[1])}</span></p></li>`).join('')}</ol></div></section>`:''}
+ <section class="about"><p class="kk">Sobre</p><h2>${esc(LOJA.sobre?.titulo||'')}</h2><p>${esc(LOJA.sobre?.texto||'')}</p></section>
+ <div class="facts">
+  ${E.taxa!=null?`<div>${IC.truck}<p>Envio ${brl(E.taxa)}${E.gratisAcima?`<small>grátis acima de ${brl(E.gratisAcima)}</small>`:''}</p></div>`:''}
+  ${LOJA.endereco?`<a href="${mapa()}" target="_blank" rel="noopener">${IC.pin}<p>${esc(LOJA.endereco)}${E.retiradaTexto?`<small>retirada ${esc(E.retiradaTexto)}</small>`:''}</p></a>`:''}
+  ${LOJA.instagram?`<a href="https://instagram.com/${esc(LOJA.instagram.replace('@',''))}" target="_blank" rel="noopener">${IC.insta}<p>${esc(LOJA.instagram)}<small>${esc(LOJA.horarioTexto||'')}</small></p></a>`:''}
+ </div>
+ <p class="foot">${esc(LOJA.nome)} · ${esc(LOJA.rodape||'feito à mão')}</p>
+ </div>`;
+const draw=()=>$$('.ctl').forEach(el=>{const it=byId[el.dataset.it];el.innerHTML=C.ctl(key(it),'Adicionar')});
+C.on(draw);
+const filt=()=>{const st=$('#st');$$('.vc').forEach(c=>c.classList.toggle('off',mood>=0&&!c.dataset.cl.split(',').includes(String(mood))));
+ $$('.sec').forEach(s=>s.hidden=!s.querySelector('.vc:not(.off)'));
+ if(st)st.innerHTML=mood<0?'':`${$$('.vc:not(.off)').length} peças para ${esc(CL[mood].t.toLowerCase())}.<button type="button" data-clear>Ver todas</button>`};
+const box=()=>{if(!CX)return;const s=$$('.slot select').map(x=>x.value);$$('.slot').forEach((l,i)=>l.classList.toggle('ok',!!s[i]));const f=s.filter(x=>!x).length;const b=$('.box .go');b.disabled=!!f;b.textContent=f?`Falta${f>1?'m':''} ${f} fragrância${f>1?'s':''}`:'Pôr a caixa na sacola'};
+document.addEventListener('change',e=>{if(e.target.closest('.slot'))box()});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.mood!=null){const i=+b.dataset.mood;mood=mood===i?-1:i;$$('.mood .mp button').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.mood===mood));filt()}
+ else if(b.dataset.clear!=null){mood=-1;$$('.mood .mp button').forEach(x=>x.setAttribute('aria-pressed','false'));filt()}
+ else if(b.dataset.sz){const it=byId[b.dataset.id];pick[it.id]=b.dataset.sz;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));$(`[data-pr="${it.id}"]`).innerHTML=brl(price(it));draw()}
+ else if(b.classList.contains('go')&&!b.disabled){const s=$$('.slot select').map(x=>x.value);C.custom(CX.nome||CX.titulo.replace(/\*/g,''),CX.preco,s.join(', '));$$('.slot select').forEach(x=>x.value='');box()}});
+draw();box();C.start();
+}
+</script>
+</body>
+</html>
