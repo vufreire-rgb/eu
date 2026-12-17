@@ -16,7 +16,6 @@ Cada pasta vira um endereço em https://vufreire-rgb.github.io/eu/<pasta>/. Os a
 | [/palhacinho-pim-pom/](https://vufreire-rgb.github.io/eu/palhacinho-pim-pom/) | Escola Palhacinho Pim Pom | esboço para apresentação (sai do ar se o cliente recusar) |
 | [/raissa-lima/](https://vufreire-rgb.github.io/eu/raissa-lima/) | Studio Raissa Lima · Sobrancelhas, cílios e micropigmentação em Taubaté | site do cliente |
 | [/serenus/](https://vufreire-rgb.github.io/eu/serenus/) | Berçário Serenus | esboço para apresentação (sai do ar se o cliente recusar) |
-| [/smartbox-vidros/](https://vufreire-rgb.github.io/eu/smartbox-vidros/) | Smartbox Vidros Temperados | esboço para apresentação (sai do ar se o cliente recusar) |
 | [/sonharte/](https://vufreire-rgb.github.io/eu/sonharte/) | Colégio SonhArte | esboço para apresentação (sai do ar se o cliente recusar) |
 | [/sonho-de-crianca/](https://vufreire-rgb.github.io/eu/sonho-de-crianca/) | Núcleo Pedagógico Sonho de Criança | esboço para apresentação (sai do ar se o cliente recusar) |
 | [/toka-da-coruja/](https://vufreire-rgb.github.io/eu/toka-da-coruja/) | Quintal Toka da Coruja | esboço para apresentação (sai do ar se o cliente recusar) |
