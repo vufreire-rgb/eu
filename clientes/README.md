@@ -12,7 +12,6 @@ Cada pasta vira um endereço em https://vufreire-rgb.github.io/eu/<pasta>/. Os a
 | [/ficha-visita-bbkids/](https://vufreire-rgb.github.io/eu/ficha-visita-bbkids/) | Ficha da visita BBKIDS | ficha de visita do dono (uso interno, fora dos buscadores) |
 | [/ficha-visita-educar/](https://vufreire-rgb.github.io/eu/ficha-visita-educar/) | Ficha da visita Colégio Educar | ficha de visita do dono (uso interno, fora dos buscadores) |
 | [/jardim-dos-sonhos/](https://vufreire-rgb.github.io/eu/jardim-dos-sonhos/) | Berçário e Escola Jardim dos Sonhos | esboço para apresentação (sai do ar se o cliente recusar) |
-| [/mario-esteves/](https://vufreire-rgb.github.io/eu/mario-esteves/) | Centro Educacional Mario Esteves | esboço para apresentação (sai do ar se o cliente recusar) |
 | [/mb-vidros/](https://vufreire-rgb.github.io/eu/mb-vidros/) | MB Vidros | esboço para apresentação (sai do ar se o cliente recusar) |
 | [/modelos/](https://vufreire-rgb.github.io/eu/modelos/) | 32 modelos de site para pequenos negócios | site do cliente |
 | [/mukua/](https://vufreire-rgb.github.io/eu/mukua/) | Escola e Jardim de Infância Mukua | esboço para apresentação (sai do ar se o cliente recusar) |
