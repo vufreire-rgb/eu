@@ -20,6 +20,5 @@ Cada pasta vira um endereço em https://vufreire-rgb.github.io/eu/<pasta>/. Os a
 | [/sonho-de-crianca/](https://vufreire-rgb.github.io/eu/sonho-de-crianca/) | Núcleo Pedagógico Sonho de Criança | esboço para apresentação (sai do ar se o cliente recusar) |
 | [/toka-da-coruja/](https://vufreire-rgb.github.io/eu/toka-da-coruja/) | Quintal Toka da Coruja | esboço para apresentação (sai do ar se o cliente recusar) |
 | [/turminha-piu-piu/](https://vufreire-rgb.github.io/eu/turminha-piu-piu/) | Escola de Educação Infantil Turminha do Piu Piu | esboço para apresentação (sai do ar se o cliente recusar) |
-| [/vidracaria-novo-mundo/](https://vufreire-rgb.github.io/eu/vidracaria-novo-mundo/) | Vidraçaria Novo Mundo | esboço para apresentação (sai do ar se o cliente recusar) |
 | [/vitral-vale/](https://vufreire-rgb.github.io/eu/vitral-vale/) | Vitral Vale | esboço para apresentação (sai do ar se o cliente recusar) |
 | [/viviane-lima/](https://vufreire-rgb.github.io/eu/viviane-lima/) | Viviane Lima · Aulas de dança de salão em Taubaté | site do cliente |
