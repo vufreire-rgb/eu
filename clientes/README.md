@@ -14,7 +14,6 @@ Cada pasta vira um endereço em https://vufreire-rgb.github.io/eu/<pasta>/. Os a
 | [/jardim-dos-sonhos/](https://vufreire-rgb.github.io/eu/jardim-dos-sonhos/) | Berçário e Escola Jardim dos Sonhos | esboço para apresentação (sai do ar se o cliente recusar) |
 | [/modelos/](https://vufreire-rgb.github.io/eu/modelos/) | 32 modelos de site para pequenos negócios | site do cliente |
 | [/palhacinho-pim-pom/](https://vufreire-rgb.github.io/eu/palhacinho-pim-pom/) | Escola Palhacinho Pim Pom | esboço para apresentação (sai do ar se o cliente recusar) |
-| [/pequeno-polegar/](https://vufreire-rgb.github.io/eu/pequeno-polegar/) | Escola Pequeno Polegar | esboço para apresentação (sai do ar se o cliente recusar) |
 | [/petutty/](https://vufreire-rgb.github.io/eu/petutty/) | Escola Petutty | esboço para apresentação (sai do ar se o cliente recusar) |
 | [/pinho-vidros/](https://vufreire-rgb.github.io/eu/pinho-vidros/) | Pinho Vidros | esboço para apresentação (sai do ar se o cliente recusar) |
 | [/poiese/](https://vufreire-rgb.github.io/eu/poiese/) | Poiese Berçário e Educação Infantil | esboço para apresentação (sai do ar se o cliente recusar) |
