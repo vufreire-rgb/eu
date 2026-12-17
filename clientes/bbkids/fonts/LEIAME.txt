@@ -1,0 +1,3 @@
+Fontes Nunito (400 e 800) e Baloo 2 (800), do Google Fonts, licença SIL Open Font License 1.1 (uso livre, inclusive comercial).
+Subconjunto com letras, números, pontuação e acentos do português (162 caracteres), baixado em 17/12/2026 de fonts.gstatic.com.
+Hospedadas aqui para a página não depender do Google Fonts (menos pedidos e menos peso em internet fraca).

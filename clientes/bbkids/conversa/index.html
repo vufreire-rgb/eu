@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Atendimento | Escola BBKIDS</title>
+<meta name="description" content="Tire dúvidas e peça sua vaga na BBkids em poucos toques. A equipe continua a conversa pelo WhatsApp.">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#244278">
+<link rel="icon" href="../img/logo.svg">
+<link rel="preload" href="../fonts/baloo2-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/nunito-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:"Baloo 2";font-weight:800;font-style:normal;font-display:swap;src:url(../fonts/baloo2-800.woff2) format("woff2")}@font-face{font-family:"Nunito";font-weight:400;font-style:normal;font-display:swap;src:url(../fonts/nunito-400.woff2) format("woff2")}@font-face{font-family:"Nunito";font-weight:800;font-style:normal;font-display:swap;src:url(../fonts/nunito-800.woff2) format("woff2")}</style>
+<style>
+:root{--fundo:#244278;--c0:#fdcc0d;--c1:#e62923;--c2:#7aad2c;--tx:#1b2a4a;--tx2:#4f5b78;--pp:#f4f7fc;--ln:#e3e9f4;--wa:#25d366;--fd:"Baloo 2",Nunito,system-ui,sans-serif;--fb:Nunito,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:var(--fb);color:var(--tx);background:var(--pp);display:flex;flex-direction:column;-webkit-font-smoothing:antialiased;line-height:1.45;overflow:hidden}
+.demo{background:#ffd84d;color:#1a1a1a;font:600 12px/1.45 system-ui,sans-serif;text-align:center;padding:8px 14px}
+.topo{flex:none;display:flex;align-items:center;gap:12px;padding:10px 16px;background:var(--fundo);color:#fff}
+.topo img{border-radius:50%;background:#fff;flex:none}
+.topo div{flex:1;min-width:0}
+.topo b{display:block;font-family:var(--fd);font-weight:800;font-size:19px;line-height:1.1}
+.topo small{display:block;font-size:13px;opacity:.85}
+.topo a{flex:none;font-weight:800;font-size:13px;color:#fff;border:2px solid rgba(255,255,255,.45);border-radius:999px;padding:7px 12px;text-decoration:none}
+.msgs{flex:1;overflow-y:auto;padding:18px 14px 8px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth}
+.m{max-width:86%;padding:11px 15px;border-radius:18px;font-size:16.5px;overflow-wrap:anywhere;animation:entra .35s cubic-bezier(.2,.7,.2,1) both}
+.m.bot{align-self:flex-start;background:#fff;border:1px solid var(--ln);border-bottom-left-radius:6px}
+.m.eu{align-self:flex-end;background:var(--fundo);color:#fff;border-bottom-right-radius:6px}
+.m.dig{display:flex;gap:5px;padding:15px 16px}
+.m.dig i{width:8px;height:8px;border-radius:50%;background:var(--tx2);opacity:.45;animation:pula 1s ease-in-out infinite}
+.m.dig i:nth-child(2){animation-delay:.15s}.m.dig i:nth-child(3){animation-delay:.3s}
+@keyframes entra{from{opacity:0;transform:translateY(10px)}}
+@keyframes pula{50%{opacity:1;transform:translateY(-3px)}}
+.ops{flex:none;display:flex;flex-wrap:wrap;gap:9px;padding:12px 14px calc(14px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--ln);max-height:46vh;overflow-y:auto}
+.ops:empty{display:none}
+.op{font:800 15.5px/1.2 var(--fb);color:var(--fundo);background:#fff;border:2px solid var(--fundo);border-radius:999px;padding:11px 16px;cursor:pointer;text-decoration:none;text-align:center;min-height:46px;display:inline-flex;align-items:center;justify-content:center}
+.op:active{transform:scale(.97)}
+.op:focus-visible,.topo a:focus-visible,.caixa input:focus-visible{outline:3px solid var(--c0);outline-offset:2px}
+.op.wa{background:var(--wa);border-color:var(--wa);color:#06301a;flex:1 1 100%}
+.op.suave{border-color:var(--ln);color:var(--tx2)}
+.caixa{display:flex;gap:9px;width:100%}
+.caixa input{flex:1;min-width:0;font:600 16px var(--fb);padding:12px 14px;border:2px solid var(--ln);border-radius:999px;background:#fff;color:var(--tx)}
+.caixa .op{flex:none;background:var(--fundo);color:#fff}
+.sem{padding:24px;text-align:center}
+html.eco .m,html.eco .m.dig i{animation:none}
+html.eco .msgs{scroll-behavior:auto}
+@media (prefers-reduced-motion:reduce){.m,.m.dig i{animation:none}.msgs{scroll-behavior:auto}}
+@media(min-width:700px){body{max-width:560px;margin:0 auto;box-shadow:0 0 0 1px var(--ln)}}
+</style>
+<script>document.documentElement.classList.add('js');(function(){var c=navigator.connection||{},r=document.documentElement;if(c.saveData||/(^|-)[23]g$/.test(c.effectiveType||'')||navigator.deviceMemory<=2)r.classList.add('eco');if(location.hash)r.classList.add('cv-off');document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(a)r.classList.add('cv-off')},true)})()</script>
+</head>
+<body>
+<div class="demo">Protótipo demonstrativo feito para apresentação à Escola BBKIDS. Não é o site oficial; textos e fotos são exemplos.</div>
+<header class="topo"><img src="../img/logo.svg" alt="" width="40" height="40"><div><b>BBkids</b><small>Atendimento automático da escola</small></div><a href="../">Ver o site</a></header>
+<main class="msgs" id="msgs" aria-live="polite"></main>
+<div class="ops" id="ops"></div>
+<noscript><p class="sem">Para usar o atendimento é preciso ativar o JavaScript. Se preferir, <a href="https://wa.me/5512991113107?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Escola%20BBKIDS%20e%20gostaria%20de%20saber%20mais%20sobre%20as%20vagas%20e%20agendar%20uma%20visita.">fale direto no WhatsApp</a>.</p></noscript>
+<script>
+(function () {
+  var D = {"wa":"https://wa.me/5512991113107","curto":"BBkids","saudacao":["Oi! Eu sou o atendimento automático da Escola BBKIDS.","Posso tirar dúvidas ou organizar o seu pedido de vaga. Quando terminarmos, a equipe da escola continua com você pelo WhatsApp."],"idades":["Menos de 4 meses","4 a 11 meses","1 ano","2 anos","3 anos","4 a 5 anos","6 anos ou mais"],"avisosIdade":{"Menos de 4 meses":"A escola recebe bebês a partir dos 4 meses. Se você está se programando, pode seguir: a equipe te orienta.","6 anos ou mais":"A escola atende crianças até os 5 anos. Se quiser, pode seguir mesmo assim e a equipe te orienta."},"formatos":["Período integral","Meio período","Só algumas horas (Clubinho)","Ainda não sei"],"avisosFormato":{"Só algumas horas (Clubinho)":"O Clubinho é por hora, sem contrato e sem horário fixo, também para quem não é aluno. É recreação e convivência, sem atividades pedagógicas, no mesmo horário da escola e até as 18h no máximo."},"quando":["O quanto antes","Daqui a 1 ou 2 meses","Mais para a frente","Só estou conhecendo"],"visita":["Quero agendar uma visita","Antes, quero tirar dúvidas"],"faq":[{"p":"Quanto custa?","r":"Os valores dependem da idade da criança e do período. Chame no WhatsApp e a escola passa tudo com calma."},{"p":"A escola é particular?","r":"Sim. A BBKIDS é uma escola particular."},{"p":"Tem taxa de matrícula?","r":"Não. A matrícula não tem taxa."},{"p":"Como funciona a anuidade?","r":"A escola tem anuidade escolar, cobrada de forma proporcional aos meses."},{"p":"A alimentação está incluída?","r":"Sim. A alimentação já está inclusa na mensalidade."},{"p":"Como funciona o Clubinho?","r":"Você paga só as horas em que a criança fica, sem contrato e sem horário fixo. É recreação e convivência, sem atividades pedagógicas, no mesmo horário da escola e até as 18h no máximo. Atende também crianças que não são alunas da escola."},{"p":"Como faço a matrícula?","r":"A matrícula é presencial, na escola. Agende uma visita pelo WhatsApp e venha conhecer."},{"p":"Qual é o horário?","r":"Das 7h às 17h. O Clubinho segue o mesmo horário, até as 18h no máximo."},{"p":"Que idades a escola atende?","r":"A partir dos 4 meses, no berçário, e a educação infantil vai até os 5 anos."}]};
+  var msgs = document.getElementById('msgs'), ops = document.getElementById('ops');
+  var calmo = matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('eco');
+  var q = new URLSearchParams(location.search);
+  var s = q.get('utm_source') || q.get('origem') || '';
+  var origem = (q.get('gclid') || q.get('utm_medium') === 'cpc') ? 'anúncio do Google' : /^(instagram|ig)$/.test(s) ? 'Instagram' : s === 'cartaz' ? 'cartaz' : '';
+  var R = {};
+
+  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+  function rola() { msgs.scrollTop = msgs.scrollHeight; }
+  function fala(cls, txt) { var m = el('div', 'm ' + cls, txt); msgs.appendChild(m); rola(); return m; }
+  function limpa() { ops.innerHTML = ''; }
+
+  // Mensagens do atendimento, uma de cada vez, com os três pontinhos enquanto "escreve" (sem espera se a pessoa pede menos movimento).
+  function bot(lista, fim) {
+    var i = 0;
+    (function proxima() {
+      if (i >= lista.length) { if (fim) fim(); return; }
+      var txt = lista[i++];
+      if (calmo) { fala('bot', txt); proxima(); return; }
+      var dig = el('div', 'm bot dig'); dig.innerHTML = '<i></i><i></i><i></i>'; msgs.appendChild(dig); rola();
+      setTimeout(function () { msgs.removeChild(dig); fala('bot', txt); setTimeout(proxima, 180); }, 520);
+    })();
+  }
+
+  function botoes(lista, escolhe) {
+    limpa();
+    lista.forEach(function (it, i) {
+      var rot = typeof it === 'string' ? it : it.rotulo;
+      var b = el(it.href ? 'a' : 'button', 'op' + (it.cls ? ' ' + it.cls : ''), rot);
+      if (it.href) { b.href = it.href; b.target = '_blank'; b.rel = 'noopener'; b.addEventListener('click', function () { if (it.depois) it.depois(); }); }
+      else { b.type = 'button'; b.addEventListener('click', function () { limpa(); fala('eu', rot); escolhe(i, rot); }); }
+      ops.appendChild(b);
+    });
+    var primeiro = ops.querySelector('.op'); if (primeiro && !calmo) { try { primeiro.focus({ preventScroll: true }); } catch (e) {} }
+    rola();
+  }
+
+  function link(texto) { return D.wa + '?text=' + encodeURIComponent(texto + (origem ? ' (via ' + origem + ')' : '')); }
+
+  function menu(volta) {
+    var lista = [
+      { rotulo: 'Quero saber sobre vagas' },
+      { rotulo: 'Tenho uma dúvida' },
+      { rotulo: 'Falar direto no WhatsApp', href: link('Olá! Gostaria de falar com a escola.'), cls: 'suave' },
+    ];
+    var primeira = volta ? ['Posso ajudar em mais alguma coisa?'] : [];
+    bot(primeira, function () {
+      botoes(lista, function (i) { if (i === 0) idade(); else duvidas(); });
+    });
+  }
+
+  function duvidas() {
+    bot(['Claro! Qual é a sua dúvida?'], function () {
+      var lista = D.faq.map(function (f) { return f.p; }).concat([{ rotulo: 'Voltar', cls: 'suave' }]);
+      botoes(lista, function (i) {
+        if (i >= D.faq.length) { menu(false); return; }
+        bot([D.faq[i].r], function () { menu(true); });
+      });
+    });
+  }
+
+  function idade() {
+    bot(['Que bom! São só algumas perguntas rápidas.', 'Qual é a idade da criança?'], function () {
+      botoes(D.idades, function (i, rot) {
+        R.idade = rot;
+        var aviso = D.avisosIdade[rot];
+        if (aviso) bot([aviso], formato); else formato();
+      });
+    });
+  }
+
+  function formato() {
+    bot(['Que formato você procura?'], function () {
+      botoes(D.formatos, function (i, rot) {
+        R.formato = rot;
+        var aviso = D.avisosFormato[rot];
+        if (aviso) bot([aviso], quando); else quando();
+      });
+    });
+  }
+
+  function quando() {
+    bot(['E para quando você pensa em começar?'], function () {
+      botoes(D.quando, function (i, rot) { R.quando = rot; visita(); });
+    });
+  }
+
+  function visita() {
+    bot(['Você já quer conhecer a escola?'], function () {
+      botoes(D.visita, function (i, rot) { R.visita = rot; nome(); });
+    });
+  }
+
+  function nome() {
+    bot(['Para a equipe te chamar pelo nome: como você se chama?'], function () {
+      limpa();
+      var cx = el('form', 'caixa'), inp = el('input'); inp.type = 'text'; inp.placeholder = 'Seu nome'; inp.autocomplete = 'given-name'; inp.maxLength = 60; inp.setAttribute('aria-label', 'Seu nome');
+      var env = el('button', 'op', 'Enviar'); env.type = 'submit';
+      cx.appendChild(inp); cx.appendChild(env); ops.appendChild(cx);
+      var pular = el('button', 'op suave', 'Prefiro não dizer'); pular.type = 'button'; ops.appendChild(pular);
+      cx.addEventListener('submit', function (e) { e.preventDefault(); var v = inp.value.trim(); if (!v) return; R.nome = v; limpa(); fala('eu', v); fim(); });
+      pular.addEventListener('click', function () { R.nome = ''; limpa(); fala('eu', 'Prefiro não dizer'); fim(); });
+      if (!calmo) { try { inp.focus({ preventScroll: true }); } catch (e) {} }
+    });
+  }
+
+  function mensagem() {
+    // Uma informação por linha: a secretaria lê de relance e já sabe como começar a conversa.
+    return 'Olá!' + (R.nome ? ' Meu nome é ' + R.nome + '.' : '') + '\nIdade da criança: ' + R.idade + '.\nFormato: ' + R.formato + '.\nPrevisão de início: ' + R.quando + '.\n' + R.visita + '.';
+  }
+
+  function fim() {
+    bot(['Pronto! Organizei as informações.', 'Toque no botão e a equipe da escola continua a conversa com você pelo WhatsApp.'], function () {
+      botoes([
+        { rotulo: 'Continuar no WhatsApp', href: link(mensagem()), cls: 'wa' },
+        { rotulo: 'Começar de novo', cls: 'suave' },
+      ], function () { menu(false); });
+    });
+  }
+
+  bot(D.saudacao, function () { menu(false); });
+})();
+</script>
+</body>
+</html>
