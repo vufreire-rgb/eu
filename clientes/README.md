@@ -15,7 +15,6 @@ Cada pasta vira um endereço em https://vufreire-rgb.github.io/eu/<pasta>/. Os a
 | [/modelos/](https://vufreire-rgb.github.io/eu/modelos/) | 32 modelos de site para pequenos negócios | site do cliente |
 | [/palhacinho-pim-pom/](https://vufreire-rgb.github.io/eu/palhacinho-pim-pom/) | Escola Palhacinho Pim Pom | esboço para apresentação (sai do ar se o cliente recusar) |
 | [/raissa-lima/](https://vufreire-rgb.github.io/eu/raissa-lima/) | Studio Raissa Lima · Sobrancelhas, cílios e micropigmentação em Taubaté | site do cliente |
-| [/risque-e-rabisque/](https://vufreire-rgb.github.io/eu/risque-e-rabisque/) | Escola Infantil Risque &amp; Rabisque | esboço para apresentação (sai do ar se o cliente recusar) |
 | [/serenus/](https://vufreire-rgb.github.io/eu/serenus/) | Berçário Serenus | esboço para apresentação (sai do ar se o cliente recusar) |
 | [/smartbox-vidros/](https://vufreire-rgb.github.io/eu/smartbox-vidros/) | Smartbox Vidros Temperados | esboço para apresentação (sai do ar se o cliente recusar) |
 | [/sonharte/](https://vufreire-rgb.github.io/eu/sonharte/) | Colégio SonhArte | esboço para apresentação (sai do ar se o cliente recusar) |
