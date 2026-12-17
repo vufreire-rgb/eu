@@ -11,7 +11,6 @@ Cada pasta vira um endereço em https://vufreire-rgb.github.io/eu/<pasta>/. Os a
 | [/favo-de-mel/](https://vufreire-rgb.github.io/eu/favo-de-mel/) | Escola Favo de Mel | esboço para apresentação (sai do ar se o cliente recusar) |
 | [/ficha-visita-bbkids/](https://vufreire-rgb.github.io/eu/ficha-visita-bbkids/) | Ficha da visita BBKIDS | ficha de visita do dono (uso interno, fora dos buscadores) |
 | [/ficha-visita-educar/](https://vufreire-rgb.github.io/eu/ficha-visita-educar/) | Ficha da visita Colégio Educar | ficha de visita do dono (uso interno, fora dos buscadores) |
-| [/florescer/](https://vufreire-rgb.github.io/eu/florescer/) | Centro Educacional Florescer | esboço para apresentação (sai do ar se o cliente recusar) |
 | [/franca-vidros/](https://vufreire-rgb.github.io/eu/franca-vidros/) | França Vidros | esboço para apresentação (sai do ar se o cliente recusar) |
 | [/grilo-falante/](https://vufreire-rgb.github.io/eu/grilo-falante/) | Escola Grilo Falante | esboço para apresentação (sai do ar se o cliente recusar) |
 | [/harley-vidros/](https://vufreire-rgb.github.io/eu/harley-vidros/) | Harley Vidros e Box | esboço para apresentação (sai do ar se o cliente recusar) |
