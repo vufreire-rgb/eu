@@ -7,7 +7,6 @@ Cada pasta vira um endereço em https://vufreire-rgb.github.io/eu/<pasta>/. Os a
 | [/baruch-kids/](https://vufreire-rgb.github.io/eu/baruch-kids/) | Escola Baruch Kids | esboço para apresentação (sai do ar se o cliente recusar) |
 | [/bbkids/](https://vufreire-rgb.github.io/eu/bbkids/) | Escola BBKIDS | esboço para apresentação (sai do ar se o cliente recusar) |
 | [/edilene-moraes/](https://vufreire-rgb.github.io/eu/edilene-moraes/) | Centro Educacional Edilene Moraes | esboço para apresentação (sai do ar se o cliente recusar) |
-| [/educa-baby/](https://vufreire-rgb.github.io/eu/educa-baby/) | Educa Baby e Kids | esboço para apresentação (sai do ar se o cliente recusar) |
 | [/educar/](https://vufreire-rgb.github.io/eu/educar/) | Colégio Educar | esboço para apresentação (sai do ar se o cliente recusar) |
 | [/espaco-do-saber/](https://vufreire-rgb.github.io/eu/espaco-do-saber/) | Escola Espaço do Saber | esboço para apresentação (sai do ar se o cliente recusar) |
 | [/favo-de-mel/](https://vufreire-rgb.github.io/eu/favo-de-mel/) | Escola Favo de Mel | esboço para apresentação (sai do ar se o cliente recusar) |
