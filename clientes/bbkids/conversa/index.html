@@ -58,7 +58,7 @@ html.eco .msgs{scroll-behavior:auto}
 <noscript><p class="sem">Para usar o atendimento é preciso ativar o JavaScript. Se preferir, <a href="https://wa.me/5512991113107?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Escola%20BBKIDS%20e%20gostaria%20de%20saber%20mais%20sobre%20as%20vagas%20e%20agendar%20uma%20visita.">fale direto no WhatsApp</a>.</p></noscript>
 <script>
 (function () {
-  var D = {"wa":"https://wa.me/5512991113107","curto":"BBkids","saudacao":["Oi! Eu sou o atendimento automático da Escola BBKIDS.","Posso tirar dúvidas ou organizar o seu pedido de vaga. Quando terminarmos, a equipe da escola continua com você pelo WhatsApp."],"idades":["Menos de 4 meses","4 a 11 meses","1 ano","2 anos","3 anos","4 a 5 anos","6 anos ou mais"],"avisosIdade":{"Menos de 4 meses":"A escola recebe bebês a partir dos 4 meses. Se você está se programando, pode seguir: a equipe te orienta.","6 anos ou mais":"A escola atende crianças até os 5 anos. Se quiser, pode seguir mesmo assim e a equipe te orienta."},"formatos":["Período integral","Meio período","Só algumas horas (Clubinho)","Ainda não sei"],"avisosFormato":{"Só algumas horas (Clubinho)":"O Clubinho é por hora, sem contrato e sem horário fixo, também para quem não é aluno. É recreação e convivência, sem atividades pedagógicas, no mesmo horário da escola e até as 18h no máximo."},"quando":["O quanto antes","Daqui a 1 ou 2 meses","Mais para a frente","Só estou conhecendo"],"visita":["Quero agendar uma visita","Antes, quero tirar dúvidas"],"faq":[{"p":"Quanto custa?","r":"Os valores dependem da idade da criança e do período. Chame no WhatsApp e a escola passa tudo com calma."},{"p":"A escola é particular?","r":"Sim. A BBKIDS é uma escola particular."},{"p":"Tem taxa de matrícula?","r":"Não. A matrícula não tem taxa."},{"p":"Como funciona a anuidade?","r":"A escola tem anuidade escolar, cobrada de forma proporcional aos meses."},{"p":"A alimentação está incluída?","r":"Sim. A alimentação já está inclusa na mensalidade."},{"p":"Como funciona o Clubinho?","r":"Você paga só as horas em que a criança fica, sem contrato e sem horário fixo. É recreação e convivência, sem atividades pedagógicas, no mesmo horário da escola e até as 18h no máximo. Atende também crianças que não são alunas da escola."},{"p":"Como faço a matrícula?","r":"A matrícula é presencial, na escola. Agende uma visita pelo WhatsApp e venha conhecer."},{"p":"Qual é o horário?","r":"Das 7h às 17h. O Clubinho segue o mesmo horário, até as 18h no máximo."},{"p":"Que idades a escola atende?","r":"A partir dos 4 meses, no berçário, e a educação infantil vai até os 5 anos."}]};
+  var D = {"wa":"https://wa.me/5512991113107","curto":"BBkids","saudacao":["Oi! Eu sou o atendimento automático da Escola BBKIDS.","Posso tirar dúvidas ou organizar o seu pedido de vaga. Quando terminarmos, a equipe da escola continua com você pelo WhatsApp."],"idades":["Menos de 4 meses","4 a 11 meses","1 ano","2 anos","3 anos","4 a 5 anos","6 anos ou mais"],"avisosIdade":{"Menos de 4 meses":"A escola recebe bebês a partir dos 4 meses. Se você está se programando, pode seguir: a equipe te orienta.","6 anos ou mais":"A escola atende crianças até os 5 anos. Se quiser, pode seguir mesmo assim e a equipe te orienta."},"formatos":["Período integral","Meio período","Só algumas horas (Clubinho)","Ainda não sei"],"avisosFormato":{"Só algumas horas (Clubinho)":"O Clubinho é por hora, sem contrato e sem horário fixo, também para quem não é aluno. É recreação e convivência, sem atividades pedagógicas, no mesmo horário da escola e até as 18h no máximo."},"faixas":{"pergunta":["Qual valor vocês estão planejando investir por mês na educação do seu filho?","É só para a equipe indicar a opção que mais combina com a sua família."],"opcoes":["Até R$ 900","De R$ 900 a R$ 1.800","Acima de R$ 1.800"],"pular":"Prefiro conversar antes","semFaixa":["Só algumas horas (Clubinho)"],"linha":"Faixa de mensalidade"},"quando":["O quanto antes","Daqui a 1 ou 2 meses","Mais para a frente","Só estou conhecendo"],"visita":["Quero agendar uma visita","Antes, quero tirar dúvidas"],"faq":[{"p":"Quanto custa?","r":"Os valores dependem da idade da criança e do período. Chame no WhatsApp e a escola passa tudo com calma."},{"p":"A escola é particular?","r":"Sim. A BBKIDS é uma escola particular."},{"p":"Tem taxa de matrícula?","r":"Não. A matrícula não tem taxa."},{"p":"Como funciona a anuidade?","r":"A escola tem anuidade escolar, cobrada de forma proporcional aos meses."},{"p":"A alimentação está incluída?","r":"Sim. A alimentação já está inclusa na mensalidade."},{"p":"Como funciona o Clubinho?","r":"Você paga só as horas em que a criança fica, sem contrato e sem horário fixo. É recreação e convivência, sem atividades pedagógicas, no mesmo horário da escola e até as 18h no máximo. Atende também crianças que não são alunas da escola."},{"p":"Como faço a matrícula?","r":"A matrícula é presencial, na escola. Agende uma visita pelo WhatsApp e venha conhecer."},{"p":"Qual é o horário?","r":"Das 7h às 17h. O Clubinho segue o mesmo horário, até as 18h no máximo."},{"p":"Que idades a escola atende?","r":"A partir dos 4 meses, no berçário, e a educação infantil vai até os 5 anos."}]};
   var msgs = document.getElementById('msgs'), ops = document.getElementById('ops');
   var calmo = matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('eco');
   var q = new URLSearchParams(location.search);
@@ -133,10 +133,19 @@ html.eco .msgs{scroll-behavior:auto}
   function formato() {
     bot(['Que formato você procura?'], function () {
       botoes(D.formatos, function (i, rot) {
-        R.formato = rot;
+        R.formato = rot; R.faixa = '';
         var aviso = D.avisosFormato[rot];
-        if (aviso) bot([aviso], quando); else quando();
+        var seguinte = D.faixas && D.faixas.semFaixa.indexOf(rot) < 0 ? faixa : quando;
+        if (aviso) bot([aviso], seguinte); else seguinte();
       });
+    });
+  }
+
+  // Faixa de investimento mensal: três faixas e uma saída. Só para quem não escolheu um formato sem mensalidade (Clubinho).
+  function faixa() {
+    bot(D.faixas.pergunta, function () {
+      var lista = D.faixas.opcoes.concat([{ rotulo: D.faixas.pular, cls: 'suave' }]);
+      botoes(lista, function (i, rot) { R.faixa = i < D.faixas.opcoes.length ? rot : ''; quando(); });
     });
   }
 
@@ -167,7 +176,7 @@ html.eco .msgs{scroll-behavior:auto}
 
   function mensagem() {
     // Uma informação por linha: a secretaria lê de relance e já sabe como começar a conversa.
-    return 'Olá!' + (R.nome ? ' Meu nome é ' + R.nome + '.' : '') + '\nIdade da criança: ' + R.idade + '.\nFormato: ' + R.formato + '.\nPrevisão de início: ' + R.quando + '.\n' + R.visita + '.';
+    return 'Olá!' + (R.nome ? ' Meu nome é ' + R.nome + '.' : '') + '\nIdade da criança: ' + R.idade + '.\nFormato: ' + R.formato + '.' + (R.faixa ? '\n' + D.faixas.linha + ': ' + R.faixa + '.' : '') + '\nPrevisão de início: ' + R.quando + '.\n' + R.visita + '.';
   }
 
   function fim() {
