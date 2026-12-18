@@ -682,6 +682,10 @@ new IntersectionObserver(function(es,obs){es.forEach(function(e){if(!e.isInterse
 if(e.intersectionRatio>=0.55&&!avisou){avisou=true;if(!calmo)setTimeout(function(){if(!w.classList.contains('visto'))w.classList.add('dica')},500)}})},{threshold:[0,0.55],rootMargin:'200px 0px'}).observe(w);
 var re;addEventListener('resize',function(){clearTimeout(re);re=setTimeout(function(){if(pronto)medir()},200)});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){if(pronto)medir()});
-})()</script>
+})();(function(){if(!/[?&]diag(=|&|$)/.test(location.search))return;var c=navigator.connection||{},m=[];
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)m.push('o aparelho pede menos movimento (no Android: Remover animações ou economia de bateria; no Windows: Mostrar animações desligado)');
+if(c.saveData)m.push('economia de dados ligada');if(/(^|-)[23]g$/.test(c.effectiveType||''))m.push('internet 2G ou 3G');if(navigator.deviceMemory<=2)m.push('aparelho com pouca memória ('+navigator.deviceMemory+' GB)');
+var b=document.createElement('div');b.setAttribute('style','position:fixed;left:8px;right:8px;top:72px;z-index:99999;background:#fff;color:#111;border:3px solid #e62923;border-radius:12px;padding:12px 14px;font:15px/1.4 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.3)');
+b.textContent=m.length?'Animações desligadas neste aparelho porque: '+m.join('; ')+'.':'Nada neste aparelho pede economia: as animações devem rodar.';document.body.appendChild(b)})()</script>
 </body>
 </html>
