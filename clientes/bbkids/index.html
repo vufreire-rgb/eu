@@ -369,6 +369,21 @@ html:not(.js) .dk-ctl,html:not(.js) .dk-dica{display:none}
 @keyframes dicaD{50%{transform:translateX(7px)}}
 @keyframes balanca{0%,100%{transform:none}22%{transform:translate3d(74px,0,0) rotate(6deg)}50%{transform:none}72%{transform:translate3d(-74px,0,0) rotate(-6deg)}}
 
+/* topo só com o logo: faixa branca com o logo grande, degradê até o azul da escola e uma tela azul inteira onde a torre cai */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hero.hero-logo{background:#fff;padding:0}
+.hero-logo:after{display:none}
+.tl-branco{display:flex;justify-content:center;background:#fff;padding:clamp(24px,5vh,52px) 20px clamp(14px,3vh,30px)}
+.tl-logo{display:block;width:min(92vw,560px);height:auto}
+.tl-degrade{height:42vh;min-height:240px;background:linear-gradient(180deg,#fff 0%,var(--fundo) 100%)}
+.tl-azul{background:var(--fundo);display:flex;flex-direction:column;justify-content:flex-end;min-height:100vh;min-height:100svh;padding-top:72px;overflow:hidden}
+.hero-logo .torre{width:min(340px,84vw);margin:0 auto}
+.hero-logo .tj{font-size:var(--fs,25px)}
+.hero-logo .base{flex:none}
+.inteira .tl-azul{min-height:0}
+@media(min-width:960px){.hero-logo .torre{width:min(430px,60vw)}.hero-logo .tj{font-size:var(--fsd,30px)}}
+
+
 /* a torre cai e se encaixa quando aparece na tela */
 .torre-r .tj{margin-top:0}
 .js .torre-r .tj{opacity:0;animation:none}
@@ -418,29 +433,17 @@ main>section:not(.hero):not(.fita-s){content-visibility:auto;contain-intrinsic-s
 <body>
 <div class="prog" aria-hidden="true"></div>
 <div class="demo">Protótipo demonstrativo feito para apresentação à Escola BBKIDS. Não é o site oficial; textos e fotos são exemplos.</div>
-<header><div class="wrap nav">
-  <a class="logo" href="#topo"><img src="img/logo.svg" alt="Logo da BBkids" width="44" height="44"><span>BBkids</span></a>
-  <nav class="links"><a href="#servicos">A escola</a><a href="#clubinho">Clubinho</a><a href="#matricula">Matrícula</a><a href="#duvidas">Dúvidas</a><a href="#contato">Contato</a></nav>
-  <a class="btn b-wa" href="https://wa.me/5512991113107?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Escola%20BBKIDS%20e%20gostaria%20de%20saber%20mais%20sobre%20as%20vagas%20e%20agendar%20uma%20visita." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.48.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.04 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.57.93.95-3.48-.22-.36a9.42 9.42 0 0 1-1.44-5.03c0-5.2 4.24-9.43 9.44-9.43a9.4 9.4 0 0 1 9.43 9.44c0 5.2-4.23 9.44-9.44 9.44zm8.03-17.47A11.3 11.3 0 0 0 12.04.7C5.78.7.68 5.8.68 12.05c0 2 .52 3.96 1.52 5.68L.58 23.7l6.1-1.6a11.33 11.33 0 0 0 5.36 1.37h.01c6.26 0 11.36-5.1 11.36-11.36 0-3.03-1.18-5.88-3.33-8.03z"/></svg><span>Agendar<span class="x"> visita</span></span></a>
-</div></header>
+
 
 <main id="topo">
-<section class="hero" data-cena>
-  <div class="wrap hero-g">
-    <div class="hero-t">
-      <div class="logo-g entra" style="--i:0"><img src="img/logo.svg" alt="Logo da BBkids" width="140" height="140" fetchpriority="high" decoding="async"></div>
-      <span class="pill entra" style="--i:1">Berçário e educação infantil</span>
-      <h1><span class="pl"><span style="--i:0">Lugar</span></span> <span class="pl"><span style="--i:1">de</span></span> <span class="pl"><span style="--i:2">criança</span></span> <span class="pl"><span style="--i:3"><em>feliz</em>.</span></span></h1>
-      <p class="lead entra" style="--i:2">Escola particular de berçário e educação infantil há mais de 18 anos no Jardim Portugal, em São José dos Campos. A partir dos 4 meses, das 7h às 17h.</p>
-      <div class="ctas entra" style="--i:3">
-        <a class="btn b-wa" href="https://wa.me/5512991113107?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Escola%20BBKIDS%20e%20gostaria%20de%20saber%20mais%20sobre%20as%20vagas%20e%20agendar%20uma%20visita." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.48.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.04 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.57.93.95-3.48-.22-.36a9.42 9.42 0 0 1-1.44-5.03c0-5.2 4.24-9.43 9.44-9.43a9.4 9.4 0 0 1 9.43 9.44c0 5.2-4.23 9.44-9.44 9.44zm8.03-17.47A11.3 11.3 0 0 0 12.04.7C5.78.7.68 5.8.68 12.05c0 2 .52 3.96 1.52 5.68L.58 23.7l6.1-1.6a11.33 11.33 0 0 0 5.36 1.37h.01c6.26 0 11.36-5.1 11.36-11.36 0-3.03-1.18-5.88-3.33-8.03z"/></svg><span>Agendar<span class="x">&nbsp;uma</span>&nbsp;visita</span></a>
-        <a class="btn b-ln" href="#servicos"><span>Conhecer<span class="x">&nbsp;a escola</span></span></a>
-      </div>
-      <div class="prova entra" style="--i:4"><span class="estrelas">★★★★★</span><span><b>5,0</b> no Google · 30 avaliações</span></div>
-    </div>
-    <div class="torre torre-r" aria-hidden="true"><div class="tj" style="--c:#fdcc0d;--t:#1b2a4a;--w:100%;--x:0%;--k:0;--r:-1.2deg"><span>educação</span></div><div class="tj" style="--c:#e62923;--t:#ffffff;--w:84%;--x:12%;--k:1;--r:1.6deg"><span>carinho</span></div><div class="tj" style="--c:#7aad2c;--t:#1b2a4a;--w:70%;--x:5%;--k:2;--r:-2deg"><span>cuidado</span></div><div class="tj" style="--c:#155aa5;--t:#ffffff;--w:56%;--x:20%;--k:3;--r:1.4deg"><span>feliz</span></div></div>
+<section class="hero hero-logo" data-cena>
+  <h1 class="sr">Lugar de criança feliz.</h1>
+  <div class="tl-branco"><img class="tl-logo" src="img/logo-grande.svg" alt="Logo da Escola BBKIDS: Berçário, Educação Infantil, Lugar de criança feliz" width="591" height="525" fetchpriority="high" decoding="async"></div>
+  <div class="tl-degrade" aria-hidden="true"></div>
+  <div class="tl-azul">
+    <div class="torre torre-r" aria-hidden="true"><div class="tj" style="--c:#fdcc0d;--t:#1b2a4a;--w:100%;--x:0%;--k:0;--r:-1.2deg"><span>educação</span></div><div class="tj" style="--c:#e62923;--t:#ffffff;--w:84%;--x:10%;--k:1;--r:1.6deg"><span>carinho</span></div><div class="tj" style="--c:#7aad2c;--t:#1b2a4a;--w:72%;--x:20%;--k:2;--r:-2deg"><span>cuidado</span></div><div class="tj" style="--c:#2d7fd0;--t:#ffffff;--w:96%;--x:2%;--fs:22px;--fsd:28px;--k:3;--r:1.4deg"><span>lugar de felicidade</span></div><div class="tj" style="--c:#ffffff;--t:#244278;--w:54%;--x:24%;--fs:30px;--fsd:36px;--k:4;--r:-1deg"><span>BBkids</span></div></div>
+    <span class="base" aria-hidden="true"></span>
   </div>
-  <span class="base" aria-hidden="true"></span>
 </section>
 
 <section class="fita-s" aria-hidden="true"><div class="corre" style="--dur:40s"><span>Berçário</span><i aria-hidden="true"></i><span>Educação infantil</span><i aria-hidden="true"></i><span>Período integral e parcial</span><i aria-hidden="true"></i><span>Clubinho</span><i aria-hidden="true"></i><span>Berçário</span><i aria-hidden="true"></i><span>Educação infantil</span><i aria-hidden="true"></i><span>Período integral e parcial</span><i aria-hidden="true"></i><span>Clubinho</span><i aria-hidden="true"></i><span>Berçário</span><i aria-hidden="true"></i><span>Educação infantil</span><i aria-hidden="true"></i><span>Período integral e parcial</span><i aria-hidden="true"></i><span>Clubinho</span><i aria-hidden="true"></i><span>Berçário</span><i aria-hidden="true"></i><span>Educação infantil</span><i aria-hidden="true"></i><span>Período integral e parcial</span><i aria-hidden="true"></i><span>Clubinho</span><i aria-hidden="true"></i></div></section>
@@ -657,7 +660,7 @@ main>section:not(.hero):not(.fita-s){content-visibility:auto;contain-intrinsic-s
 })();
 </script>
 <script>(function(){var t=document.querySelector('.torre-r');if(!t)return;var calmo=matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.contains('eco');if(calmo){t.classList.add('cai');return}
-new IntersectionObserver(function(es){es.forEach(function(e){if(e.intersectionRatio>=0.85)t.classList.add('cai');else if(e.intersectionRatio===0)t.classList.remove('cai')})},{threshold:[0,0.85]}).observe(t)})();(function(){
+new IntersectionObserver(function(es){es.forEach(function(e){if(e.intersectionRatio>=0.85)t.classList.add('cai');else if(e.intersectionRatio===0)t.classList.remove('cai')})},{threshold:[0,0.85],rootMargin:'0px 0px -80px 0px'}).observe(t)})();(function(){
 var w=document.querySelector('.deck-w');if(!w)return;var deck=w.querySelector('.deck'),cards=[].slice.call(deck.children),N=cards.length,ct=w.querySelector('.dk-ct');if(N<2)return;
 var calmo=matchMedia('(prefers-reduced-motion: reduce)').matches;
 var topo=0,ocupado=false,pronto=false;
