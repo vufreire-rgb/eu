@@ -386,6 +386,18 @@ html:not(.js) .dk-ctl,html:not(.js) .dk-dica{display:none}
   .pol-i:nth-child(4){margin-top:18px}
 }
 
+/* clubinho.perto: faixa que corre com os minutos da escola até os lugares do dia. Em "menos movimento" e no modo econômico vira uma fileira que quebra linha (a segunda cópia some). */
+.cl-perto{margin-top:46px;overflow:hidden}
+.cl-pt{width:min(1180px,100% - 40px);margin:0 auto 4px;font-family:var(--fd);font-weight:800;font-size:clamp(22px,5.4vw,30px);line-height:1.1;color:var(--fundo)}
+.cl-faixa{overflow:hidden;padding:20px 0 12px}
+.cl-faixa .corre{gap:18px;padding-right:18px;align-items:center}
+.cl-it{position:relative;flex:none;display:flex;align-items:baseline;gap:7px;border-radius:14px;padding:13px 20px 15px;background:var(--c);color:var(--t);font-family:var(--fd);font-weight:800;font-size:clamp(18px,4.6vw,22px);line-height:1.1;white-space:nowrap;box-shadow:inset 0 -6px 0 rgba(0,0,0,.14)}
+.cl-it:before{content:"";position:absolute;left:14px;right:14px;top:-9px;height:11px;background:radial-gradient(circle at 50% 100%,var(--c) 0 6.2px,transparent 6.7px) 0 0/28px 11px repeat-x}
+.cl-it b{font-size:1.28em}
+.cl-pn{width:min(1180px,100% - 40px);margin:0 auto;color:var(--tx2);font-size:14px}
+@media(prefers-reduced-motion:reduce){.cl-faixa .corre{width:auto;flex-wrap:wrap;justify-content:center;padding:0 20px}.cl-faixa [aria-hidden="true"]{display:none}}
+html.eco .cl-faixa .corre{width:auto;flex-wrap:wrap;justify-content:center;padding:0 20px}html.eco .cl-faixa [aria-hidden="true"]{display:none}
+
 /* historia: quem conduz a escola */
 .hist-g{display:grid;gap:34px;align-items:center}
 .hist-f{position:relative;margin:0 auto;width:min(300px,78%);aspect-ratio:1;border-radius:22px;padding:9px;background:var(--c);box-shadow:inset 0 -8px 0 rgba(0,0,0,.14)}
@@ -551,7 +563,7 @@ main>section:not(.hero):not(.fita-s){content-visibility:auto;contain-intrinsic-s
   <p class="cl-ponte rv">Para isso, existe o Clubinho<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg></p>
   <div class="cl-resp rv rv-z"><div><h3>Sem contrato e <em>sem horário fixo</em></h3><p>Você paga só as horas em que a criança fica. Ela brinca e convive com outras crianças, e você resolve o seu dia com tranquilidade.</p><ul class="cl-chips"><li>Também para quem não é aluno</li><li>Até 30 crianças por vez</li></ul></div>
     <div><a class="btn b-wa" href="https://wa.me/5512991113107?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Escola%20BBKIDS%20e%20gostaria%20de%20consultar%20as%20vagas%20e%20saber%20como%20funciona%20o%20Clubinho." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.48.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.04 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.57.93.95-3.48-.22-.36a9.42 9.42 0 0 1-1.44-5.03c0-5.2 4.24-9.43 9.44-9.43a9.4 9.4 0 0 1 9.43 9.44c0 5.2-4.23 9.44-9.44 9.44zm8.03-17.47A11.3 11.3 0 0 0 12.04.7C5.78.7.68 5.8.68 12.05c0 2 .52 3.96 1.52 5.68L.58 23.7l6.1-1.6a11.33 11.33 0 0 0 5.36 1.37h.01c6.26 0 11.36-5.1 11.36-11.36 0-3.03-1.18-5.88-3.33-8.03z"/></svg><span>Consultar vagas do Clubinho</span></a></div></div>
-</div></section>
+</div><div class="cl-perto rv"><p class="cl-pt">Da escola, de carro, você chega em:</p><div class="cl-faixa"><div class="corre" style="--dur:36s"><span class="cl-it" style="--c:#fdcc0d;--t:#1b2a4a;--i:0"><b>Academia</b> em frente à escola</span><span class="cl-it" style="--c:#e62923;--t:#ffffff;--i:1"><b>2 min</b> do Sesi</span><span class="cl-it" style="--c:#7aad2c;--t:#1b2a4a;--i:2"><b>3 min</b> do Rosalina Supermercados</span><span class="cl-it" style="--c:#155aa5;--t:#ffffff;--i:3"><b>4 min</b> do Supermercado Máximo</span><span class="cl-it" style="--c:#fdcc0d;--t:#1b2a4a;--i:4"><b>7 min</b> da Arena Sul Sports</span><span class="cl-it" style="--c:#e62923;--t:#ffffff;--i:5"><b>11 min</b> do Shopping Jardim Oriente</span><span class="cl-it" style="--c:#7aad2c;--t:#1b2a4a;--i:6"><b>14 min</b> do Vale Sul Shopping</span><span aria-hidden="true" style="display:contents"><span class="cl-it" style="--c:#fdcc0d;--t:#1b2a4a;--i:0"><b>Academia</b> em frente à escola</span><span class="cl-it" style="--c:#e62923;--t:#ffffff;--i:1"><b>2 min</b> do Sesi</span><span class="cl-it" style="--c:#7aad2c;--t:#1b2a4a;--i:2"><b>3 min</b> do Rosalina Supermercados</span><span class="cl-it" style="--c:#155aa5;--t:#ffffff;--i:3"><b>4 min</b> do Supermercado Máximo</span><span class="cl-it" style="--c:#fdcc0d;--t:#1b2a4a;--i:4"><b>7 min</b> da Arena Sul Sports</span><span class="cl-it" style="--c:#e62923;--t:#ffffff;--i:5"><b>11 min</b> do Shopping Jardim Oriente</span><span class="cl-it" style="--c:#7aad2c;--t:#1b2a4a;--i:6"><b>14 min</b> do Vale Sul Shopping</span></span></div></div><p class="cl-pn">Tempos estimados pelo Google Maps; podem variar com o trânsito.</p></div></section>
 
 <section class="manifesto"><div class="wrap">
   <h2 class="rv">Seu filho merece um lugar onde seja <em>acolhido, respeitado e incentivado</em> a crescer todos os dias.</h2>
