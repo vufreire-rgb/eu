@@ -50,6 +50,7 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .word blockquote::first-letter{font:700 3.1em/.8 var(--disp);float:left;padding:6px 10px 0 0;color:var(--sun)}
 .word cite{font:600 15px var(--disp);letter-spacing:.06em}
 .word small{display:block;color:var(--muted);font-size:14px;font-style:italic;margin-top:2px}
+#vWhy{margin:16px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:19px;line-height:1.4;text-wrap:pretty}
 #listen{margin-top:16px;padding:11px 16px;font-size:12px}
 .how{color:var(--muted);font-size:17px;margin:20px 4px 0}
 .homebtn{margin-top:18px;display:flex}
@@ -93,7 +94,8 @@ summary{cursor:pointer;font-weight:600;color:var(--muted);padding:6px 0}
 .btns{display:flex;gap:10px;margin-top:14px}
 .btns button{flex:1}
 #end{color:var(--stop);border-color:var(--stop)}
-#voice{flex:0 0 auto;font-size:11px;letter-spacing:.08em;padding:16px 10px;color:var(--muted)}
+.toggles{display:flex;gap:10px;margin-top:10px}
+.toggles button{flex:1;font-size:11px;letter-spacing:.08em;padding:11px 8px;color:var(--muted)}
 
 /* ---------- resumo ---------- */
 #done{overflow:auto;align-items:center;padding-top:calc(env(safe-area-inset-top,0px) + 18px);padding-bottom:calc(env(safe-area-inset-bottom,0px) + 20px)}
@@ -116,6 +118,7 @@ summary{cursor:pointer;font-weight:600;color:var(--muted);padding:6px 0}
       <blockquote id="vText"></blockquote>
       <cite id="vRef"></cite>
       <small>Almeida Revista e Corrigida</small>
+      <p id="vWhy"></p>
       <button id="listen">Ouvir a Palavra</button>
     </section>
     <p class="how">Leia devagar, guarde no coração e saia para caminhar. A cada quilômetro chega uma pergunta para aprofundar a meditação.</p>
@@ -152,7 +155,10 @@ summary{cursor:pointer;font-weight:600;color:var(--muted);padding:6px 0}
     <div class="btns">
       <button id="main" class="primary">Pausar</button>
       <button id="end">Encerrar</button>
+    </div>
+    <div class="toggles">
       <button id="voice" aria-pressed="true">Voz ligada</button>
+      <button id="music" aria-pressed="true">Música ligada</button>
     </div>
   </section>
 </main>
@@ -172,37 +178,37 @@ summary{cursor:pointer;font-weight:600;color:var(--muted);padding:6px 0}
 <script>
 /* ---------- a Palavra: um texto por dia, três perguntas próprias de cada texto ---------- */
 const V=[
-{r:"Salmos 23:1",t:"O Senhor é o meu pastor; nada me faltará.",q:["Em que área da sua vida você tem sentido falta de alguma coisa? Como seria deixar o Pastor cuidar dela?","Para onde o Pastor tem conduzido você nesta fase, mesmo que você ainda não entenda o caminho?","Quem ao seu redor precisa conhecer esse Pastor? O que você pode fazer por essa pessoa hoje?"]},
-{r:"Salmos 46:10",t:"Aquietai-vos e sabei que eu sou Deus; serei exaltado entre as nações; serei exaltado sobre a terra.",q:["O que mais faz barulho dentro de você hoje? Entregue isso a Deus enquanto caminha.","O que muda numa preocupação sua quando você lembra que ele é Deus e você não é?","Como você pode guardar alguns minutos de silêncio diante de Deus todos os dias desta semana?"]},
-{r:"Provérbios 3:5-6",t:"Confia no Senhor de todo o teu coração e não te estribes no teu próprio entendimento. Reconhece-o em todos os teus caminhos, e ele endireitará as tuas veredas.",q:["Em qual decisão você está se apoiando só no seu próprio entendimento?","Que caminho da sua vida você ainda não apresentou a Deus?","Lembre uma vereda torta que Deus já endireitou. O que isso diz sobre a de agora?"]},
-{r:"Isaías 40:31",t:"Mas os que esperam no Senhor renovarão as suas forças e subirão com asas como águias; correrão e não se cansarão; caminharão e não se fatigarão.",q:["O que tem cansado você por dentro? Fale disso com Deus neste trecho.","Esperar no Senhor é diferente de ficar parado. Como você pode esperar nele de forma ativa?","Onde você precisa de força renovada para continuar caminhando, e não desistir?"]},
-{r:"Miqueias 6:8",t:"Ele te declarou, ó homem, o que é bom; e que é o que o Senhor pede de ti, senão que pratiques a justiça, e ames a beneficência, e andes humildemente com o teu Deus?",q:["Onde você pode praticar a justiça hoje, de um jeito concreto?","A quem você pode mostrar bondade esta semana sem esperar nada em troca?","O que significa, para você, andar humildemente com Deus no seu trabalho e na sua casa?"]},
-{r:"Salmos 119:105",t:"Lâmpada para os meus pés é tua palavra e luz, para o meu caminho.",q:["Uma lâmpada ilumina só o próximo passo. Qual é o próximo passo que Deus já mostrou a você?","Em que situação você tem andado no escuro, sem consultar a Palavra?","Que texto da Bíblia já iluminou uma decisão sua? Agradeça por ele."]},
-{r:"Mateus 11:28",t:"Vinde a mim, todos os que estais cansados e oprimidos, e eu vos aliviarei.",q:["Que peso você está carregando sozinho? Diga o nome dele a Jesus.","O que tem impedido você de ir até ele quando está cansado?","Como seria o seu dia de hoje se você de fato descansasse nele?"]},
-{r:"João 14:6",t:"Disse-lhe Jesus: Eu sou o caminho, e a verdade, e a vida. Ninguém vem ao Pai senão por mim.",q:["Jesus não aponta um caminho, ele é o caminho. O que isso muda na forma como você o segue?","Em que área você tem buscado outros caminhos antes de buscar a Jesus?","Quem você conhece que está procurando um caminho? Ore por essa pessoa agora."]},
-{r:"Filipenses 4:6",t:"Não estejais inquietos por coisa alguma; antes, as vossas petições sejam em tudo conhecidas diante de Deus, pela oração e súplicas, com ação de graças.",q:["O que tem deixado você inquieto? Transforme isso em oração, passo a passo.","Cite três motivos de gratidão que você encontra nesta caminhada.","Que pedido você ainda não teve coragem de apresentar a Deus?"]},
-{r:"Josué 1:9",t:"Não to mandei eu? Esforça-te e tem bom ânimo; não pasmes, nem te espantes, porque o Senhor, teu Deus, é contigo, por onde quer que andares.",q:["Qual desafio à sua frente pede coragem?","Ele é contigo por onde quer que andares. Em que lugar você mais precisa lembrar disso?","Que passo de obediência você tem adiado por medo?"]},
-{r:"Salmos 37:5",t:"Entrega o teu caminho ao Senhor; confia nele, e ele tudo fará.",q:["Que plano você ainda segura com as duas mãos? Como seria entregá-lo?","Qual é a diferença entre entregar e apenas desistir?","Depois de entregar, o que cabe a você fazer hoje?"]},
-{r:"Lamentações 3:22-23",t:"As misericórdias do Senhor são a causa de não sermos consumidos; porque as suas misericórdias não têm fim. Novas são cada manhã; grande é a tua fidelidade.",q:["Que misericórdia nova você recebeu hoje?","Existe alguma culpa de ontem que você trouxe para hoje? Deixe-a neste trecho do caminho.","A quem você pode oferecer a mesma misericórdia que recebeu?"]},
-{r:"Romanos 8:28",t:"E sabemos que todas as coisas contribuem juntamente para o bem daqueles que amam a Deus, daqueles que são chamados por seu decreto.",q:["Que situação difícil você ainda não consegue enxergar como algo que coopera para o bem?","Lembre um momento duro do passado em que Deus trouxe algo bom. O que você aprendeu ali?","Como essa promessa muda a forma como você enfrenta esta semana?"]},
-{r:"Gênesis 5:24",t:"E andou Enoque com Deus; e não se viu mais, porquanto Deus para si o tomou.",q:["O que significa andar com Deus em um dia comum como hoje?","O que tem feito você andar à frente de Deus, ou ficar para trás?","Se alguém resumisse a sua vida em uma frase, o que você gostaria que ela dissesse?"]},
-{r:"Salmos 121:1-2",t:"Elevo os olhos para os montes: de onde me virá o socorro? O meu socorro vem do Senhor, que fez o céu e a terra.",q:["Olhe ao redor por um instante. O que a criação diz a você sobre quem socorre?","De onde você costuma esperar socorro antes de esperar de Deus?","Em que você precisa de socorro hoje? Peça com simplicidade."]},
-{r:"Mateus 6:33",t:"Mas buscai primeiro o Reino de Deus, e a sua justiça, e todas essas coisas vos serão acrescentadas.",q:["O que tem ocupado o primeiro lugar nos seus pensamentos ultimamente?","Como seria buscar o Reino primeiro na sua agenda de amanhã?","Que preocupação com o sustento você pode confiar a Deus agora?"]},
-{r:"2 Coríntios 5:7",t:"Porque andamos por fé e não por vista.",q:["Em que situação você está exigindo ver antes de crer?","Que passo de fé Deus tem pedido a você?","Lembre uma vez em que você andou por fé e Deus se mostrou fiel."]},
-{r:"Gálatas 5:25",t:"Se vivemos no Espírito, andemos também no Espírito.",q:["Em que momento do seu dia você mais se esquece de depender do Espírito?","Qual fruto do Espírito você gostaria de ver crescer em você?","Que atitude de hoje precisa ser ajustada para acompanhar o passo do Espírito?"]},
-{r:"Salmos 16:11",t:"Far-me-ás ver a vereda da vida; na tua presença há abundância de alegrias; à tua mão direita há delícias perpetuamente.",q:["Onde você tem procurado alegria fora da presença de Deus?","Quando foi a última vez que você sentiu alegria na presença dele? O que havia de diferente?","Como você pode buscar a presença de Deus no meio da rotina, e não só nos momentos separados?"]},
-{r:"Isaías 41:10",t:"Não temas, porque eu sou contigo; não te assombres, porque eu sou o teu Deus; eu te esforço, e te ajudo, e te sustento com a destra da minha justiça.",q:["Qual é o seu maior medo hoje? Diga-o a Deus em voz baixa.","Ele promete fortalecer, ajudar e sustentar. De qual dos três você mais precisa?","Como você agiria nesta semana se acreditasse de verdade que ele está com você?"]},
-{r:"João 15:5",t:"Eu sou a videira, vós, as varas; quem está em mim, e eu nele, este dá muito fruto, porque sem mim nada podereis fazer.",q:["O que você tem tentado fazer sem ele?","O que ajuda você a permanecer em Cristo ao longo do dia?","Que fruto as pessoas mais próximas têm colhido da sua vida?"]},
-{r:"Salmos 139:23-24",t:"Sonda-me, ó Deus, e conhece o meu coração; prova-me e conhece os meus pensamentos. E vê se há em mim algum caminho mau e guia-me pelo caminho eterno.",q:["Faça dessa oração a sua. O que Deus traz à sua mente?","Existe um pensamento que tem se repetido e que precisa ser levado a ele?","Que caminho você precisa deixar para seguir o caminho eterno?"]},
-{r:"1 Pedro 5:7",t:"Lançando sobre ele toda a vossa ansiedade, porque ele tem cuidado de vós.",q:["Diga, uma a uma, as ansiedades que você carrega e lance cada uma sobre ele.","Que prova você já tem de que ele cuida de você?","O que você costuma pegar de volta depois de entregar? Por quê?"]},
-{r:"Salmos 27:1",t:"O Senhor é a minha luz e a minha salvação; a quem temerei? O Senhor é a força da minha vida; de quem me recearei?",q:["De quem ou de que você tem tido receio?","Onde você precisa de luz para enxergar melhor uma situação?","Como seria enfrentar o seu dia sabendo que ele é a força da sua vida?"]},
-{r:"Efésios 5:2",t:"E andai em amor, como também Cristo vos amou e se entregou a si mesmo por nós, em oferta e sacrifício a Deus, em cheiro suave.",q:["Quem é difícil de amar na sua vida agora? Ore por essa pessoa.","O amor de Cristo foi entrega. O que você pode entregar por alguém esta semana?","Em que relacionamento você tem andado por obrigação, e não por amor?"]},
-{r:"Salmos 118:24",t:"Este é o dia que fez o Senhor; regozijemo-nos e alegremo-nos nele.",q:["O que há de bom neste dia que você ainda não agradeceu?","O que costuma roubar a sua alegria logo cedo?","Como você pode levar alegria para alguém ainda hoje?"]},
-{r:"Jeremias 29:11",t:"Porque eu bem sei os pensamentos que penso de vós, diz o Senhor; pensamentos de paz e não de mal, para vos dar o fim que esperais.",q:["Que parte do seu futuro mais preocupa você?","O que muda quando você lembra que os pensamentos de Deus a seu respeito são de paz?","Em que você precisa confiar no tempo de Deus?"]},
-{r:"Deuteronômio 31:8",t:"O Senhor, pois, é aquele que vai adiante de ti; ele será contigo, não te deixará, nem te desamparará; não temas, nem te espantes.",q:["Que lugar novo você está prestes a pisar? Deus já está lá.","Em que momento você se sentiu desamparado? Converse com Deus sobre isso.","Como essa promessa encoraja você a dar o próximo passo?"]},
-{r:"Colossenses 2:6",t:"Como, pois, recebestes o Senhor Jesus Cristo, assim também andai nele.",q:["Como foi o dia em que você recebeu a Cristo? O que havia no seu coração?","O que esfriou desde então e precisa ser reavivado?","O que significa andar nele nas escolhas pequenas de hoje?"]},
-{r:"Salmos 34:8",t:"Provai e vede que o Senhor é bom; bem-aventurado o homem que nele confia.",q:["Em que você já provou a bondade de Deus na última semana?","Em que área você ainda duvida de que ele é bom?","Quem precisa ouvir de você um testemunho da bondade de Deus?"]},
-{r:"Lucas 24:15",t:"E aconteceu que, indo eles falando entre si e fazendo perguntas um ao outro, o mesmo Jesus se aproximou e ia com eles.",q:["No caminho de Emaús, Jesus andou com eles sem ser reconhecido. Onde ele pode estar andando com você sem que você perceba?","Que conversa você gostaria de ter com Jesus neste caminho? Comece agora.","O que faz o seu coração arder quando você ouve a Palavra?"]}
+{r:"Salmos 23:1",t:"O Senhor é o meu pastor; nada me faltará.",e:"Davi foi pastor antes de ser rei e sabia o quanto uma ovelha depende de quem a guia. Ao chamar Deus de pastor, ele declara que quem é cuidado por Deus tem o necessário, mesmo quando não tem tudo o que deseja.",q:["Em que área da sua vida você tem sentido falta de alguma coisa? Como seria deixar o Pastor cuidar dela?","Para onde o Pastor tem conduzido você nesta fase, mesmo que você ainda não entenda o caminho?","Quem ao seu redor precisa conhecer esse Pastor? O que você pode fazer por essa pessoa hoje?"]},
+{r:"Salmos 46:10",t:"Aquietai-vos e sabei que eu sou Deus; serei exaltado entre as nações; serei exaltado sobre a terra.",e:"O salmo fala de terra que treme e de nações em tumulto. No meio do barulho, Deus manda parar de lutar e lembrar quem ele é: a paz vem de saber quem governa, e não de ter tudo sob controle.",q:["O que mais faz barulho dentro de você hoje? Entregue isso a Deus enquanto caminha.","O que muda numa preocupação sua quando você lembra que ele é Deus e você não é?","Como você pode guardar alguns minutos de silêncio diante de Deus todos os dias desta semana?"]},
+{r:"Provérbios 3:5-6",t:"Confia no Senhor de todo o teu coração e não te estribes no teu próprio entendimento. Reconhece-o em todos os teus caminhos, e ele endireitará as tuas veredas.",e:"Estribar-se é apoiar o peso do corpo em alguma coisa. O texto convida a apoiar o coração inteiro em Deus, e não só no que conseguimos entender, e promete que ele endireita o caminho de quem o reconhece em cada passo.",q:["Em qual decisão você está se apoiando só no seu próprio entendimento?","Que caminho da sua vida você ainda não apresentou a Deus?","Lembre uma vereda torta que Deus já endireitou. O que isso diz sobre a de agora?"]},
+{r:"Isaías 40:31",t:"Mas os que esperam no Senhor renovarão as suas forças e subirão com asas como águias; correrão e não se cansarão; caminharão e não se fatigarão.",e:"Isaías escreve a um povo cansado e longe de casa. A promessa é para quem espera no Senhor: a força é renovada por ele, o bastante para voar, para correr e para o mais comum, que é continuar caminhando.",q:["O que tem cansado você por dentro? Fale disso com Deus neste trecho.","Esperar no Senhor é diferente de ficar parado. Como você pode esperar nele de forma ativa?","Onde você precisa de força renovada para continuar caminhando, e não desistir?"]},
+{r:"Miqueias 6:8",t:"Ele te declarou, ó homem, o que é bom; e que é o que o Senhor pede de ti, senão que pratiques a justiça, e ames a beneficência, e andes humildemente com o teu Deus?",e:"O povo perguntava que sacrifício agradaria a Deus. A resposta é simples e exigente: mais do que ofertas, Deus pede uma vida de justiça, de bondade e um andar humilde ao lado dele.",q:["Onde você pode praticar a justiça hoje, de um jeito concreto?","A quem você pode mostrar bondade esta semana sem esperar nada em troca?","O que significa, para você, andar humildemente com Deus no seu trabalho e na sua casa?"]},
+{r:"Salmos 119:105",t:"Lâmpada para os meus pés é tua palavra e luz, para o meu caminho.",e:"Nos tempos bíblicos, a lâmpada era uma pequena chama de azeite, que iluminava só alguns passos à frente. A Palavra faz isso: nem sempre mostra a estrada inteira, mas dá luz suficiente para o próximo passo.",q:["Uma lâmpada ilumina só o próximo passo. Qual é o próximo passo que Deus já mostrou a você?","Em que situação você tem andado no escuro, sem consultar a Palavra?","Que texto da Bíblia já iluminou uma decisão sua? Agradeça por ele."]},
+{r:"Mateus 11:28",t:"Vinde a mim, todos os que estais cansados e oprimidos, e eu vos aliviarei.",e:"Jesus fala a pessoas esmagadas por cobranças e por regras religiosas. O convite é para ir até ele, e o alívio que ele promete é a sua própria companhia.",q:["Que peso você está carregando sozinho? Diga o nome dele a Jesus.","O que tem impedido você de ir até ele quando está cansado?","Como seria o seu dia de hoje se você de fato descansasse nele?"]},
+{r:"João 14:6",t:"Disse-lhe Jesus: Eu sou o caminho, e a verdade, e a vida. Ninguém vem ao Pai senão por mim.",e:"Tomé tinha acabado de dizer que não sabia o caminho. Jesus responde que o caminho é uma pessoa: chega-se ao Pai andando com ele.",q:["Jesus não aponta um caminho, ele é o caminho. O que isso muda na forma como você o segue?","Em que área você tem buscado outros caminhos antes de buscar a Jesus?","Quem você conhece que está procurando um caminho? Ore por essa pessoa agora."]},
+{r:"Filipenses 4:6",t:"Não estejais inquietos por coisa alguma; antes, as vossas petições sejam em tudo conhecidas diante de Deus, pela oração e súplicas, com ação de graças.",e:"Paulo escreve da prisão e, mesmo assim, fala de paz. Ele ensina a trocar a inquietação pela oração, levando tudo a Deus com gratidão.",q:["O que tem deixado você inquieto? Transforme isso em oração, passo a passo.","Cite três motivos de gratidão que você encontra nesta caminhada.","Que pedido você ainda não teve coragem de apresentar a Deus?"]},
+{r:"Josué 1:9",t:"Não to mandei eu? Esforça-te e tem bom ânimo; não pasmes, nem te espantes, porque o Senhor, teu Deus, é contigo, por onde quer que andares.",e:"Moisés havia morrido, e Josué assumia a tarefa de conduzir o povo. A coragem que Deus ordena se apoia na presença dele, que acompanha Josué aonde ele for.",q:["Qual desafio à sua frente pede coragem?","Ele é contigo por onde quer que andares. Em que lugar você mais precisa lembrar disso?","Que passo de obediência você tem adiado por medo?"]},
+{r:"Salmos 37:5",t:"Entrega o teu caminho ao Senhor; confia nele, e ele tudo fará.",e:"Entregar, no hebraico, traz a ideia de rolar um peso para cima de outra pessoa. O salmo convida a rolar o caminho inteiro sobre o Senhor e a confiar que ele age.",q:["Que plano você ainda segura com as duas mãos? Como seria entregá-lo?","Qual é a diferença entre entregar e apenas desistir?","Depois de entregar, o que cabe a você fazer hoje?"]},
+{r:"Lamentações 3:22-23",t:"As misericórdias do Senhor são a causa de não sermos consumidos; porque as suas misericórdias não têm fim. Novas são cada manhã; grande é a tua fidelidade.",e:"Jeremias escreve entre as ruínas de Jerusalém. No ponto mais escuro do livro, ele se lembra de que a misericórdia de Deus não acabou e de que ela se renova a cada manhã.",q:["Que misericórdia nova você recebeu hoje?","Existe alguma culpa de ontem que você trouxe para hoje? Deixe-a neste trecho do caminho.","A quem você pode oferecer a mesma misericórdia que recebeu?"]},
+{r:"Romanos 8:28",t:"E sabemos que todas as coisas contribuem juntamente para o bem daqueles que amam a Deus, daqueles que são chamados por seu decreto.",e:"Paulo não diz que todas as coisas são boas. Ele diz que Deus faz todas elas cooperarem para o bem dos que o amam, até as que hoje não fazem sentido.",q:["Que situação difícil você ainda não consegue enxergar como algo que coopera para o bem?","Lembre um momento duro do passado em que Deus trouxe algo bom. O que você aprendeu ali?","Como essa promessa muda a forma como você enfrenta esta semana?"]},
+{r:"Gênesis 5:24",t:"E andou Enoque com Deus; e não se viu mais, porquanto Deus para si o tomou.",e:"Numa lista de gerações em que todos viveram e morreram, Enoque se destaca por uma única frase: andou com Deus. A vida dele é lembrada pela companhia que teve.",q:["O que significa andar com Deus em um dia comum como hoje?","O que tem feito você andar à frente de Deus, ou ficar para trás?","Se alguém resumisse a sua vida em uma frase, o que você gostaria que ela dissesse?"]},
+{r:"Salmos 121:1-2",t:"Elevo os olhos para os montes: de onde me virá o socorro? O meu socorro vem do Senhor, que fez o céu e a terra.",e:"Este é um cântico de peregrinos que subiam a Jerusalém por caminhos de montanha. Olhando para os montes, o peregrino lembra que o socorro vem daquele que os criou.",q:["Olhe ao redor por um instante. O que a criação diz a você sobre quem socorre?","De onde você costuma esperar socorro antes de esperar de Deus?","Em que você precisa de socorro hoje? Peça com simplicidade."]},
+{r:"Mateus 6:33",t:"Mas buscai primeiro o Reino de Deus, e a sua justiça, e todas essas coisas vos serão acrescentadas.",e:"No Sermão do Monte, Jesus fala a pessoas preocupadas com comida e com roupa. Ele não despreza essas necessidades e ensina uma ordem: primeiro o Reino, e o Pai cuida do restante.",q:["O que tem ocupado o primeiro lugar nos seus pensamentos ultimamente?","Como seria buscar o Reino primeiro na sua agenda de amanhã?","Que preocupação com o sustento você pode confiar a Deus agora?"]},
+{r:"2 Coríntios 5:7",t:"Porque andamos por fé e não por vista.",e:"Paulo fala da vida presente como uma caminhada longe de casa. Andar por fé é dar os passos confiando no que Deus disse, mesmo sem enxergar ainda o fim do caminho.",q:["Em que situação você está exigindo ver antes de crer?","Que passo de fé Deus tem pedido a você?","Lembre uma vez em que você andou por fé e Deus se mostrou fiel."]},
+{r:"Gálatas 5:25",t:"Se vivemos no Espírito, andemos também no Espírito.",e:"Paulo acabou de descrever o fruto do Espírito. Agora ele diz que quem recebeu a vida do Espírito deve acertar o passo com ele, como quem caminha ao lado de alguém.",q:["Em que momento do seu dia você mais se esquece de depender do Espírito?","Qual fruto do Espírito você gostaria de ver crescer em você?","Que atitude de hoje precisa ser ajustada para acompanhar o passo do Espírito?"]},
+{r:"Salmos 16:11",t:"Far-me-ás ver a vereda da vida; na tua presença há abundância de alegrias; à tua mão direita há delícias perpetuamente.",e:"Davi termina o salmo com confiança: Deus mostra o caminho da vida, e a alegria plena está na presença dele, em qualquer circunstância.",q:["Onde você tem procurado alegria fora da presença de Deus?","Quando foi a última vez que você sentiu alegria na presença dele? O que havia de diferente?","Como você pode buscar a presença de Deus no meio da rotina, e não só nos momentos separados?"]},
+{r:"Isaías 41:10",t:"Não temas, porque eu sou contigo; não te assombres, porque eu sou o teu Deus; eu te esforço, e te ajudo, e te sustento com a destra da minha justiça.",e:"Deus fala a um povo pequeno e assustado no meio de grandes impérios. O motivo para não temer é a presença dele, com três promessas: fortalecer, ajudar e sustentar.",q:["Qual é o seu maior medo hoje? Diga-o a Deus em voz baixa.","Ele promete fortalecer, ajudar e sustentar. De qual dos três você mais precisa?","Como você agiria nesta semana se acreditasse de verdade que ele está com você?"]},
+{r:"João 15:5",t:"Eu sou a videira, vós, as varas; quem está em mim, e eu nele, este dá muito fruto, porque sem mim nada podereis fazer.",e:"Na véspera da cruz, Jesus usa a imagem da videira. O ramo dá fruto porque permanece ligado à videira, e não por esforço próprio.",q:["O que você tem tentado fazer sem ele?","O que ajuda você a permanecer em Cristo ao longo do dia?","Que fruto as pessoas mais próximas têm colhido da sua vida?"]},
+{r:"Salmos 139:23-24",t:"Sonda-me, ó Deus, e conhece o meu coração; prova-me e conhece os meus pensamentos. E vê se há em mim algum caminho mau e guia-me pelo caminho eterno.",e:"Davi começa este salmo dizendo que Deus já o conhece por inteiro. No fim, ele transforma isso em pedido: convida Deus a examinar o seu coração e a guiá-lo pelo caminho que permanece.",q:["Faça dessa oração a sua. O que Deus traz à sua mente?","Existe um pensamento que tem se repetido e que precisa ser levado a ele?","Que caminho você precisa deixar para seguir o caminho eterno?"]},
+{r:"1 Pedro 5:7",t:"Lançando sobre ele toda a vossa ansiedade, porque ele tem cuidado de vós.",e:"Pedro escreve a cristãos que sofriam. Lançar é um gesto decidido, de quem tira o peso das costas e o coloca sobre outro, e a razão é simples: Deus se importa com você.",q:["Diga, uma a uma, as ansiedades que você carrega e lance cada uma sobre ele.","Que prova você já tem de que ele cuida de você?","O que você costuma pegar de volta depois de entregar? Por quê?"]},
+{r:"Salmos 27:1",t:"O Senhor é a minha luz e a minha salvação; a quem temerei? O Senhor é a força da minha vida; de quem me recearei?",e:"Davi estava cercado de inimigos. Ele não nega o perigo e responde ao medo lembrando quem Deus é para ele: luz, salvação e força.",q:["De quem ou de que você tem tido receio?","Onde você precisa de luz para enxergar melhor uma situação?","Como seria enfrentar o seu dia sabendo que ele é a força da sua vida?"]},
+{r:"Efésios 5:2",t:"E andai em amor, como também Cristo vos amou e se entregou a si mesmo por nós, em oferta e sacrifício a Deus, em cheiro suave.",e:"Paulo descreve a vida cristã como um andar. O modelo desse andar é o amor de Cristo, que se entregou por nós.",q:["Quem é difícil de amar na sua vida agora? Ore por essa pessoa.","O amor de Cristo foi entrega. O que você pode entregar por alguém esta semana?","Em que relacionamento você tem andado por obrigação, e não por amor?"]},
+{r:"Salmos 118:24",t:"Este é o dia que fez o Senhor; regozijemo-nos e alegremo-nos nele.",e:"Este salmo era cantado nas festas de Israel, celebrando o livramento de Deus. O dia de hoje também foi feito por ele, e isso já é motivo de alegria.",q:["O que há de bom neste dia que você ainda não agradeceu?","O que costuma roubar a sua alegria logo cedo?","Como você pode levar alegria para alguém ainda hoje?"]},
+{r:"Jeremias 29:11",t:"Porque eu bem sei os pensamentos que penso de vós, diz o Senhor; pensamentos de paz e não de mal, para vos dar o fim que esperais.",e:"Essas palavras foram escritas a um povo exilado na Babilônia, que ainda esperaria muitos anos pela volta. Mesmo ali, Deus afirma que os seus planos para eles eram de paz e de futuro.",q:["Que parte do seu futuro mais preocupa você?","O que muda quando você lembra que os pensamentos de Deus a seu respeito são de paz?","Em que você precisa confiar no tempo de Deus?"]},
+{r:"Deuteronômio 31:8",t:"O Senhor, pois, é aquele que vai adiante de ti; ele será contigo, não te deixará, nem te desamparará; não temas, nem te espantes.",e:"Moisés se despede do povo e de Josué às portas da terra prometida. A promessa é que o Senhor vai à frente e também acompanha, e por isso não é preciso temer.",q:["Que lugar novo você está prestes a pisar? Deus já está lá.","Em que momento você se sentiu desamparado? Converse com Deus sobre isso.","Como essa promessa encoraja você a dar o próximo passo?"]},
+{r:"Colossenses 2:6",t:"Como, pois, recebestes o Senhor Jesus Cristo, assim também andai nele.",e:"Os colossenses receberam a Cristo pela fé. Paulo ensina que a caminhada continua do mesmo jeito que começou: dependendo dele a cada passo.",q:["Como foi o dia em que você recebeu a Cristo? O que havia no seu coração?","O que esfriou desde então e precisa ser reavivado?","O que significa andar nele nas escolhas pequenas de hoje?"]},
+{r:"Salmos 34:8",t:"Provai e vede que o Senhor é bom; bem-aventurado o homem que nele confia.",e:"Davi escreveu este salmo depois de ser livrado de um grande perigo. Ele convida a experimentar pessoalmente que o Senhor é bom, e não só ouvir dizer.",q:["Em que você já provou a bondade de Deus na última semana?","Em que área você ainda duvida de que ele é bom?","Quem precisa ouvir de você um testemunho da bondade de Deus?"]},
+{r:"Lucas 24:15",t:"E aconteceu que, indo eles falando entre si e fazendo perguntas um ao outro, o mesmo Jesus se aproximou e ia com eles.",e:"Dois discípulos voltavam tristes de Jerusalém, depois da cruz. Jesus ressuscitado se aproxima e caminha com eles, mesmo antes de ser reconhecido.",q:["No caminho de Emaús, Jesus andou com eles sem ser reconhecido. Onde ele pode estar andando com você sem que você perceba?","Que conversa você gostaria de ter com Jesus neste caminho? Comece agora.","O que faz o seu coração arder quando você ouve a Palavra?"]}
 ];
 const EXTRA=["Qual palavra desse texto ficou mais forte em você até aqui?","Repita o versículo de memória. Que parte escapou, e o que ela diz a você?","Por quem você pode orar agora, a partir do que leu?","O que essa Palavra pede que você faça ainda hoje?","Pelo que você pode agradecer a Deus neste trecho do caminho?","Com quem você pode compartilhar essa Palavra hoje?"];
 
@@ -222,9 +228,9 @@ function view(id){ for(const v of ['home','walk','done']) $(v).hidden=v!==id; }
 
 /* ---------- início ---------- */
 $('today').textContent=now0.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
-$('vText').textContent=verse.t; $('vRef').textContent=verse.r;
+$('vWhy').textContent=verse.e; $('vText').textContent=verse.t; $('vRef').textContent=verse.r;
 $('chipRef').textContent=verse.r; $('chipText').textContent=verse.t;
-$('listen').onclick=()=>narrate('v',verse.t);
+$('listen').onclick=()=>narrate(opening());
 $('chip').onclick=()=>{ const s=$('chipText'); s.hidden=!s.hidden; $('chip').setAttribute('aria-expanded',!s.hidden); };
 
 /* ---------- mapa: Leaflet se carregou, senão desenho simples ---------- */
@@ -308,28 +314,73 @@ async function startMotion(){
 /* ---------- perguntas a cada quilômetro ---------- */
 function question(n){ return n<=verse.q.length?verse.q[n-1]:EXTRA[(n-verse.q.length-1)%EXTRA.length]; }
 const VI=doy%V.length, player=new Audio();
-function stopVoice(){ try{ player.pause(); speechSynthesis.cancel(); }catch(_){} }
-// voz gravada em audio/<dia>-<trecho>.mp3; se o arquivo não existir, cai na voz do aparelho
-function narrate(key,text){
-  if(!voiceOn) return; stopVoice();
-  if(!key){ speak(text); return; }
-  let fell=false; const fb=()=>{ if(!fell){ fell=true; speak(text); } };
-  player.onerror=fb; player.src='audio/'+VI+'-'+key+'.mp3'; player.play().catch(fb);
+let voiceRun=0;
+function stopVoice(){ voiceRun++; try{ player.pause(); speechSynthesis.cancel(); }catch(_){} duck(false); }
+// um trecho: voz gravada em audio/<dia>-<trecho>.mp3; se o arquivo não existir, cai na voz do aparelho, mais devagar
+function clip(key,text){
+  return new Promise(res=>{
+    let done=false; const end=()=>{ if(!done){ done=true; res(); } };
+    const tts=()=>{
+      if(!('speechSynthesis' in window)) return end();
+      try{ const u=new SpeechSynthesisUtterance(text); u.lang='pt-BR'; u.rate=.82; u.onend=u.onerror=end;
+        speechSynthesis.speak(u); setTimeout(end,text.length*130+5000); }catch(_){ end(); }
+    };
+    if(!key) return tts();
+    let fell=false; const fb=()=>{ if(!fell){ fell=true; tts(); } };
+    player.onended=end; player.onerror=fb; player.src='audio/'+(key[0]==='x'?key:VI+'-'+key)+'.mp3'; player.play().catch(fb);
+  });
 }
-function speak(t){
-  if(!voiceOn||!('speechSynthesis' in window)) return;
-  try{ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t); u.lang='pt-BR'; u.rate=.95; speechSynthesis.speak(u); }catch(_){}
+// narra os trechos em ordem, com uma pausa entre eles; a música abaixa enquanto a voz fala
+async function narrate(parts){
+  if(!voiceOn) return; stopVoice(); const run=voiceRun; duck(true);
+  for(let i=0;i<parts.length;i++){
+    if(i) await new Promise(r=>setTimeout(r,1500));
+    if(run!==voiceRun) return;
+    await clip(parts[i][0],parts[i][1]);
+    if(run!==voiceRun) return;
+  }
+  duck(false);
 }
+const opening=()=>[['v',verse.r+'. '+verse.t],['e',verse.e]];
+
+/* ---------- música de fundo: acorde longo e suave, gerado no próprio aparelho ---------- */
+const MUSIC=.025; let actx=null, mGain=null, musicOn=true;
+function drone(ctx){
+  const out=ctx.createGain(); out.gain.value=0;
+  const lp=ctx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=900; lp.Q.value=.3;
+  const dl=ctx.createDelay(1); dl.delayTime.value=.47; const fb=ctx.createGain(); fb.gain.value=.35;
+  lp.connect(out); lp.connect(dl); dl.connect(fb); fb.connect(dl); dl.connect(out); out.connect(ctx.destination);
+  // Ré maior com nona; cada nota cresce e some no seu próprio ritmo, entre 19 e 43 segundos
+  [[146.83,.9,23],[220,.7,31],[293.66,.55,19],[369.99,.35,37],[440,.25,29],[329.63,.3,43]].forEach(([f,a,per])=>{
+    for(const det of [-4,4]){
+      const o=ctx.createOscillator(); o.frequency.value=f; o.detune.value=det;
+      const g=ctx.createGain(); g.gain.value=a*.5;
+      const l=ctx.createOscillator(); l.frequency.value=1/per; const lg=ctx.createGain(); lg.gain.value=a*.35;
+      l.connect(lg); lg.connect(g.gain); o.connect(g); g.connect(lp); o.start(); l.start();
+    }
+  });
+  return out;
+}
+function fade(v,t){ if(mGain) mGain.gain.setTargetAtTime(v,actx.currentTime,t||1.5); }
+function musicStart(){
+  if(!musicOn) return;
+  try{ if(!actx){ const AC=window.AudioContext||window.webkitAudioContext; if(!AC) return; actx=new AC(); mGain=drone(actx); }
+    actx.resume(); fade(MUSIC,2.5); }catch(_){}
+}
+function musicStop(){ fade(0,.8); }
+function duck(on){ if(musicOn&&state==='run') fade(on?MUSIC*.35:MUSIC,.6); }
 function ask(n){
   const q=question(n);
   $('askKm').textContent=(KM===1000?'Quilômetro '+n:'Pergunta '+n);
   $('askText').textContent=q; $('ask').hidden=false; $('msg').hidden=true;
   try{ navigator.vibrate?.([250,120,250]); }catch(_){}
-  narrate(n<=verse.q.length?'q'+n:null,q);
+  narrate([[n<=verse.q.length?'q'+n:'x'+((n-verse.q.length-1)%EXTRA.length+1),q]]);
 }
 $('askOk').onclick=()=>{ $('ask').hidden=true; stopVoice(); };
 $('voice').onclick=()=>{ voiceOn=!voiceOn; $('voice').textContent=voiceOn?'Voz ligada':'Voz desligada'; $('voice').setAttribute('aria-pressed',voiceOn);
   if(!voiceOn) stopVoice(); };
+$('music').onclick=()=>{ musicOn=!musicOn; $('music').textContent=musicOn?'Música ligada':'Música desligada'; $('music').setAttribute('aria-pressed',musicOn);
+  if(musicOn){ if(state==='run') musicStart(); } else fade(0,.5); };
 
 /* ---------- controle da caminhada ---------- */
 function curSteps(){ return motionSeen?steps:Math.round(dist/STRIDE); }
@@ -373,12 +424,12 @@ function begin(a){
   startMotion(); keepAwake();
   state='run'; lastTick=lastFix=Date.now(); timer=setInterval(tick,1000); $('main').textContent='Pausar'; resetEnd(); render();
   if(!map) drawCanvas();
-  if(!a) narrate('v',verse.t);
+  musicStart(); if(!a) narrate(opening());
 }
 $('go').onclick=()=>begin(null);
 $('main').onclick=()=>{
-  if(state==='run'){ state='pause'; clearInterval(timer); $('main').textContent='Continuar'; }
-  else{ state='run'; lastTick=lastFix=Date.now(); timer=setInterval(tick,1000); $('main').textContent='Pausar'; keepAwake(); }
+  if(state==='run'){ state='pause'; clearInterval(timer); $('main').textContent='Continuar'; musicStop(); }
+  else{ state='run'; lastTick=lastFix=Date.now(); timer=setInterval(tick,1000); $('main').textContent='Pausar'; keepAwake(); musicStart(); }
 };
 let endArmed=0;
 function resetEnd(){ endArmed=0; $('end').textContent='Encerrar'; }
@@ -387,7 +438,7 @@ $('end').onclick=()=>{
   clearTimeout(endArmed); resetEnd(); clearInterval(timer);
   if(watchId!=null){ navigator.geolocation.clearWatch(watchId); watchId=null; }
   try{ wake?.release(); }catch(_){} stopVoice();
-  state='idle';
+  state='idle'; musicStop();
   const w={t:Date.now(),m:Math.round(dist),steps:curSteps(),secs:Math.round(elapsed),r:verse.r,v:verse.t,pts:slim(pts)};
   keep(w); showDone(w);
 };
