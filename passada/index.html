@@ -3,99 +3,247 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#10231c">
-<title>Passada</title>
+<meta name="theme-color" content="#22335a">
+<title>Caminhando com Deus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
-/* Layout: mapa em cima ocupando o que sobra, painel de números e botões fixo embaixo, ao alcance do polegar. */
+/* Conceito: o amanhecer. Céu de antes do sol no topo, a Palavra no centro, o caminho embaixo. */
 :root{
-  --bg:#10231c; --panel:#17352a; --line:#2a5242; --fg:#eef6f0; --muted:#9dbcab;
-  --go:#ffb02e; --stop:#ff6b5b; --route:#ffb02e;
-  --num:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
-  --txt:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  color-scheme:dark;
+  --bg:#edf1f5; --surface:#ffffff; --ink:#1b2838; --muted:#5d6b7a; --line:#d5dde5;
+  --sun:#d9822b; --sun-ink:#ffffff; --path:#2f6f5e; --stop:#b8452f;
+  --sky1:#22335a; --sky2:#7a5a86; --sky3:#f0a560;
+  --serif:"Newsreader",Georgia,"Times New Roman",serif;
+  --ui:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#111925;--surface:#1a2533;--ink:#e8edf2;--muted:#93a1b0;--line:#2b3848;
+    --sun:#f0a04b;--sun-ink:#1d1305;--path:#6fbf9f;--stop:#ff8a73;color-scheme:dark}
+  .leaflet-tile{filter:brightness(.72) contrast(1.1) saturate(.6)}
 }
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
-body{background:var(--bg);color:var(--fg);font:15px/1.4 var(--txt);display:flex;flex-direction:column;
-  padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
-#mapwrap{flex:1;min-height:180px;position:relative;background:#0b1914}
-#map,#cv{position:absolute;inset:0;width:100%;height:100%}
-#msg{position:absolute;left:12px;right:12px;top:12px;z-index:1000;background:rgba(16,35,28,.92);border:1px solid var(--line);
-  border-radius:10px;padding:10px 12px;font-size:14px}
-#panel{background:var(--panel);border-top:1px solid var(--line);padding:14px max(16px,env(safe-area-inset-right,0)) 16px max(16px,env(safe-area-inset-left,0))}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
-.stat b{display:block;font:600 44px/1 var(--num);font-variant-numeric:tabular-nums;letter-spacing:.01em}
-.stat span{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
-.stat.small b{font-size:28px}
-.btns{display:flex;gap:10px;margin-top:14px}
-button{flex:1;font:600 17px var(--txt);padding:15px 10px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--fg);cursor:pointer}
-button:focus-visible{outline:3px solid var(--fg);outline-offset:2px}
-#main{background:var(--go);color:#201400;border-color:var(--go)}
-#end{color:var(--stop);border-color:var(--stop)}
-#hist{margin-top:14px;border-top:1px solid var(--line);padding-top:10px;max-height:22vh;overflow:auto}
-#hist h2{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 6px;font-weight:500}
-#hist li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;font-variant-numeric:tabular-nums}
-#hist ul{list-style:none;margin:0;padding:0}
-#hist small{color:var(--muted)}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 var(--ui)}
 [hidden]{display:none!important}
+.view{height:100%;display:flex;flex-direction:column}
+.gut{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+button{font:600 17px var(--ui);padding:16px 14px;border-radius:14px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.primary{background:var(--sun);border-color:var(--sun);color:var(--sun-ink)}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+
+/* ---------- início ---------- */
+#home{overflow:auto}
+.sky{background:linear-gradient(180deg,var(--sky1) 0%,var(--sky2) 62%,var(--sky3) 100%);color:#fff;
+  padding-top:calc(env(safe-area-inset-top,0px) + 22px);padding-bottom:104px;position:relative;overflow:hidden}
+.sky>*{position:relative;z-index:1}
+.sky::after{content:"";position:absolute;left:50%;bottom:-84px;width:140px;height:140px;margin-left:-70px;border-radius:50%;
+  background:#ffe2ad;box-shadow:0 0 70px 30px rgba(255,214,150,.55)}
+.sky .eyebrow{opacity:.85}
+.sky h1{font:500 30px/1.1 var(--serif);margin:6px 0 0;letter-spacing:-.01em}
+.word{background:var(--surface);border-radius:22px;margin-top:-28px;padding:26px 24px 24px;position:relative;
+  box-shadow:0 10px 30px rgba(27,40,56,.10)}
+.word .eyebrow{color:var(--sun)}
+.word blockquote{font:400 25px/1.38 var(--serif);margin:14px 0 16px;text-wrap:pretty}
+.word cite{font-style:normal;font-weight:600}
+.word small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.how{color:var(--muted);font-size:15px;margin:20px 4px 0}
+.homebtn{margin-top:18px;display:flex}
+.homebtn button{flex:1;font-size:18px;padding:18px}
+details{margin:22px 0 calc(env(safe-area-inset-bottom,0px) + 24px);border-top:1px solid var(--line);padding-top:12px}
+summary{cursor:pointer;font-weight:600;color:var(--muted);padding:6px 0}
+#histList{list-style:none;margin:6px 0 0;padding:0}
+#histList li{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);
+  font-variant-numeric:tabular-nums;cursor:pointer}
+#histList small{color:var(--muted);text-align:right}
+
+/* ---------- caminhada ---------- */
+#mapwrap{flex:1;min-height:160px;position:relative;background:var(--line)}
+#map,#cv{position:absolute;inset:0;width:100%;height:100%}
+#chip{position:absolute;z-index:1000;top:calc(env(safe-area-inset-top,0px) + 12px);left:12px;right:12px;background:var(--surface);
+  border:0;border-radius:14px;padding:11px 14px;text-align:left;box-shadow:0 4px 16px rgba(27,40,56,.18);font:400 15px/1.35 var(--ui)}
+#chip b{color:var(--sun);font-size:12px;letter-spacing:.12em;text-transform:uppercase;display:block}
+#chip span{font:400 18px/1.35 var(--serif);display:block;margin-top:4px}
+#msg{position:absolute;z-index:1000;left:12px;right:12px;bottom:12px;background:var(--surface);border-radius:12px;padding:10px 13px;
+  font-size:14px;color:var(--muted);box-shadow:0 4px 16px rgba(27,40,56,.18)}
+#ask{position:absolute;z-index:1001;left:12px;right:12px;bottom:12px;background:var(--sky1);color:#fff;border-radius:18px;padding:18px 18px 14px;
+  box-shadow:0 10px 30px rgba(0,0,0,.3)}
+#ask .eyebrow{color:var(--sky3)}
+#ask p{font:400 22px/1.35 var(--serif);margin:8px 0 14px;text-wrap:pretty}
+#ask button{width:100%;border-color:rgba(255,255,255,.35);color:#fff;padding:12px}
+#panel{background:var(--surface);border-radius:22px 22px 0 0;margin-top:-18px;position:relative;z-index:1002;
+  padding-top:18px;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 16px);box-shadow:0 -6px 24px rgba(27,40,56,.10)}
+.big{display:flex;align-items:baseline;gap:8px}
+.big b{font:700 64px/1 var(--ui);font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.big span{color:var(--muted);font-weight:600}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.row b{display:block;font:600 22px/1.1 var(--ui);font-variant-numeric:tabular-nums}
+.row span{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.next{margin-top:14px;font-size:13px;color:var(--muted)}
+.bar{height:6px;border-radius:3px;background:var(--line);margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--path);border-radius:3px;transition:width .4s}
+.btns{display:flex;gap:10px;margin-top:14px}
+.btns button{flex:1}
+#end{color:var(--stop);border-color:var(--stop)}
+#voice{flex:0 0 auto;font-size:14px;padding:16px 12px;color:var(--muted)}
+
+/* ---------- resumo ---------- */
+#done{overflow:auto;align-items:center;padding-top:calc(env(safe-area-inset-top,0px) + 18px);padding-bottom:calc(env(safe-area-inset-bottom,0px) + 20px)}
+#done h2{font:500 26px/1.2 var(--serif);margin:0 0 14px;text-align:center}
+#card{width:100%;max-width:340px;height:auto;border-radius:18px;box-shadow:0 12px 34px rgba(27,40,56,.22);display:block}
+.donebtns{display:flex;flex-direction:column;gap:10px;width:100%;max-width:340px;margin-top:18px}
+#shareNote{color:var(--muted);font-size:13px;text-align:center;max-width:340px;margin:10px 0 0}
 </style>
 </head>
 <body>
-<div id="mapwrap">
-  <div id="map"></div>
-  <canvas id="cv" hidden></canvas>
-  <div id="msg">Toque em Iniciar e permita o acesso à localização. Deixe a tela ligada durante a caminhada.</div>
-</div>
-<section id="panel">
-  <div class="stats">
-    <div class="stat"><b id="km">0,00</b><span>km</span></div>
-    <div class="stat"><b id="steps">0</b><span id="stepsLbl">passos</span></div>
-    <div class="stat small"><b id="time">00:00</b><span>tempo</span></div>
-    <div class="stat small"><b id="pace">--:--</b><span>ritmo min/km</span></div>
+
+<main id="home" class="view">
+  <header class="sky gut">
+    <div class="eyebrow" id="today"></div>
+    <h1>Caminhando com Deus</h1>
+  </header>
+  <div class="gut">
+    <section class="word">
+      <div class="eyebrow">Palavra de hoje</div>
+      <blockquote id="vText"></blockquote>
+      <cite id="vRef"></cite>
+      <small>Almeida Revista e Corrigida</small>
+    </section>
+    <p class="how">Leia devagar, guarde no coração e saia para caminhar. A cada quilômetro chega uma pergunta para aprofundar a meditação.</p>
+    <div class="homebtn"><button id="go" class="primary">Sair para caminhar</button></div>
+    <details id="hist" hidden><summary>Caminhadas anteriores</summary><ul id="histList"></ul></details>
   </div>
-  <div class="btns">
-    <button id="main">Iniciar</button>
-    <button id="end" hidden>Encerrar</button>
+</main>
+
+<main id="walk" class="view" hidden>
+  <div id="mapwrap">
+    <div id="map"></div>
+    <canvas id="cv" hidden></canvas>
+    <button id="chip" aria-expanded="false"><b id="chipRef"></b><span id="chipText" hidden></span></button>
+    <div id="msg" hidden></div>
+    <div id="ask" hidden role="status">
+      <div class="eyebrow" id="askKm"></div>
+      <p id="askText"></p>
+      <button id="askOk">Seguir caminhando</button>
+    </div>
   </div>
-  <div id="hist" hidden><h2>Caminhadas anteriores</h2><ul id="histList"></ul></div>
-</section>
+  <section id="panel" class="gut">
+    <div class="big"><b id="km">0,00</b><span>km</span></div>
+    <div class="row">
+      <div><b id="steps">0</b><span id="stepsLbl">passos</span></div>
+      <div><b id="time">00:00</b><span>tempo</span></div>
+      <div><b id="pace">--:--</b><span>min/km</span></div>
+    </div>
+    <div class="next"><span id="nextLbl"></span><div class="bar"><i id="nextBar"></i></div></div>
+    <div class="btns">
+      <button id="main" class="primary">Pausar</button>
+      <button id="end">Encerrar</button>
+      <button id="voice" aria-pressed="true">Voz ligada</button>
+    </div>
+  </section>
+</main>
+
+<main id="done" class="view gut" hidden>
+  <h2>Caminhada concluída</h2>
+  <canvas id="card" width="1080" height="1350"></canvas>
+  <div class="donebtns">
+    <button id="share" class="primary">Compartilhar</button>
+    <button id="save">Salvar imagem</button>
+    <button id="back">Voltar ao início</button>
+  </div>
+  <p id="shareNote" hidden></p>
+</main>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
+/* ---------- a Palavra: um texto por dia, três perguntas próprias de cada texto ---------- */
+const V=[
+{r:"Salmos 23:1",t:"O Senhor é o meu pastor; nada me faltará.",q:["Em que área da sua vida você tem sentido falta de alguma coisa? Como seria deixar o Pastor cuidar dela?","Para onde o Pastor tem conduzido você nesta fase, mesmo que você ainda não entenda o caminho?","Quem ao seu redor precisa conhecer esse Pastor? O que você pode fazer por essa pessoa hoje?"]},
+{r:"Salmos 46:10",t:"Aquietai-vos e sabei que eu sou Deus; serei exaltado entre as nações; serei exaltado sobre a terra.",q:["O que mais faz barulho dentro de você hoje? Entregue isso a Deus enquanto caminha.","O que muda numa preocupação sua quando você lembra que ele é Deus e você não é?","Como você pode guardar alguns minutos de silêncio diante de Deus todos os dias desta semana?"]},
+{r:"Provérbios 3:5-6",t:"Confia no Senhor de todo o teu coração e não te estribes no teu próprio entendimento. Reconhece-o em todos os teus caminhos, e ele endireitará as tuas veredas.",q:["Em qual decisão você está se apoiando só no seu próprio entendimento?","Que caminho da sua vida você ainda não apresentou a Deus?","Lembre uma vereda torta que Deus já endireitou. O que isso diz sobre a de agora?"]},
+{r:"Isaías 40:31",t:"Mas os que esperam no Senhor renovarão as suas forças e subirão com asas como águias; correrão e não se cansarão; caminharão e não se fatigarão.",q:["O que tem cansado você por dentro? Fale disso com Deus neste trecho.","Esperar no Senhor é diferente de ficar parado. Como você pode esperar nele de forma ativa?","Onde você precisa de força renovada para continuar caminhando, e não desistir?"]},
+{r:"Miqueias 6:8",t:"Ele te declarou, ó homem, o que é bom; e que é o que o Senhor pede de ti, senão que pratiques a justiça, e ames a beneficência, e andes humildemente com o teu Deus?",q:["Onde você pode praticar a justiça hoje, de um jeito concreto?","A quem você pode mostrar bondade esta semana sem esperar nada em troca?","O que significa, para você, andar humildemente com Deus no seu trabalho e na sua casa?"]},
+{r:"Salmos 119:105",t:"Lâmpada para os meus pés é tua palavra e luz, para o meu caminho.",q:["Uma lâmpada ilumina só o próximo passo. Qual é o próximo passo que Deus já mostrou a você?","Em que situação você tem andado no escuro, sem consultar a Palavra?","Que texto da Bíblia já iluminou uma decisão sua? Agradeça por ele."]},
+{r:"Mateus 11:28",t:"Vinde a mim, todos os que estais cansados e oprimidos, e eu vos aliviarei.",q:["Que peso você está carregando sozinho? Diga o nome dele a Jesus.","O que tem impedido você de ir até ele quando está cansado?","Como seria o seu dia de hoje se você de fato descansasse nele?"]},
+{r:"João 14:6",t:"Disse-lhe Jesus: Eu sou o caminho, e a verdade, e a vida. Ninguém vem ao Pai senão por mim.",q:["Jesus não aponta um caminho, ele é o caminho. O que isso muda na forma como você o segue?","Em que área você tem buscado outros caminhos antes de buscar a Jesus?","Quem você conhece que está procurando um caminho? Ore por essa pessoa agora."]},
+{r:"Filipenses 4:6",t:"Não estejais inquietos por coisa alguma; antes, as vossas petições sejam em tudo conhecidas diante de Deus, pela oração e súplicas, com ação de graças.",q:["O que tem deixado você inquieto? Transforme isso em oração, passo a passo.","Cite três motivos de gratidão que você encontra nesta caminhada.","Que pedido você ainda não teve coragem de apresentar a Deus?"]},
+{r:"Josué 1:9",t:"Não to mandei eu? Esforça-te e tem bom ânimo; não pasmes, nem te espantes, porque o Senhor, teu Deus, é contigo, por onde quer que andares.",q:["Qual desafio à sua frente pede coragem?","Ele é contigo por onde quer que andares. Em que lugar você mais precisa lembrar disso?","Que passo de obediência você tem adiado por medo?"]},
+{r:"Salmos 37:5",t:"Entrega o teu caminho ao Senhor; confia nele, e ele tudo fará.",q:["Que plano você ainda segura com as duas mãos? Como seria entregá-lo?","Qual é a diferença entre entregar e apenas desistir?","Depois de entregar, o que cabe a você fazer hoje?"]},
+{r:"Lamentações 3:22-23",t:"As misericórdias do Senhor são a causa de não sermos consumidos; porque as suas misericórdias não têm fim. Novas são cada manhã; grande é a tua fidelidade.",q:["Que misericórdia nova você recebeu hoje?","Existe alguma culpa de ontem que você trouxe para hoje? Deixe-a neste trecho do caminho.","A quem você pode oferecer a mesma misericórdia que recebeu?"]},
+{r:"Romanos 8:28",t:"E sabemos que todas as coisas contribuem juntamente para o bem daqueles que amam a Deus, daqueles que são chamados por seu decreto.",q:["Que situação difícil você ainda não consegue enxergar como algo que coopera para o bem?","Lembre um momento duro do passado em que Deus trouxe algo bom. O que você aprendeu ali?","Como essa promessa muda a forma como você enfrenta esta semana?"]},
+{r:"Gênesis 5:24",t:"E andou Enoque com Deus; e não se viu mais, porquanto Deus para si o tomou.",q:["O que significa andar com Deus em um dia comum como hoje?","O que tem feito você andar à frente de Deus, ou ficar para trás?","Se alguém resumisse a sua vida em uma frase, o que você gostaria que ela dissesse?"]},
+{r:"Salmos 121:1-2",t:"Elevo os meus olhos para os montes; de onde me virá o socorro? O meu socorro vem do Senhor, que fez o céu e a terra.",q:["Olhe ao redor por um instante. O que a criação diz a você sobre quem socorre?","De onde você costuma esperar socorro antes de esperar de Deus?","Em que você precisa de socorro hoje? Peça com simplicidade."]},
+{r:"Mateus 6:33",t:"Mas buscai primeiro o Reino de Deus, e a sua justiça, e todas essas coisas vos serão acrescentadas.",q:["O que tem ocupado o primeiro lugar nos seus pensamentos ultimamente?","Como seria buscar o Reino primeiro na sua agenda de amanhã?","Que preocupação com o sustento você pode confiar a Deus agora?"]},
+{r:"2 Coríntios 5:7",t:"Porque andamos por fé e não por vista.",q:["Em que situação você está exigindo ver antes de crer?","Que passo de fé Deus tem pedido a você?","Lembre uma vez em que você andou por fé e Deus se mostrou fiel."]},
+{r:"Gálatas 5:25",t:"Se vivemos no Espírito, andemos também no Espírito.",q:["Em que momento do seu dia você mais se esquece de depender do Espírito?","Qual fruto do Espírito você gostaria de ver crescer em você?","Que atitude de hoje precisa ser ajustada para acompanhar o passo do Espírito?"]},
+{r:"Salmos 16:11",t:"Far-me-ás ver a vereda da vida; na tua presença há abundância de alegrias; à tua mão direita há delícias perpetuamente.",q:["Onde você tem procurado alegria fora da presença de Deus?","Quando foi a última vez que você sentiu alegria na presença dele? O que havia de diferente?","Como você pode buscar a presença de Deus no meio da rotina, e não só nos momentos separados?"]},
+{r:"Isaías 41:10",t:"Não temas, porque eu sou contigo; não te assombres, porque eu sou o teu Deus; eu te esforço, e te ajudo, e te sustento com a destra da minha justiça.",q:["Qual é o seu maior medo hoje? Diga-o a Deus em voz baixa.","Ele promete fortalecer, ajudar e sustentar. De qual dos três você mais precisa?","Como você agiria nesta semana se acreditasse de verdade que ele está com você?"]},
+{r:"João 15:5",t:"Eu sou a videira, vós, as varas; quem está em mim, e eu nele, este dá muito fruto, porque sem mim nada podereis fazer.",q:["O que você tem tentado fazer sem ele?","O que ajuda você a permanecer em Cristo ao longo do dia?","Que fruto as pessoas mais próximas têm colhido da sua vida?"]},
+{r:"Salmos 139:23-24",t:"Sonda-me, ó Deus, e conhece o meu coração; prova-me e conhece os meus pensamentos. E vê se há em mim algum caminho mau e guia-me pelo caminho eterno.",q:["Faça dessa oração a sua. O que Deus traz à sua mente?","Existe um pensamento que tem se repetido e que precisa ser levado a ele?","Que caminho você precisa deixar para seguir o caminho eterno?"]},
+{r:"1 Pedro 5:7",t:"Lançando sobre ele toda a vossa ansiedade, porque ele tem cuidado de vós.",q:["Diga, uma a uma, as ansiedades que você carrega e lance cada uma sobre ele.","Que prova você já tem de que ele cuida de você?","O que você costuma pegar de volta depois de entregar? Por quê?"]},
+{r:"Salmos 27:1",t:"O Senhor é a minha luz e a minha salvação; a quem temerei? O Senhor é a força da minha vida; de quem me recearei?",q:["De quem ou de que você tem tido receio?","Onde você precisa de luz para enxergar melhor uma situação?","Como seria enfrentar o seu dia sabendo que ele é a força da sua vida?"]},
+{r:"Efésios 5:2",t:"E andai em amor, como também Cristo vos amou e se entregou a si mesmo por nós, em oferta e sacrifício a Deus, em cheiro suave.",q:["Quem é difícil de amar na sua vida agora? Ore por essa pessoa.","O amor de Cristo foi entrega. O que você pode entregar por alguém esta semana?","Em que relacionamento você tem andado por obrigação, e não por amor?"]},
+{r:"Salmos 118:24",t:"Este é o dia que fez o Senhor; regozijemo-nos e alegremo-nos nele.",q:["O que há de bom neste dia que você ainda não agradeceu?","O que costuma roubar a sua alegria logo cedo?","Como você pode levar alegria para alguém ainda hoje?"]},
+{r:"Jeremias 29:11",t:"Porque eu bem sei os pensamentos que penso de vós, diz o Senhor; pensamentos de paz e não de mal, para vos dar o fim que esperais.",q:["Que parte do seu futuro mais preocupa você?","O que muda quando você lembra que os pensamentos de Deus a seu respeito são de paz?","Em que você precisa confiar no tempo de Deus?"]},
+{r:"Deuteronômio 31:8",t:"O Senhor, pois, é aquele que vai adiante de ti; ele será contigo, não te deixará, nem te desamparará; não temas, nem te espantes.",q:["Que lugar novo você está prestes a pisar? Deus já está lá.","Em que momento você se sentiu desamparado? Converse com Deus sobre isso.","Como essa promessa encoraja você a dar o próximo passo?"]},
+{r:"Colossenses 2:6",t:"Como, pois, recebestes o Senhor Jesus Cristo, assim também andai nele.",q:["Como foi o dia em que você recebeu a Cristo? O que havia no seu coração?","O que esfriou desde então e precisa ser reavivado?","O que significa andar nele nas escolhas pequenas de hoje?"]},
+{r:"Salmos 34:8",t:"Provai e vede que o Senhor é bom; bem-aventurado o homem que nele confia.",q:["Em que você já provou a bondade de Deus na última semana?","Em que área você ainda duvida de que ele é bom?","Quem precisa ouvir de você um testemunho da bondade de Deus?"]},
+{r:"Lucas 24:15",t:"E aconteceu que, indo eles falando entre si e fazendo perguntas um ao outro, o mesmo Jesus se aproximou e ia com eles.",q:["No caminho de Emaús, Jesus andou com eles sem ser reconhecido. Onde ele pode estar andando com você sem que você perceba?","Que conversa você gostaria de ter com Jesus neste caminho? Comece agora.","O que faz o seu coração arder quando você ouve a Palavra?"]}
+];
+const EXTRA=["Qual palavra desse texto ficou mais forte em você até aqui?","Repita o versículo de memória. Que parte escapou, e o que ela diz a você?","Por quem você pode orar agora, a partir do que leu?","O que essa Palavra pede que você faça ainda hoje?","Pelo que você pode agradecer a Deus neste trecho do caminho?","Com quem você pode compartilhar essa Palavra hoje?"];
+
 const $=id=>document.getElementById(id);
-const STRIDE=0.75;            // metros por passo, usado quando o celular não entrega o sensor de movimento
-const MAX_ACC=30, MIN_MOVE=4; // ignora leituras de GPS ruins (m) e tremidas menores que 4 m
-let state='idle', pts=[], dist=0, steps=0, elapsed=0, lastTick=0, watchId=null, timer=null, wake=null;
-let motionOn=false, motionSeen=false, grav=9.8, above=false, lastStep=0;
+const now0=new Date(), doy=Math.floor((new Date(now0.getFullYear(),now0.getMonth(),now0.getDate())-new Date(now0.getFullYear(),0,1))/864e5);
+const verse=V[doy%V.length];
+const KM=Math.max(20,+new URLSearchParams(location.search).get('km')||1000); // ?km=50 faz a pergunta vir a cada 50 m, para testar
+const STRIDE=0.75, MAX_ACC=30, MIN_MOVE=4, MAX_SPEED=10;
+let state='idle', pts=[], dist=0, steps=0, elapsed=0, lastTick=0, lastFix=0, watchId=null, timer=null, wake=null, asked=0, voiceOn=true;
+let motionOn=false, motionSeen=false, grav=9.8, above=false, lastStep=0, shown=null;
 
-/* ---------- mapa: Leaflet se carregou, senão desenho simples em canvas ---------- */
+const fmtKm=m=>(m/1000).toFixed(2).replace('.',',');
+const pad=n=>String(n).padStart(2,'0');
+const fmtT=s=>{s=Math.floor(s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return (h?h+':':'')+pad(m)+':'+pad(s%60)};
+const fmtN=n=>n.toLocaleString('pt-BR');
+function view(id){ for(const v of ['home','walk','done']) $(v).hidden=v!==id; }
+
+/* ---------- início ---------- */
+$('today').textContent=now0.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
+$('vText').textContent=verse.t; $('vRef').textContent=verse.r;
+$('chipRef').textContent=verse.r; $('chipText').textContent=verse.t;
+$('chip').onclick=()=>{ const s=$('chipText'); s.hidden=!s.hidden; $('chip').setAttribute('aria-expanded',!s.hidden); };
+
+/* ---------- mapa: Leaflet se carregou, senão desenho simples ---------- */
 let map=null, line=null, dot=null;
-if(window.L){
-  map=L.map('map',{zoomControl:false,attributionControl:true}).setView([-15.78,-47.93],4);
+function initMap(){
+  if(map||!window.L) return;
+  map=L.map('map',{zoomControl:false}).setView([-15.78,-47.93],4);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);
-  line=L.polyline([],{color:'#ffb02e',weight:5}).addTo(map);
-}else{ $('map').hidden=true; $('cv').hidden=false; }
-
+  line=L.polyline([],{color:'#d9822b',weight:6,opacity:.95}).addTo(map);
+}
+function project(P,w,h,padX,padY){
+  const k=Math.cos(P[0][0]*Math.PI/180), xs=P.map(p=>p[1]*k), ys=P.map(p=>p[0]);
+  const minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys);
+  const s=Math.min((w-2*padX)/((maxX-minX)||1e-6),(h-2*padY)/((maxY-minY)||1e-6));
+  const ox=(w-(maxX-minX)*s)/2, oy=(h-(maxY-minY)*s)/2;
+  return P.map((p,i)=>[ox+(xs[i]-minX)*s, h-oy-(ys[i]-minY)*s]);
+}
 function drawCanvas(){
   const c=$('cv'), r=c.getBoundingClientRect(), d=devicePixelRatio||1;
+  if(!r.width) return;
   c.width=r.width*d; c.height=r.height*d;
-  const g=c.getContext('2d'); g.scale(d,d); g.clearRect(0,0,r.width,r.height);
-  if(pts.length<1) return;
-  const lat0=pts[0][0], k=Math.cos(lat0*Math.PI/180);
-  const xs=pts.map(p=>p[1]*k), ys=pts.map(p=>p[0]);
-  const minX=Math.min(...xs), maxX=Math.max(...xs), minY=Math.min(...ys), maxY=Math.max(...ys);
-  const pad=30, s=Math.min((r.width-2*pad)/((maxX-minX)||1e-5),(r.height-2*pad)/((maxY-minY)||1e-5));
-  const X=x=>pad+(x-minX)*s+(r.width-2*pad-(maxX-minX)*s)/2, Y=y=>r.height-pad-(y-minY)*s-(r.height-2*pad-(maxY-minY)*s)/2;
-  g.strokeStyle='#ffb02e'; g.lineWidth=4; g.lineJoin=g.lineCap='round'; g.beginPath();
-  xs.forEach((x,i)=>i?g.lineTo(X(x),Y(ys[i])):g.moveTo(X(x),Y(ys[i]))); g.stroke();
-  g.fillStyle='#eef6f0'; g.beginPath(); g.arc(X(xs.at(-1)),Y(ys.at(-1)),6,0,7); g.fill();
+  const g=c.getContext('2d'); g.scale(d,d);
+  if(!pts.length) return;
+  const q=project(pts,r.width,r.height,40,90);
+  g.strokeStyle='#d9822b'; g.lineWidth=5; g.lineJoin=g.lineCap='round'; g.beginPath();
+  q.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])); g.stroke();
+  const e=q.at(-1); g.fillStyle='#fff'; g.strokeStyle='#22335a'; g.lineWidth=3; g.beginPath(); g.arc(e[0],e[1],7,0,7); g.fill(); g.stroke();
 }
 function showPoint(p,first){
   if(map){
-    line.addLatLng(p);
-    if(!dot) dot=L.circleMarker(p,{radius:7,color:'#10231c',weight:2,fillColor:'#eef6f0',fillOpacity:1}).addTo(map);
-    dot.setLatLng(p);
-    first?map.setView(p,17):map.panTo(p);
+    if(state==='run'||first) { if(state==='run') line.addLatLng(p); }
+    if(!dot) dot=L.circleMarker(p,{radius:8,color:'#22335a',weight:3,fillColor:'#fff',fillOpacity:1}).addTo(map);
+    dot.setLatLng(p); first?map.setView(p,17):map.panTo(p);
   }else drawCanvas();
 }
 
@@ -105,94 +253,189 @@ function hav(a,b){
   const h=Math.sin(dLa/2)**2+Math.cos(a[0]*t)*Math.cos(b[0]*t)*Math.sin(dLo/2)**2;
   return 2*R*Math.asin(Math.sqrt(h));
 }
+let located=false;
 function onPos(e){
-  const {latitude:la,longitude:lo,accuracy:acc}=e.coords, p=[la,lo];
-  if(acc>MAX_ACC){ if(!pts.length) say('Procurando sinal de GPS melhor… (precisão '+Math.round(acc)+' m)'); return; }
+  const {latitude:la,longitude:lo,accuracy:acc}=e.coords, p=[la,lo], t=Date.now();
+  if(acc>MAX_ACC){ if(!located) say('Procurando um sinal de GPS melhor (precisão de '+Math.round(acc)+' m)'); return; }
   say('');
-  if(state!=='run'){ if(!pts.length) showPoint(p,true); return; }
-  if(!pts.length){ pts.push(p); showPoint(p,true); return; }
+  if(state!=='run'){ if(!located){ located=true; showPoint(p,true); } return; }
+  if(!pts.length){ pts.push(p); lastFix=t; showPoint(p,!located); located=true; return; }
   const d=hav(pts.at(-1),p);
   if(d<MIN_MOVE) return;
-  dist+=d; pts.push(p); showPoint(p,false); render();
+  if(d/Math.max(1,(t-lastFix)/1000)>MAX_SPEED){ lastFix=t; return; }   // salto de GPS, não conta
+  lastFix=t; dist+=d; pts.push(p); showPoint(p,false);
+  while(Math.floor(dist/KM)>asked){ asked++; ask(asked); }
+  render();
 }
 function onPosErr(err){
-  say(err.code===1?'Localização bloqueada. Libere a localização para este site nas configurações do navegador.'
-     :'Sem sinal de GPS no momento. Vá para um lugar aberto.');
+  say(err.code===1?'A localização está bloqueada. Libere a localização para este site nas configurações do Chrome.'
+     :'Sem sinal de GPS no momento. Procure um lugar aberto.');
 }
+function say(t){ $('msg').textContent=t; $('msg').hidden=!t||!$('ask').hidden; }
 
 /* ---------- passos pelo acelerômetro ---------- */
 function onMotion(e){
   const a=e.accelerationIncludingGravity; if(!a||a.x==null) return;
   motionSeen=true;
   if(state!=='run') return;
-  const m=Math.hypot(a.x,a.y,a.z);
-  grav=grav*0.9+m*0.1;
-  const d=m-grav, now=performance.now();
-  if(!above&&d>1.3&&now-lastStep>280){ above=true; lastStep=now; steps++; render(); }
+  const m=Math.hypot(a.x,a.y,a.z); grav=grav*0.9+m*0.1;
+  const d=m-grav, n=performance.now();
+  if(!above&&d>1.3&&n-lastStep>280){ above=true; lastStep=n; steps++; render(); }
   else if(above&&d<0.3) above=false;
 }
 async function startMotion(){
   if(motionOn||!('DeviceMotionEvent' in window)) return;
   try{
-    if(typeof DeviceMotionEvent.requestPermission==='function'){
-      if(await DeviceMotionEvent.requestPermission()!=='granted') return;
-    }
+    if(typeof DeviceMotionEvent.requestPermission==='function'&&await DeviceMotionEvent.requestPermission()!=='granted') return;
     addEventListener('devicemotion',onMotion); motionOn=true;
   }catch(_){}
 }
 
-/* ---------- controle ---------- */
-function say(t){ $('msg').textContent=t; $('msg').hidden=!t; }
-const pad=n=>String(n).padStart(2,'0');
-const fmtT=s=>{s=Math.floor(s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return (h?h+':':'')+pad(m)+':'+pad(s%60)};
+/* ---------- perguntas a cada quilômetro ---------- */
+function question(n){ return n<=verse.q.length?verse.q[n-1]:EXTRA[(n-verse.q.length-1)%EXTRA.length]; }
+function speak(t){
+  if(!voiceOn||!('speechSynthesis' in window)) return;
+  try{ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t); u.lang='pt-BR'; u.rate=.95; speechSynthesis.speak(u); }catch(_){}
+}
+function ask(n){
+  const q=question(n);
+  $('askKm').textContent=(KM===1000?'Quilômetro '+n:'Pergunta '+n);
+  $('askText').textContent=q; $('ask').hidden=false; $('msg').hidden=true;
+  try{ navigator.vibrate?.([250,120,250]); }catch(_){}
+  speak((KM===1000?'Quilômetro '+n+'. ':'')+q);
+}
+$('askOk').onclick=()=>{ $('ask').hidden=true; try{ speechSynthesis.cancel(); }catch(_){} };
+$('voice').onclick=()=>{ voiceOn=!voiceOn; $('voice').textContent=voiceOn?'Voz ligada':'Voz desligada'; $('voice').setAttribute('aria-pressed',voiceOn);
+  if(!voiceOn) try{ speechSynthesis.cancel(); }catch(_){} };
+
+/* ---------- controle da caminhada ---------- */
 function curSteps(){ return motionSeen?steps:Math.round(dist/STRIDE); }
 function render(){
-  const km=dist/1000;
-  $('km').textContent=km.toFixed(2).replace('.',',');
-  $('steps').textContent=curSteps().toLocaleString('pt-BR');
-  $('stepsLbl').textContent=motionSeen?'passos':'passos (estimados)';
+  const km=dist/1000, into=dist%KM;
+  $('km').textContent=fmtKm(dist);
+  $('steps').textContent=fmtN(curSteps());
+  $('stepsLbl').textContent=motionSeen?'passos':'passos (est.)';
   $('time').textContent=fmtT(elapsed);
   $('pace').textContent=km>0.05?fmtT(elapsed/km):'--:--';
+  $('nextLbl').textContent='Próxima pergunta em '+(KM===1000?fmtKm(KM-into)+' km':Math.ceil(KM-into)+' m');
+  $('nextBar').style.width=(into/KM*100)+'%';
 }
 function tick(){ const n=Date.now(); elapsed+=(n-lastTick)/1000; lastTick=n; render(); }
 async function keepAwake(){ try{ wake=await navigator.wakeLock?.request('screen'); }catch(_){} }
 document.addEventListener('visibilitychange',()=>{ if(state==='run'&&document.visibilityState==='visible') keepAwake(); });
 
-$('main').onclick=async()=>{
-  if(state==='run'){ state='pause'; clearInterval(timer); $('main').textContent='Continuar'; return; }
-  if(!navigator.geolocation){ say('Este navegador não tem GPS.'); return; }
-  if(!isSecureContext){ say('O GPS só funciona com o app aberto por um endereço https.'); return; }
-  startMotion();
-  if(state==='idle'){ pts=[]; dist=0; steps=0; elapsed=0; if(line) line.setLatLngs([]); say('Procurando sinal de GPS…'); }
-  if(watchId==null) watchId=navigator.geolocation.watchPosition(onPos,onPosErr,{enableHighAccuracy:true,maximumAge:0,timeout:20000});
-  state='run'; lastTick=Date.now(); timer=setInterval(tick,1000); keepAwake();
-  $('main').textContent='Pausar'; $('end').hidden=false; render();
-};
-$('end').onclick=()=>{
-  clearInterval(timer);
-  if(watchId!=null){ navigator.geolocation.clearWatch(watchId); watchId=null; }
-  try{ wake?.release(); }catch(_){}
-  if(dist>10){
-    const h=load(); h.unshift({t:Date.now(),km:dist/1000,steps:curSteps(),secs:Math.round(elapsed)});
-    try{ localStorage.setItem('passada',JSON.stringify(h.slice(0,50))); }catch(_){}
-    if(map&&pts.length>1) map.fitBounds(line.getBounds(),{padding:[30,30]});
+$('go').onclick=()=>{
+  view('walk'); initMap();
+  if(map){ map.invalidateSize(); line.setLatLngs([]); } else { $('map').hidden=true; $('cv').hidden=false; }
+  pts=[]; dist=0; steps=0; elapsed=0; asked=0; located=false; $('ask').hidden=true; $('chipText').hidden=true;
+  if(!navigator.geolocation||!isSecureContext){ say('Este navegador não liberou o GPS.'); }
+  else{
+    say('Procurando sinal de GPS…');
+    watchId=navigator.geolocation.watchPosition(onPos,onPosErr,{enableHighAccuracy:true,maximumAge:0,timeout:20000});
   }
-  state='idle'; $('main').textContent='Iniciar'; $('end').hidden=true; showHist();
+  startMotion(); keepAwake();
+  state='run'; lastTick=Date.now(); timer=setInterval(tick,1000); $('main').textContent='Pausar'; resetEnd(); render();
+  speak(verse.t);
+};
+$('main').onclick=()=>{
+  if(state==='run'){ state='pause'; clearInterval(timer); $('main').textContent='Continuar'; }
+  else{ state='run'; lastTick=lastFix=Date.now(); timer=setInterval(tick,1000); $('main').textContent='Pausar'; keepAwake(); }
+};
+let endArmed=0;
+function resetEnd(){ endArmed=0; $('end').textContent='Encerrar'; }
+$('end').onclick=()=>{
+  if(!endArmed){ endArmed=setTimeout(resetEnd,3500); $('end').textContent='Toque de novo'; return; }
+  clearTimeout(endArmed); resetEnd(); clearInterval(timer);
+  if(watchId!=null){ navigator.geolocation.clearWatch(watchId); watchId=null; }
+  try{ wake?.release(); speechSynthesis.cancel(); }catch(_){}
+  state='idle';
+  const step=Math.max(1,Math.ceil(pts.length/300));
+  const w={t:Date.now(),m:Math.round(dist),steps:curSteps(),secs:Math.round(elapsed),r:verse.r,v:verse.t,
+           pts:pts.filter((_,i)=>i%step===0||i===pts.length-1).map(p=>[+p[0].toFixed(5),+p[1].toFixed(5)])};
+  if(dist>10){ const h=load(); h.unshift(w); try{ localStorage.setItem('caminhadas',JSON.stringify(h.slice(0,40))); }catch(_){} }
+  showDone(w);
 };
 
+/* ---------- resumo e imagem para compartilhar ---------- */
+function wrap(g,text,maxW){
+  const out=[]; let l='';
+  for(const w of text.split(' ')){ const t=l?l+' '+w:w; if(g.measureText(t).width>maxW&&l){ out.push(l); l=w; } else l=t; }
+  if(l) out.push(l); return out;
+}
+function drawCard(w){
+  const c=$('card'), g=c.getContext('2d'), W=1080, H=1350;
+  const bg=g.createLinearGradient(0,0,0,H);
+  bg.addColorStop(0,'#1c2a4e'); bg.addColorStop(.5,'#6d5484'); bg.addColorStop(.8,'#d98a63'); bg.addColorStop(1,'#f6c47a');
+  g.fillStyle=bg; g.fillRect(0,0,W,H);
+  const sun=g.createRadialGradient(W/2,H+40,20,W/2,H+40,520);
+  sun.addColorStop(0,'rgba(255,236,190,.95)'); sun.addColorStop(1,'rgba(255,236,190,0)');
+  g.fillStyle=sun; g.fillRect(0,H-560,W,560);
+  g.fillStyle='rgba(255,255,255,.9)'; g.textBaseline='alphabetic';
+  g.font='600 30px Figtree, system-ui, sans-serif'; try{ g.letterSpacing='6px'; }catch(_){}
+  g.fillText('CAMINHANDO COM DEUS',80,110);
+  try{ g.letterSpacing='0px'; }catch(_){}
+  g.font='400 30px Figtree, system-ui, sans-serif'; g.fillStyle='rgba(255,255,255,.75)';
+  g.fillText(new Date(w.t).toLocaleDateString('pt-BR',{day:'numeric',month:'long',year:'numeric'}),80,156);
+  // trajeto
+  const bx=80, by=200, bw=W-160, bh=430;
+  if(w.pts&&w.pts.length>1){
+    const q=project(w.pts,bw,bh,30,30).map(p=>[p[0]+bx,p[1]+by]);
+    g.lineJoin=g.lineCap='round';
+    g.strokeStyle='rgba(20,28,56,.35)'; g.lineWidth=18; g.beginPath(); q.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])); g.stroke();
+    g.strokeStyle='#fff'; g.lineWidth=9; g.beginPath(); q.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])); g.stroke();
+    g.fillStyle='#f6c47a'; g.beginPath(); g.arc(q[0][0],q[0][1],13,0,7); g.fill();
+    g.fillStyle='#fff'; g.strokeStyle='#1c2a4e'; g.lineWidth=5; g.beginPath(); g.arc(q.at(-1)[0],q.at(-1)[1],15,0,7); g.fill(); g.stroke();
+  }else{
+    g.font='400 30px Figtree, system-ui, sans-serif'; g.fillStyle='rgba(255,255,255,.6)'; g.textAlign='center';
+    g.fillText('Sem trajeto registrado',W/2,by+bh/2); g.textAlign='left';
+  }
+  // números
+  const cols=[[fmtKm(w.m),'km'],[fmtN(w.steps),'passos'],[fmtT(w.secs),'tempo']];
+  cols.forEach((s,i)=>{
+    const x=80+i*(W-160)/3;
+    g.fillStyle='#fff'; g.font='700 84px Figtree, system-ui, sans-serif'; g.fillText(s[0],x,760);
+    g.fillStyle='rgba(255,255,255,.8)'; g.font='600 26px Figtree, system-ui, sans-serif'; g.fillText(s[1].toUpperCase(),x,802);
+  });
+  g.fillStyle='rgba(255,255,255,.4)'; g.fillRect(80,850,W-160,2);
+  // versículo
+  let size=w.v.length>150?40:w.v.length>90?46:54, lines;
+  do{ g.font='400 '+size+'px Newsreader, Georgia, serif'; lines=wrap(g,'“'+w.v+'”',W-160); size-=2; }while(lines.length*(size+2)*1.32>330&&size>28);
+  const lh=(size+2)*1.32; g.fillStyle='#1c2338';
+  lines.forEach((l,i)=>g.fillText(l,80,925+i*lh));
+  g.font='600 34px Figtree, system-ui, sans-serif'; g.fillText(w.r,80,925+lines.length*lh+22);
+}
+function showDone(w){
+  shown=w; view('done'); $('shareNote').hidden=true; drawCard(w);
+  if(document.fonts?.ready) document.fonts.ready.then(()=>{ if(shown===w) drawCard(w); });
+}
+const blobOf=()=>new Promise(r=>$('card').toBlob(r,'image/png'));
+function saveImg(blob){ const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='caminhando-com-deus.png'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); }
+function note(t){ $('shareNote').textContent=t; $('shareNote').hidden=false; }
+$('share').onclick=async()=>{
+  const w=shown, text='Caminhei '+fmtKm(w.m)+' km hoje meditando em '+w.r+': “'+w.v+'”';
+  const blob=await blobOf(), file=new File([blob],'caminhando-com-deus.png',{type:'image/png'});
+  try{
+    if(navigator.canShare?.({files:[file]})) await navigator.share({files:[file],text,title:'Caminhando com Deus'});
+    else if(navigator.share) await navigator.share({text,title:'Caminhando com Deus'});
+    else{ saveImg(blob); note('Este navegador não abre o menu de compartilhar. A imagem foi salva no aparelho.'); }
+  }catch(e){ if(e.name!=='AbortError'){ saveImg(blob); note('Não deu para abrir o menu de compartilhar. A imagem foi salva no aparelho.'); } }
+};
+$('save').onclick=async()=>{ saveImg(await blobOf()); note('Imagem salva no aparelho.'); };
+$('back').onclick=()=>{ showHist(); view('home'); };
+
 /* ---------- histórico (fica só neste aparelho) ---------- */
-function load(){ try{ return JSON.parse(localStorage.getItem('passada'))||[]; }catch(_){ return []; } }
+function load(){ try{ return JSON.parse(localStorage.getItem('caminhadas'))||[]; }catch(_){ return []; } }
 function showHist(){
   const h=load(), ul=$('histList'); ul.textContent=''; $('hist').hidden=!h.length;
   h.forEach(w=>{
     const li=document.createElement('li'), a=document.createElement('span'), b=document.createElement('small');
-    a.textContent=w.km.toFixed(2).replace('.',',')+' km · '+w.steps.toLocaleString('pt-BR')+' passos';
+    a.textContent=fmtKm(w.m)+' km · '+w.r;
     b.textContent=new Date(w.t).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})+' · '+fmtT(w.secs);
-    li.append(a,b); ul.append(li);
+    li.append(a,b); li.onclick=()=>showDone(w); ul.append(li);
   });
 }
-addEventListener('resize',()=>{ if(!map) drawCanvas(); });
-showHist(); render();
+addEventListener('resize',()=>{ if(!map&&state!=='idle') drawCanvas(); });
+showHist();
 </script>
 </body>
 </html>
