@@ -62,6 +62,19 @@ button:active{transform:scale(.98)}
 #inicio.escuro .pri{background:#f1e6d0;color:#1c2731}
 .parou{margin:0;padding:10px 14px;border-radius:14px;background:rgba(16,26,34,.78);color:var(--sobre-noite);font-style:italic;text-align:center}
 
+.trilha{display:block;width:100%;text-align:left;border:1.5px solid var(--linha);border-radius:18px;background:var(--areia-alta);padding:16px 18px;margin-top:12px}
+.trilha b{display:block;font:600 24px/1.15 var(--palavra)}
+.trilha span{font:600 10px/1.2 var(--inscricao);letter-spacing:.16em;text-transform:uppercase;color:var(--brasa)}
+.trilha em{display:block;color:var(--tinta-suave);font-size:17px;margin-top:4px}
+.autor{display:flex;align-items:center;gap:14px;margin-top:16px}
+.retrato{width:72px;height:72px;flex:none;border-radius:14px;background:var(--linha);display:grid;place-items:center;font:italic 14px var(--palavra);color:var(--tinta-suave);text-align:center;line-height:1.1}
+.autor b{display:block;font:600 13px/1.25 var(--inscricao);letter-spacing:.1em;text-transform:uppercase}
+.autor span{color:var(--tinta-suave);font-size:17px}
+.diasl{margin:14px 0 0;padding:0;list-style:none}
+.diasl li{padding:12px 0;border-bottom:1px solid var(--linha);display:flex;gap:12px;align-items:baseline}
+.diasl small{font:600 10px/1 var(--inscricao);letter-spacing:.14em;text-transform:uppercase;color:var(--brasa);flex:none}
+#inicio .sair{color:inherit}
+
 /* permissão e leitura */
 #permissao .veu{background:linear-gradient(180deg,rgba(226,233,236,.9) 0%,rgba(226,233,236,.7) 40%,rgba(226,233,236,0) 62%)}
 .rola{flex:1;min-height:0;overflow:auto;margin:10px calc(-1*var(--gutr)) 14px calc(-1*var(--gut));padding:2px var(--gutr) 8px var(--gut)}
@@ -172,10 +185,11 @@ h1.tit{font:600 32px/1.1 var(--palavra);margin:8px 0 0}
         <button class="chip" id="b-perfil"><svg class="i" aria-hidden="true"><use href="#i-lampada"></use></svg><span id="dias-chip">0</span></button>
       </div>
       <div class="bloco">
-        <div class="rot">Evangelho de hoje</div>
+        <div class="rot" id="rotulo">Evangelho de hoje</div>
         <p class="vers" id="vers"></p>
         <div class="ref" id="ref"></div>
         <div class="cred" id="cred"></div>
+        <button class="sair" id="b-sair-trilha" hidden>Voltar ao Evangelho de hoje</button>
       </div>
       <div class="esp"></div>
       <div class="pilha">
@@ -184,6 +198,7 @@ h1.tit{font:600 32px/1.1 var(--palavra);margin:8px 0 0}
         <div class="fila" id="f-normal">
           <button class="sec" id="b-ouvir"><svg class="i" aria-hidden="true"><use href="#i-tocar"></use></svg><span id="ouvir-txt">Ouvir</span></button>
           <button class="sec" id="b-ler"><svg class="i" aria-hidden="true"><use href="#i-livro"></use></svg>Ler</button>
+          <button class="sec" id="b-trilhas">Trilhas</button>
         </div>
         <button class="pri" id="b-comecar">Começar</button>
       </div>
@@ -204,11 +219,32 @@ h1.tit{font:600 32px/1.1 var(--palavra);margin:8px 0 0}
 
   <section class="tela" id="leitura" aria-label="Evangelho de hoje">
     <div class="corpo">
-      <div class="topo"><button class="volta" data-ir="inicio" aria-label="Voltar"><svg class="i"><use href="#i-voltar"></use></svg></button><div class="app">Evangelho de hoje</div></div>
+      <div class="topo"><button class="volta" data-ir="inicio" aria-label="Voltar"><svg class="i"><use href="#i-voltar"></use></svg></button><div class="app" id="l-topo">Evangelho de hoje</div></div>
       <div class="rot" style="color:var(--brasa);margin-top:10px" id="l-ref"></div>
       <h1 class="tit" id="l-tit"></h1>
       <div class="rola"><div id="l-texto"></div><h2>Para meditar</h2><p id="l-expl"></p><p class="cred" id="l-cred"></p></div>
       <button class="pri" id="b-comecar2">Começar</button>
+    </div>
+  </section>
+
+  <section class="tela" id="trilhas" aria-label="Trilhas">
+    <div class="corpo">
+      <div class="topo"><button class="volta" data-ir="inicio" aria-label="Voltar"><svg class="i"><use href="#i-voltar"></use></svg></button><div class="app">Trilhas</div></div>
+      <p class="leg" style="margin:8px 0 0">Uma série para caminhar, um dia por vez. A trilha espera por você: cada dia é uma caminhada.</p>
+      <div class="lista" id="t-lista" style="margin-top:4px"></div>
+      <p class="teste" style="margin-top:10px">Trilhas de amostra, na voz do app. Aqui entram as trilhas gravadas por padres e pastores, com retrato e nome.</p>
+    </div>
+  </section>
+
+  <section class="tela" id="trilha" aria-label="Trilha">
+    <div class="corpo">
+      <div class="topo"><button class="volta" data-ir="trilhas" aria-label="Voltar"><svg class="i"><use href="#i-voltar"></use></svg></button><div class="app">Trilha</div></div>
+      <div class="rot" style="color:var(--brasa);margin-top:14px" id="t-dias"></div>
+      <h1 class="tit" id="t-tema"></h1>
+      <p style="margin:8px 0 0;color:var(--tinta-suave)" id="t-sub"></p>
+      <div class="autor"><div class="retrato" aria-hidden="true">o seu<br>retrato</div><div><b>Aqui entra quem grava</b><span>Nome, igreja ou paróquia, cidade</span></div></div>
+      <ol class="diasl lista" id="t-dias-lista" style="margin-left:0;margin-right:0;padding-left:0;padding-right:0"></ol>
+      <button class="pri" id="b-entrar" style="margin-top:12px">Começar a trilha</button>
     </div>
   </section>
 
@@ -252,6 +288,7 @@ h1.tit{font:600 32px/1.1 var(--palavra);margin:8px 0 0}
       <div class="conta"><b id="f-dias">0</b><span class="rot" id="f-dias-rot">Dias seguidos</span></div>
       <p class="resumo" id="f-resumo"></p>
       <p class="resumo" id="f-nota" hidden></p>
+      <p class="resumo" id="f-trilha" hidden></p>
       <div class="novo" id="novo"><span id="novo-selo"></span><div><div class="rot">Novo selo</div><b id="novo-nome"></b></div></div>
       <button class="sair" id="b-oferta" style="align-self:center;text-align:center" hidden>Quer ver seu caminho desenhado na próxima? Permitir localização</button>
       <div class="esp"></div>
@@ -312,7 +349,9 @@ const $=id=>document.getElementById(id);
 const dois=n=>String(n).padStart(2,'0');
 const chaveDia=d=>d.getFullYear()+'-'+dois(d.getMonth()+1)+'-'+dois(d.getDate());
 const agora0=new Date(), HOJE=chaveDia(agora0);
-const dia=DIAS.find(d=>d.d===HOJE)||null;
+const diaHoje=DIAS.find(d=>d.d===HOJE)||null; if(diaHoje) diaHoje.a=diaHoje.d;
+const TRILHAS=[{"id": "perdao", "tema": "Perdão", "sub": "Receber o perdão de Deus e soltar o que você segura", "dias": [{"ev": "Lucas", "ref": "Lucas 15, 11-24", "tit": "O pai que corre", "chave": "E quando ainda estava longe, o seu pai o viu, e teve compaixão dele.", "cref": "Lucas 15, 20", "t": "E disse: Um certo homem tinha dois filhos. E disse o mais jovem deles ao pai: Pai, dá-me a parte dos bens que me pertencem. E ele lhe repartiu os bens. E depois de não muitos dias, o filho mais jovem, juntando tudo, partiu-se para uma terra distante, e ali desperdiçou seus bens, vivendo de forma irresponsável. E ele, tendo já gastado tudo, houve uma grande fome naquela terra, e ele começou a sofrer necessidade. E foi, se chegou a um dos cidadãos daquela terra; e este o mandou a seus campos para alimentar porcos. E ele ficava com vontade de encher seu estômago com os grãos que os porcos comiam, mas ninguém os dava para ele. E ele, pensando consigo mesmo, disse: Quantos empregados de meu pai têm pão em abundância, e eu aqui morro de fome! Eu levantarei, e irei a meu pai, e lhe direi: Pai, pequei contra o céu, e diante de ti. E já não sou digno de ser chamado teu filho; faze-me como a um de teus empregados. E levantando-se, foi a seu pai. E quando ainda estava longe, o seu pai o viu, e teve compaixão dele; e correndo, caiu ao seu pescoço, e o beijou. E o filho lhe disse: Pai, pequei contra o céu, e diante de ti; e já não sou digno de ser chamado teu filho. Mas o pai disse a seus servos: Trazei a melhor roupa, e o vesti; e ponde um anel em sua mão, e sandálias nos seus pés. E trazei o bezerro engordado, e o matai; e comamos, e nos alegremos. Porque este meu filho estava morto, e reviveu; tinha se perdido, e foi achado. E começaram a se alegrar.", "e": "O filho mais novo pede a herança com o pai ainda vivo. Era como dizer: para mim, você já morreu. Ele vai embora, gasta tudo, e acaba cuidando de porcos, com fome. É lá no fundo que ele cai em si e decide voltar. Ele ensaia um discurso: não sou digno de ser chamado teu filho, me trata como um empregado. Repare no que acontece. O pai o vê quando ele ainda está longe. Isso quer dizer que o pai olhava para a estrada todos os dias. E o pai corre. Um homem de respeito, naquele tempo, não corria. Ele corre, abraça e beija, antes de o filho terminar o discurso. O perdão já estava pronto antes do pedido. O filho queria voltar como empregado. O pai o devolve à mesa como filho: roupa, anel, sandália e festa. Enquanto você caminha, pense: de que distância você precisa voltar? E você consegue acreditar que alguém olha para a estrada esperando por você?", "q": ["O filho ensaiou um discurso de quem não se sentia digno. O que você ensaia para dizer a Deus?", "O pai correu antes de ouvir o pedido. Você acredita que o perdão de Deus chega antes da sua explicação?", "Ele quis voltar como empregado, e foi recebido como filho. Em que você ainda se trata como empregado?"]}, {"ev": "Mateus", "ref": "Mateus 18, 21-35", "tit": "Setenta vezes sete", "chave": "Eu não te digo até sete, mas sim até setenta vezes sete.", "cref": "Mateus 18, 22", "t": "Então Pedro aproximou-se dele, e perguntou: Senhor, até quantas vezes meu irmão pecará contra mim, e eu lhe perdoarei? Até sete? Jesus lhe respondeu: Eu não te digo até sete, mas sim até setenta vezes sete. Por isso o Reino dos céus é comparável a um certo rei, que quis fazer acerto de contas com os seus servos. E começando a fazer acerto de contas, foi-lhe apresentado um que lhe devia dez mil talentos. Como ele não tinha com que pagar, o seu senhor mandou que ele, sua mulher, filhos, e tudo quanto tinha fossem vendidos para se fazer o pagamento. Então aquele servo caiu e ficou prostrado diante dele, dizendo: “Senhor, tem paciência comigo, e tudo te pagarei”. O senhor daquele servo compadeceu-se dele, então o soltou e lhe perdoou a dívida. Todavia, depois daquele servo sair, achou um companheiro de serviço seu, que lhe devia cem denários; então o agarrou e o sufocou, dizendo: “Paga-me o que me deves!” Então o seu colega se prostrou diante dos seus pés, e lhe suplicou, dizendo: “Tem paciência comigo, e tudo te pagarei”. Mas ele não quis. Em vez disso foi lançá-lo na prisão até que pagasse a dívida. Quando os seus companheiros de serviço viram o que se passava, entristeceram-se muito. Então vieram denunciar ao seu senhor tudo o que havia se passado. Assim o seu senhor o chamou, e lhe disse: “Servo mau! Toda aquela dívida te perdoei, porque me suplicaste. Não tinhas tu a obrigação de ter tido misericórdia do servo colega teu, assim como eu tive misericórdia de ti?” E, enfurecido, o seu senhor o entregou aos torturadores até que pagasse tudo o que lhe devia. Assim também meu Pai celestial vos fará, se não perdoardes de coração cada um ao seu irmão suas ofensas.", "e": "Pedro acha que está sendo generoso. Perdoar sete vezes já era muito. Jesus responde com um número que ninguém consegue contar: setenta vezes sete. E conta uma história. Um servo devia ao rei dez mil talentos, uma fortuna impossível de pagar, o salário de muitas vidas. O rei tem compaixão e perdoa tudo. O mesmo servo sai e encontra um colega que lhe devia cem denários, uns três meses de trabalho. Agarra o colega pelo pescoço e manda para a prisão. A história incomoda porque a gente se reconhece nela. Somos rápidos para pedir paciência e lentos para oferecê-la. Jesus não diz que a dívida do outro não existe. Cem denários é dinheiro de verdade, e a mágoa que você carrega também é de verdade. Ele só coloca as duas dívidas lado a lado. Perdoar não é dizer que não doeu. É soltar o pescoço do outro. Enquanto você caminha, pense: de quem você ainda está segurando o pescoço?", "q": ["Pedro quis um limite para o perdão. Qual é o limite que você colocou, e para quem?", "O servo esqueceu depressa o que tinha recebido. De que perdão recebido você precisa se lembrar hoje?", "Perdoar é soltar o pescoço do outro. O que você solta, se decidir perdoar essa pessoa?"]}, {"ev": "João", "ref": "João 8, 2-11", "tit": "Nem eu te condeno", "chave": "Nem eu também te condeno; vai, e não peques mais.", "cref": "João 8, 11", "t": "E pela manhã cedo voltou ao Templo, e todo o povo veio a ele; e sentando-se, ensinava-os. E trouxeram-lhe os escribas e fariseus uma mulher tomada em adultério; E pondo-a no meio, disseram-lhe: Mestre, esta mulher foi tomada no momento em que estava adulterando. E na Lei nos mandou Moisés, que as tais sejam apedrejadas; tu pois que dizes? E isto diziam eles, tentando-o, para que tivessem de que o acusar. Mas inclinando-se Jesus, escrevia com o dedo na terra. E enquanto continuavam lhe perguntando, ele se endireitou, e disse-lhes: Aquele de vós que está sem pecado, seja o primeiro que atire pedra contra ela. E voltando a se inclinar, escrevia na terra. Porém ouvindo eles isto, e acusados pela própria consciência, saíram um a um, começando dos mais velhos até os últimos; e Jesus ficou só, e a mulher, que estava no meio. E endireitando-se Jesus, e não vendo a ninguém além da mulher, disse-lhe: Mulher, onde estão aqueles teus acusadores? Ninguém te condenou? E disse ela: Ninguém, Senhor. E disse-lhe Jesus: Nem eu também te condeno; vai, e não peques mais.", "e": "Arrastam uma mulher até o meio do pátio do Templo. Para os que a trouxeram, ela nem é uma pessoa: é uma armadilha para pegar Jesus. Se ele mandar soltar, vai contra a Lei. Se mandar apedrejar, cadê a misericórdia que ele prega? Jesus se abaixa e escreve na terra. Não responde depressa. Quando insistem, ele diz uma frase só: quem não tiver pecado, atire a primeira pedra. E volta a escrever. As pedras vão caindo no chão, uma a uma, começando pelos mais velhos. Ficam só os dois. Aquele que podia condenar, porque não tinha pecado, é justamente quem não condena. Jesus não diz que o que ela fez não importa. Ele diz as duas coisas, e a ordem importa: primeiro, eu não te condeno. Depois, vai e não peques mais. O perdão vem antes da mudança, e é ele que torna a mudança possível. Enquanto você caminha, pense: que pedra você está segurando, contra alguém ou contra você mesmo?", "q": ["Os acusadores largaram as pedras um a um. Que pedra você carrega contra alguém?", "Jesus ficou sozinho com ela e não a condenou. De que você ainda se condena, mesmo já perdoado?", "Vai, e não peques mais. Que passo concreto essa frase pede de você hoje?"]}]}, {"id": "recomecar", "tema": "Recomeçar", "sub": "Para quem tentou, cansou e precisa começar outra vez", "dias": [{"ev": "Lucas", "ref": "Lucas 5, 1-11", "tit": "Pela tua palavra, lançarei a rede", "chave": "Mestre, trabalhamos toda a noite, mas nada pegamos; mas pela tua palavra lançarei a rede.", "cref": "Lucas 5, 5", "t": "E aconteceu que as multidões o comprimiam para ouvir a palavra de Deus, quando ele estava junto ao lago de Genesaré. Então ele viu dois barcos que estavam próximos da margem do lago, e os pescadores haviam descido deles, e estavam lavando as redes. Ele entrou num daqueles barcos, que era o de Simão, e lhe pediu que o afastasse um pouco da terra. Depois se sentou, e do barco ensinou às multidões. Quando acabou de falar, disse a Simão: Vai à água profunda, e lançai as vossas redes para pescar. Simão lhe respondeu: Mestre, trabalhamos toda a noite, mas nada pegamos; mas pela tua palavra lançarei a rede. Eles fizeram assim, e recolheram grande quantidade de peixes, e sua rede estava se rompendo. Então acenaram aos companheiros que estavam no outro barco, para que viessem os ajudar. Vieram, e encheram ambos os barcos, de tal maneira que quase afundavam. Quando Simão Pedro viu isso, prostrou-se aos pés de Jesus, dizendo: Afasta-te de mim, Senhor, porque sou um homem pecador. Pois ele estava cheio de espanto, como todos os que estavam com ele, por causa da coleta de peixes que haviam feito. E semelhantemente, também, Tiago e João, filhos de Zebedeu, que eram colegas de Simão. E Jesus disse a Simão: Não temas, de agora em diante pescarás gente. Eles levaram os barcos para a terra, deixaram tudo, e o seguiram.", "e": "Pedro está lavando as redes depois de uma noite inteira sem pegar nada. É o retrato do cansaço de quem tentou de tudo. Jesus pede o barco emprestado, ensina a multidão, e depois faz um pedido estranho: volta para a água funda e lança as redes de novo. Pedro era pescador. Sabia que de dia, ali, não se pescava. E responde com honestidade: trabalhamos a noite toda e nada. Mas acrescenta a frase que muda a história: pela tua palavra, lançarei a rede. Ele não recomeça porque está animado. Recomeça porque confia em quem pediu. A rede volta tão cheia que quase arrebenta. E Pedro, em vez de comemorar, se assusta: afasta-te de mim, sou pecador. Jesus não se afasta. Diz: não tenha medo. Recomeçar, no Evangelho, quase nunca nasce da vontade. Nasce de obedecer mais uma vez, no mesmo lugar onde a gente fracassou. Enquanto você caminha, pense: onde foi a sua noite sem pescar nada? E o que seria lançar a rede ali de novo?", "q": ["Pedro trabalhou a noite inteira sem resultado. Em que área da sua vida você se cansou de tentar?", "Pela tua palavra, lançarei a rede. Que palavra de Deus pede que você tente outra vez?", "Jesus disse a Pedro: não temas. Que medo impede você de recomeçar?"]}, {"ev": "Lucas", "ref": "Lucas 19, 1-10", "tit": "Desce depressa", "chave": "Zaqueu, apressa-te, e desce; porque hoje é necessário que eu fique em tua casa.", "cref": "Lucas 19, 5", "t": "E Jesus entrou e foi passando por Jericó. E eis que havia ali um homem, chamado pelo nome de Zaqueu, e este era chefe dos publicanos, e era rico. E procurava ver quem era Jesus, e não podia, por causa da multidão, pois era pequeno de altura. E correndo com antecedência, subiu em uma árvore de frutos que parecem figos, para o ver; porque ele passaria por ali. E quando Jesus chegou a aquele lugar, olhando para cima, o viu, e disse-lhe: Zaqueu, apressa-te, e desce; porque hoje é necessário que eu fique em tua casa. E apressando-se, desceu, e o recebeu com alegria. E todos, vendo isto, murmuravam, dizendo: Ele entrou para se hospedar com um homem pecador. E Zaqueu, levantando-se, disse ao Senhor: Senhor, eis que dou a metade de meus bens aos pobres; e se eu consegui algo enganando a alguém, eu o devolvo quatro vezes mais. E Jesus lhe disse: Hoje houve salvação nesta casa, porque ele também é filho de Abraão. Porque o Filho do homem veio para buscar, e para salvar o que tinha se perdido.", "e": "Zaqueu era chefe dos cobradores de impostos, e rico. Na cidade, todos o conheciam, e ninguém gostava dele. Ele quer ver Jesus, mas é baixo e a multidão não abre passagem. Então faz uma coisa que um homem importante não fazia: corre e sobe numa árvore. Jesus para embaixo da árvore, olha para cima e o chama pelo nome. E se convida para a casa dele. A multidão murmura: foi se hospedar com um pecador. Repare na ordem dos fatos. Jesus não diz: devolva o que roubou, e aí eu entro. Ele entra primeiro. É dentro de casa, já acolhido, que Zaqueu se levanta e decide dar metade aos pobres e devolver quatro vezes o que tirou. Ninguém mandou. A mudança foi resposta, não condição. Recomeçar é isso: não é arrumar a casa para Jesus entrar, é deixar que ele entre e arrume. Enquanto você caminha, pense: de que árvore você precisa descer? E o que mudaria na sua casa se ele entrasse hoje?", "q": ["Zaqueu subiu numa árvore para ver Jesus. Que esforço você está disposto a fazer para vê-lo?", "Jesus entrou antes de Zaqueu mudar. O que você acha que precisa consertar antes de se aproximar de Deus?", "Zaqueu devolveu quatro vezes o que tirou. O que você precisa reparar para recomeçar de verdade?"]}, {"ev": "João", "ref": "João 21, 15-19", "tit": "Tu me amas?", "chave": "Senhor, tu sabes todas as coisas, tu sabes que eu te amo.", "cref": "João 21, 17", "t": "Havendo eles pois já jantado, disse Jesus a Simão Pedro: Simão filho de Jonas, tu me amas mais do que estes outros? Disse-lhe ele: Sim, Senhor, tu sabes que te amo. Disse-lhe: Alimenta meus cordeiros. Voltou a lhe dizer a segunda vez: Simão, filho de Jonas, tu me amas? Disse-lhe: Sim, Senhor, tu sabes que te amo. Disse-lhe: Apascenta minhas ovelhas. Disse-lhe a terceira vez: Simão, filho de Jonas, tu me amas? Entristeceu-se Pedro de que já pela terceira vez lhe dissesse: Tu me amas? E disse-lhe: Senhor, tu sabes todas as coisas, tu sabes que eu te amo. Disse-lhe Jesus: Alimenta minhas ovelhas. Em verdade, em verdade te digo, que quando eras mais jovem, tu mesmo te vestias, e andavas por onde querias; mas quando fores já velho, estenderás tuas mãos, e outro te vestirá, e te levará para onde tu não queres. E disse isto, fazendo entender que Pedro glorificaria a Deus com sua morte. E tendo dito isto, Jesus lhe disse: Segue-me.", "e": "Pedro tinha negado Jesus três vezes, ao lado de uma fogueira. Agora há outra fogueira, na praia, e Jesus ressuscitado prepara o café da manhã. Depois de comerem, ele faz a pergunta: Simão, tu me amas? E faz três vezes. Uma para cada negação. Jesus não pergunta por que você fez aquilo. Não pede explicação nem promessa. Pergunta só pelo amor. Na terceira vez, Pedro fica triste, e responde sem a valentia de antes: Senhor, tu sabes tudo, tu sabes que eu te amo. É um homem que já não confia em si mesmo, e por isso mesmo pode ser confiável. E a cada resposta Jesus devolve uma missão: cuida das minhas ovelhas. Ele não coloca Pedro em observação. Entrega a ele o que tem de mais precioso. E termina com as mesmas palavras do primeiro encontro: segue-me. Recomeçar com Deus é ouvir de novo o primeiro chamado. Enquanto você caminha, deixe que ele pergunte a você, pelo seu nome: tu me amas?", "q": ["Jesus perguntou três vezes, uma para cada negação. Que queda sua ele quer curar com essa pergunta?", "Pedro respondeu sem a valentia de antes. Como você responde hoje, com sinceridade: tu me amas?", "A cada resposta veio uma missão. De quem Jesus pede que você cuide?"]}]}];
+let trilha=null, dia=diaHoje;
 const KM=Math.max(20,+new URLSearchParams(location.search).get('km')||1000); // ?km=50 faz a pergunta vir a cada 50 m, para testar
 const PASSO=0.75, MAX_ACC=30, MIN_MOVE=4, MAX_VEL=10;
 const fmtKm=m=>(m/1000).toFixed(2).replace('.',',');
@@ -330,21 +369,27 @@ document.addEventListener('click',e=>{ const b=e.target.closest('[data-ir]'); if
   const c=h>=5&&h<7?['img/ceu_amanhecer.jpg',true]:h>=7&&h<17?['img/pegadas.jpg',false]:h>=17&&h<19?['img/pier.jpg',true]:['img/ceu_noite.jpg',true];
   $('ceu').src=c[0]; $('inicio').classList.toggle('escuro',c[1]);
   $('hoje').textContent=agora0.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
+})();
+function pintaConteudo(){
+  const tr=guarda.ler('trilha',null), T=tr&&TRILHAS.find(x=>x.id===tr.id); trilha=T&&T.dias[tr.n]?tr:null;
+  if(trilha){ dia=Object.assign({a:'t-'+T.id+'-'+(trilha.n+1)},T.dias[trilha.n]); $('rotulo').textContent='Trilha · '+T.tema+' · dia '+(trilha.n+1)+' de '+T.dias.length; }
+  else{ dia=diaHoje; $('rotulo').textContent='Evangelho de hoje'; }
+  $('b-sair-trilha').hidden=!trilha; $('l-texto').textContent=''; $('l-topo').textContent=trilha?'Trilha':'Evangelho de hoje';
   if(dia){
-    $('vers').textContent=dia.chave; $('ref').textContent=dia.cref; $('cred').textContent='Do Evangelho do dia, '+dia.ref+' · Bíblia Livre';
+    $('vers').textContent=dia.chave; $('ref').textContent=dia.cref; $('cred').textContent=(trilha?'':'Do Evangelho do dia, ')+dia.ref+' · Bíblia Livre';
     $('l-ref').textContent=dia.ref; $('l-tit').textContent=dia.tit; $('l-expl').textContent=dia.e; $('l-cred').textContent='Texto do Evangelho: '+CREDITO+'.';
     const frases=dia.t.match(/[^.!?]+[.!?]+["”)]*\s*/g)||[dia.t]; let p='';
     frases.forEach((f,i)=>{ p+=f; if(p.length>260||i===frases.length-1){ const el=document.createElement('p'); el.textContent=p.trim(); $('l-texto').append(el); p=''; } });
-    $('c-ref').textContent='Evangelho de hoje · '+dia.ref; $('p-ref').textContent=dia.ref;
+    $('c-ref').textContent=(trilha?'Trilha · ':'Evangelho de hoje · ')+dia.ref; $('p-ref').textContent=dia.ref;
   }else{
-    $('vers').textContent='O Evangelho de hoje ainda não chegou.'; $('ref').textContent=''; $('cred').textContent='A caminhada funciona do mesmo jeito.';
-    $('f-normal').hidden=true; $('c-ref').textContent='';
+    $('vers').textContent='O Evangelho de hoje ainda não chegou.'; $('ref').textContent=''; $('cred').textContent='A caminhada funciona do mesmo jeito.'; $('c-ref').textContent='';
   }
-})();
+  temAudio=false; $('ouvir-txt').textContent='Ouvir';
+  if(dia){ const a=dia.a; fetch('audio/'+a+'-ev.mp3',{method:'HEAD'}).then(r=>{ if(!dia||dia.a!==a) return; temAudio=r.ok; if(!r.ok) $('ouvir-txt').textContent='Sem áudio'; }).catch(()=>{}); }
+}
 
 /* ---------- voz gravada; sem arquivo, fica só o texto (nunca a voz do aparelho) ---------- */
 const tocador=new Audio(); let vozRodada=0, vozOn=true, temAudio=false;
-if(dia){ fetch('audio/'+dia.d+'-ev.mp3',{method:'HEAD'}).then(r=>{ temAudio=r.ok; if(!r.ok) $('ouvir-txt').textContent='Sem áudio hoje'; }).catch(()=>{}); }
 function calar(){ vozRodada++; try{ tocador.pause(); }catch(_){} abaixar(false); }
 function trecho(arq){ return new Promise(res=>{ let fim=false; const ok=()=>{ if(!fim){ fim=true; res(); } }; tocador.onended=ok; tocador.onerror=ok; tocador.src='audio/'+arq+'.mp3'; tocador.play().catch(ok); }); }
 async function narrar(arqs){
@@ -352,7 +397,7 @@ async function narrar(arqs){
   for(let i=0;i<arqs.length;i++){ if(i) await new Promise(x=>setTimeout(x,1500)); if(r!==vozRodada) return; await trecho(arqs[i]); if(r!==vozRodada) return; }
   abaixar(false);
 }
-const abertura=()=>dia?[dia.d+'-ev',dia.d+'-ex']:[];
+const abertura=()=>dia?[dia.a+'-ev',dia.a+'-ex']:[];
 $('b-ouvir').onclick=()=>{ if(temAudio) narrar(abertura()); else ir('leitura'); };
 $('b-ler').onclick=()=>ir('leitura');
 
@@ -438,7 +483,7 @@ function pinta(){
 function tique(){ const n=Date.now(); seg+=(n-ultTick)/1000; ultTick=n; pinta(); if(Math.floor(seg)%15===0) salvaAndamento(); }
 function salvaAndamento(){
   if(estado==='parado'||dist()<=10) return;
-  guarda.por('andamento',{t:Date.now(),dia:HOJE,ref:dia?dia.ref:'',cref:dia?dia.cref:'',v:dia?dia.chave:'',m:dist(),antes:distAntes,passos:passosAgora(),cru:passos,seg,feitas,pts:pts.map(p=>[+p[0].toFixed(5),+p[1].toFixed(5)])});
+  guarda.por('andamento',{t:Date.now(),dia:HOJE,tr:trilha?1:0,ref:dia?dia.ref:'',cref:dia?dia.cref:'',v:dia?dia.chave:'',m:dist(),antes:distAntes,passos:passosAgora(),cru:passos,seg,feitas,pts:pts.map(p=>[+p[0].toFixed(5),+p[1].toFixed(5)])});
 }
 addEventListener('pagehide',salvaAndamento);
 async function acorda(){ try{ tranca=await navigator.wakeLock?.request('screen'); }catch(_){} }
@@ -474,7 +519,7 @@ $('b-encerrar').onclick=()=>{
 function encerra(){
   clearInterval(relogio); if(vigia!=null){ navigator.geolocation.clearWatch(vigia); vigia=null; }
   try{ tranca?.release(); }catch(_){} calar(); estado='parado'; musicaPara();
-  fecha({t:Date.now(),dia:HOJE,m:Math.round(dist()),passos:passosAgora(),seg:Math.round(seg),ref:dia?dia.ref:'',cref:dia?dia.cref:'',v:dia?dia.chave:'',pts:enxuga(pts)},true);
+  fecha({t:Date.now(),dia:HOJE,tr:trilha?1:0,m:Math.round(dist()),passos:passosAgora(),seg:Math.round(seg),ref:dia?dia.ref:'',cref:dia?dia.cref:'',v:dia?dia.chave:'',pts:enxuga(pts)},true);
 }
 $('b-voz').onclick=()=>{ vozOn=!vozOn; $('b-voz').textContent=vozOn?'Voz ligada':'Voz desligada'; $('b-voz').setAttribute('aria-pressed',vozOn); if(!vozOn) calar(); };
 $('b-musica').onclick=()=>{ musicaOn=!musicaOn; $('b-musica').textContent=musicaOn?'Música ligada':'Música desligada'; $('b-musica').setAttribute('aria-pressed',musicaOn); if(musicaOn){ if(estado==='andando') musicaComeca(); } else esmaecer(0,.5); };
@@ -485,7 +530,7 @@ function pergunta(n){
   $('p-km').textContent=KM===1000?'Quilômetro '+n:'Pergunta '+n; $('p-texto').textContent=q;
   $('p-dist').textContent=fmtKm(dist()); $('p-passos').textContent=fmtN(passosAgora()); $('p-tempo').textContent=fmtT(seg);
   ir('pergunta'); try{ navigator.vibrate?.([250,120,250]); }catch(_){}
-  narrar([n<=proprias.length?(temAudio?dia.d+'-q'+n:null):'x'+((n-proprias.length-1)%EXTRA.length+1)].filter(Boolean));
+  narrar([n<=proprias.length?(temAudio?dia.a+'-q'+n:null):'x'+((n-proprias.length-1)%EXTRA.length+1)].filter(Boolean));
 }
 $('b-seguir').onclick=()=>{ calar(); ir('caminhada'); if(mapa) setTimeout(()=>mapa.invalidateSize(),50); };
 
@@ -534,8 +579,14 @@ function fecha(w,comCena){
   if(w.m>10){ const h=historico(); h.unshift(w); guarda.por('caminhadas2',h.slice(0,400)); }
   guarda.tirar('andamento');
   const s=sequencia(); guarda.por('melhor',Math.max(guarda.ler('melhor',0),s.n)); const depois=ganhos();
+  // a trilha segue o tempo da pessoa: avança um dia por caminhada de 1 km, no máximo uma vez por dia
+  let fimTrilha='';
+  if(w.tr&&trilha&&w.m>=KM&&guarda.ler('trilhaDia','')!==w.dia){ const T=TRILHAS.find(x=>x.id===trilha.id), n=trilha.n+1; guarda.por('trilhaDia',w.dia);
+    if(n>=T.dias.length){ guarda.tirar('trilha'); fimTrilha='Trilha '+T.tema+' concluída.'; } else{ guarda.por('trilha',{id:T.id,n}); fimTrilha='Amanhã: dia '+(n+1)+' de '+T.dias.length+' da trilha '+T.tema+'.'; }
+    pintaConteudo(); }
   mostrada=w; pintaPerfil(); pintaInicio();
   if(!comCena) return;
+  $('f-trilha').hidden=!fimTrilha; $('f-trilha').textContent=fimTrilha;
   $('f-dias').textContent=jaAcesa?s.n:seqAntes; $('f-dias-rot').textContent=s.n===1?'Dia seguido':'Dias seguidos';
   $('f-resumo').textContent=fmtKm(w.m)+' km · '+fmtN(w.passos)+' passos · '+fmtT(w.seg);
   const acendeu=w.m>=KM; $('f-nota').hidden=acendeu||jaAcesa; $('f-nota').textContent='A lâmpada acende com 1 km de caminhada.';
@@ -548,11 +599,11 @@ function fecha(w,comCena){
 $('b-inicio').onclick=()=>ir('inicio');
 $('b-oferta').onclick=()=>{ $('b-oferta').textContent='Abra as configurações do navegador e libere a localização para este site.'; };
 function pintaInicio(){
-  const a=pendente(); $('parou').hidden=!a; $('f-parou').hidden=!a; $('f-normal').hidden=!!a||!dia; $('b-comecar').textContent=a?'Continuar':'Começar';
+  const a=pendente(); $('parou').hidden=!a; $('f-parou').hidden=!a; $('f-normal').hidden=!!a; $('b-comecar').textContent=a?'Continuar':'Começar';
   if(a){ const min=Math.max(1,Math.round((Date.now()-a.t)/60000)); $('parou').textContent='Você parou em '+fmtKm(a.m)+' km, há '+(min<60?min+(min===1?' minuto':' minutos'):Math.round(min/60)+' h')+'.'; }
   $('dias-chip').textContent=sequencia().n;
 }
-const deAndamento=a=>({t:a.t,dia:a.dia,m:Math.round(a.m),passos:a.passos,seg:Math.round(a.seg),ref:a.ref,cref:a.cref,v:a.v,pts:enxuga(a.pts||[])});
+const deAndamento=a=>({t:a.t,dia:a.dia,tr:a.tr||0,m:Math.round(a.m),passos:a.passos,seg:Math.round(a.seg),ref:a.ref,cref:a.cref,v:a.v,pts:enxuga(a.pts||[])});
 $('b-encerrar-salvar').onclick=()=>{ const a=pendente(); if(a) fecha(deAndamento(a),true); };
 // caminhada que ficou parada de um dia para o outro: o app encerra e salva sozinho
 (function(){ const a=guarda.ler('andamento',null); if(a&&a.m>10&&a.dia!==HOJE) fecha(deAndamento(a),false); })();
@@ -593,6 +644,16 @@ $('b-enviar').onclick=async()=>{
 };
 $('b-salvar').onclick=async()=>{ salvaImg(await blobDe()); notaComp('Imagem salva no aparelho.'); };
 addEventListener('resize',()=>{ if(!mapa&&estado!=='parado') desenhaTela(); });
+
+/* ---------- trilhas ---------- */
+TRILHAS.forEach(T=>{ const b=document.createElement('button'), s=document.createElement('span'), n=document.createElement('b'), e=document.createElement('em'); b.className='trilha';
+  s.textContent=T.dias.length+' dias · amostra'; n.textContent=T.tema; e.textContent=T.sub; b.append(s,n,e);
+  b.onclick=()=>{ $('t-dias').textContent=T.dias.length+' dias'; $('t-tema').textContent=T.tema; $('t-sub').textContent=T.sub; const L=$('t-dias-lista'); L.textContent='';
+    T.dias.forEach((d,i)=>{ const li=document.createElement('li'), k=document.createElement('small'), x=document.createElement('span'); k.textContent='Dia '+(i+1); x.textContent=d.tit+' · '+d.ref; li.append(k,x); L.append(li); });
+    $('b-entrar').onclick=()=>{ guarda.por('trilha',{id:T.id,n:0}); guarda.tirar('trilhaDia'); pintaConteudo(); pintaInicio(); ir('inicio'); }; ir('trilha'); };
+  $('t-lista').append(b); });
+$('b-trilhas').onclick=()=>ir('trilhas');
+$('b-sair-trilha').onclick=()=>{ guarda.tirar('trilha'); pintaConteudo(); pintaInicio(); };
 
 const palco={classList:{contains:()=>true}};
 /* ---------- a chama: desenhada quadro a quadro, nunca igual ---------- */
@@ -656,7 +717,7 @@ function quadro(agora){
 function alvo(v){ if(v===0&&meta>0) fumaca=2; meta=v; if(!rodando){ rodando=true; medir(); antes=performance.now(); requestAnimationFrame(quadro); } }
 addEventListener('resize',medir);
 
-pintaInicio(); pintaPerfil();
+pintaConteudo(); pintaInicio(); pintaPerfil();
 </script>
 </body>
 </html>
