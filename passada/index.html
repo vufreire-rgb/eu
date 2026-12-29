@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#22335a">
 <title>Caminhando com Deus</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
 /* Conceito: o amanhecer. Céu de antes do sol no topo, a Palavra no centro, o caminho embaixo. */
@@ -14,8 +14,9 @@
   --bg:#edf1f5; --surface:#ffffff; --ink:#1b2838; --muted:#5d6b7a; --line:#d5dde5;
   --sun:#d9822b; --sun-ink:#ffffff; --path:#2f6f5e; --stop:#b8452f;
   --sky1:#22335a; --sky2:#7a5a86; --sky3:#f0a560;
-  --serif:"Newsreader",Georgia,"Times New Roman",serif;
-  --ui:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --serif:"EB Garamond",Georgia,"Times New Roman",serif;
+  --ui:"EB Garamond",Georgia,"Times New Roman",serif;
+  --disp:"Cinzel",Georgia,"Times New Roman",serif;
 }
 @media (prefers-color-scheme:dark){
   :root{--bg:#111925;--surface:#1a2533;--ink:#e8edf2;--muted:#93a1b0;--line:#2b3848;
@@ -24,14 +25,14 @@
 }
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.45 var(--ui)}
+body{background:var(--bg);color:var(--ink);font:18px/1.4 var(--ui);font-variant-numeric:lining-nums}
 [hidden]{display:none!important}
 .view{height:100%;display:flex;flex-direction:column}
 .gut{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
-button{font:600 17px var(--ui);padding:16px 14px;border-radius:14px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+button{font:600 14px var(--disp);letter-spacing:.12em;text-transform:uppercase;padding:16px 14px;border-radius:14px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
 button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .primary{background:var(--sun);border-color:var(--sun);color:var(--sun-ink)}
-.eyebrow{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.eyebrow{font-family:var(--disp);font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase}
 
 /* ---------- início ---------- */
 #home{overflow:auto}
@@ -41,16 +42,17 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .sky::after{content:"";position:absolute;left:50%;bottom:-84px;width:140px;height:140px;margin-left:-70px;border-radius:50%;
   background:#ffe2ad;box-shadow:0 0 70px 30px rgba(255,214,150,.55)}
 .sky .eyebrow{opacity:.85}
-.sky h1{font:500 30px/1.1 var(--serif);margin:6px 0 0;letter-spacing:-.01em}
+.sky h1{font:700 23px/1.2 var(--disp);margin:8px 0 0;letter-spacing:.06em;text-transform:uppercase}
 .word{background:var(--surface);border-radius:22px;margin-top:-28px;padding:26px 24px 24px;position:relative;
   box-shadow:0 10px 30px rgba(27,40,56,.10)}
 .word .eyebrow{color:var(--sun)}
-.word blockquote{font:400 25px/1.38 var(--serif);margin:14px 0 16px;text-wrap:pretty}
-.word cite{font-style:normal;font-weight:600}
-.word small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
-.how{color:var(--muted);font-size:15px;margin:20px 4px 0}
+.word blockquote{font:400 26px/1.36 var(--serif);margin:14px 0 16px;text-wrap:pretty}
+.word blockquote::first-letter{font:700 3.1em/.8 var(--disp);float:left;padding:6px 10px 0 0;color:var(--sun)}
+.word cite{font:600 15px var(--disp);letter-spacing:.06em}
+.word small{display:block;color:var(--muted);font-size:14px;font-style:italic;margin-top:2px}
+.how{color:var(--muted);font-size:17px;margin:20px 4px 0}
 .homebtn{margin-top:18px;display:flex}
-.homebtn button{flex:1;font-size:18px;padding:18px}
+.homebtn button{flex:1;font-size:15px;padding:19px}
 details{margin:22px 0 calc(env(safe-area-inset-bottom,0px) + 24px);border-top:1px solid var(--line);padding-top:12px}
 summary{cursor:pointer;font-weight:600;color:var(--muted);padding:6px 0}
 #histList{list-style:none;margin:6px 0 0;padding:0}
@@ -63,37 +65,37 @@ summary{cursor:pointer;font-weight:600;color:var(--muted);padding:6px 0}
 #map,#cv{position:absolute;inset:0;width:100%;height:100%}
 #chip{position:absolute;z-index:1000;top:calc(env(safe-area-inset-top,0px) + 12px);left:12px;right:12px;background:var(--surface);
   border:0;border-radius:14px;padding:11px 14px;text-align:left;box-shadow:0 4px 16px rgba(27,40,56,.18);font:400 15px/1.35 var(--ui)}
-#chip b{color:var(--sun);font-size:12px;letter-spacing:.12em;text-transform:uppercase;display:block}
-#chip span{font:400 18px/1.35 var(--serif);display:block;margin-top:4px}
+#chip b{color:var(--sun);font:600 12px var(--disp);letter-spacing:.14em;text-transform:uppercase;display:block}
+#chip span{font:400 20px/1.35 var(--serif);display:block;margin-top:4px}
 #msg{position:absolute;z-index:1000;left:12px;right:12px;bottom:12px;background:var(--surface);border-radius:12px;padding:10px 13px;
   font-size:14px;color:var(--muted);box-shadow:0 4px 16px rgba(27,40,56,.18)}
 #ask{position:absolute;z-index:1001;left:12px;right:12px;bottom:12px;background:var(--sky1);color:#fff;border-radius:18px;padding:18px 18px 14px;
   box-shadow:0 10px 30px rgba(0,0,0,.3)}
 #ask .eyebrow{color:var(--sky3)}
-#ask p{font:400 22px/1.35 var(--serif);margin:8px 0 14px;text-wrap:pretty}
+#ask p{font:italic 400 24px/1.3 var(--serif);margin:8px 0 14px;text-wrap:pretty}
 #ask button{width:100%;border-color:rgba(255,255,255,.35);color:#fff;padding:12px}
 #panel{background:var(--surface);border-radius:22px 22px 0 0;margin-top:-18px;position:relative;z-index:1002;
   padding-top:18px;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 16px);box-shadow:0 -6px 24px rgba(27,40,56,.10)}
 .big{display:flex;align-items:baseline;gap:8px}
-.big b{font:700 64px/1 var(--ui);font-variant-numeric:tabular-nums;letter-spacing:-.03em}
-.big span{color:var(--muted);font-weight:600}
+.big b{font:600 76px/.95 var(--serif);font-variant-numeric:lining-nums tabular-nums;letter-spacing:-.01em}
+.big span{color:var(--muted);font:600 14px var(--disp);letter-spacing:.14em;text-transform:uppercase}
 .row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
-.row b{display:block;font:600 22px/1.1 var(--ui);font-variant-numeric:tabular-nums}
-.row span{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.next{margin-top:14px;font-size:13px;color:var(--muted)}
+.row b{display:block;font:600 27px/1.1 var(--serif);font-variant-numeric:lining-nums tabular-nums}
+.row span{font-family:var(--disp);font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.next{margin-top:14px;font-size:16px;font-style:italic;color:var(--muted)}
 .bar{height:6px;border-radius:3px;background:var(--line);margin-top:6px;overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:var(--path);border-radius:3px;transition:width .4s}
 .btns{display:flex;gap:10px;margin-top:14px}
 .btns button{flex:1}
 #end{color:var(--stop);border-color:var(--stop)}
-#voice{flex:0 0 auto;font-size:14px;padding:16px 12px;color:var(--muted)}
+#voice{flex:0 0 auto;font-size:11px;letter-spacing:.08em;padding:16px 10px;color:var(--muted)}
 
 /* ---------- resumo ---------- */
 #done{overflow:auto;align-items:center;padding-top:calc(env(safe-area-inset-top,0px) + 18px);padding-bottom:calc(env(safe-area-inset-bottom,0px) + 20px)}
-#done h2{font:500 26px/1.2 var(--serif);margin:0 0 14px;text-align:center}
+#done h2{font:700 19px/1.2 var(--disp);letter-spacing:.08em;text-transform:uppercase;margin:0 0 14px;text-align:center}
 #card{width:100%;max-width:340px;height:auto;border-radius:18px;box-shadow:0 12px 34px rgba(27,40,56,.22);display:block}
 .donebtns{display:flex;flex-direction:column;gap:10px;width:100%;max-width:340px;margin-top:18px}
-#shareNote{color:var(--muted);font-size:13px;text-align:center;max-width:340px;margin:10px 0 0}
+#shareNote{color:var(--muted);font-size:16px;font-style:italic;text-align:center;max-width:340px;margin:10px 0 0}
 </style>
 </head>
 <body>
@@ -371,10 +373,10 @@ function drawCard(w){
   sun.addColorStop(0,'rgba(255,236,190,.95)'); sun.addColorStop(1,'rgba(255,236,190,0)');
   g.fillStyle=sun; g.fillRect(0,H-560,W,560);
   g.fillStyle='rgba(255,255,255,.9)'; g.textBaseline='alphabetic';
-  g.font='600 30px Figtree, system-ui, sans-serif'; try{ g.letterSpacing='6px'; }catch(_){}
+  g.font='700 32px Cinzel, Georgia, serif'; try{ g.letterSpacing='5px'; }catch(_){}
   g.fillText('CAMINHANDO COM DEUS',80,110);
   try{ g.letterSpacing='0px'; }catch(_){}
-  g.font='400 30px Figtree, system-ui, sans-serif'; g.fillStyle='rgba(255,255,255,.75)';
+  g.font='italic 400 34px "EB Garamond", Georgia, serif'; g.fillStyle='rgba(255,255,255,.8)';
   g.fillText(new Date(w.t).toLocaleDateString('pt-BR',{day:'numeric',month:'long',year:'numeric'}),80,156);
   // trajeto
   const bx=80, by=200, bw=W-160, bh=430;
@@ -386,23 +388,23 @@ function drawCard(w){
     g.fillStyle='#f6c47a'; g.beginPath(); g.arc(q[0][0],q[0][1],13,0,7); g.fill();
     g.fillStyle='#fff'; g.strokeStyle='#1c2a4e'; g.lineWidth=5; g.beginPath(); g.arc(q.at(-1)[0],q.at(-1)[1],15,0,7); g.fill(); g.stroke();
   }else{
-    g.font='400 30px Figtree, system-ui, sans-serif'; g.fillStyle='rgba(255,255,255,.6)'; g.textAlign='center';
+    g.font='italic 400 34px "EB Garamond", Georgia, serif'; g.fillStyle='rgba(255,255,255,.6)'; g.textAlign='center';
     g.fillText('Sem trajeto registrado',W/2,by+bh/2); g.textAlign='left';
   }
   // números
   const cols=[[fmtKm(w.m),'km'],[fmtN(w.steps),'passos'],[fmtT(w.secs),'tempo']];
   cols.forEach((s,i)=>{
     const x=80+i*(W-160)/3;
-    g.fillStyle='#fff'; g.font='700 84px Figtree, system-ui, sans-serif'; g.fillText(s[0],x,760);
-    g.fillStyle='rgba(255,255,255,.8)'; g.font='600 26px Figtree, system-ui, sans-serif'; g.fillText(s[1].toUpperCase(),x,802);
+    g.fillStyle='#fff'; g.font='600 96px "EB Garamond", Georgia, serif'; g.fillText(s[0],x,760);
+    g.fillStyle='rgba(255,255,255,.8)'; try{ g.letterSpacing='4px'; }catch(_){} g.font='600 22px Cinzel, Georgia, serif'; g.fillText(s[1].toUpperCase(),x,802); try{ g.letterSpacing='0px'; }catch(_){};
   });
   g.fillStyle='rgba(255,255,255,.4)'; g.fillRect(80,850,W-160,2);
   // versículo
   let size=w.v.length>150?40:w.v.length>90?46:54, lines;
-  do{ g.font='400 '+size+'px Newsreader, Georgia, serif'; lines=wrap(g,'“'+w.v+'”',W-160); size-=2; }while(lines.length*(size+2)*1.32>330&&size>28);
+  do{ g.font='400 '+size+'px "EB Garamond", Georgia, serif'; lines=wrap(g,'“'+w.v+'”',W-160); size-=2; }while(lines.length*(size+2)*1.32>330&&size>28);
   const lh=(size+2)*1.32; g.fillStyle='#1c2338';
   lines.forEach((l,i)=>g.fillText(l,80,925+i*lh));
-  g.font='600 34px Figtree, system-ui, sans-serif'; g.fillText(w.r,80,925+lines.length*lh+22);
+  g.font='600 30px Cinzel, Georgia, serif'; g.fillText(w.r,80,925+lines.length*lh+22);
 }
 function showDone(w){
   shown=w; view('done'); $('shareNote').hidden=true; drawCard(w);
