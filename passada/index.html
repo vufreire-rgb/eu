@@ -50,6 +50,7 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .word blockquote::first-letter{font:700 3.1em/.8 var(--disp);float:left;padding:6px 10px 0 0;color:var(--sun)}
 .word cite{font:600 15px var(--disp);letter-spacing:.06em}
 .word small{display:block;color:var(--muted);font-size:14px;font-style:italic;margin-top:2px}
+#listen{margin-top:16px;padding:11px 16px;font-size:12px}
 .how{color:var(--muted);font-size:17px;margin:20px 4px 0}
 .homebtn{margin-top:18px;display:flex}
 .homebtn button{flex:1;font-size:15px;padding:19px}
@@ -111,6 +112,7 @@ summary{cursor:pointer;font-weight:600;color:var(--muted);padding:6px 0}
       <blockquote id="vText"></blockquote>
       <cite id="vRef"></cite>
       <small>Almeida Revista e Corrigida</small>
+      <button id="listen">Ouvir a Palavra</button>
     </section>
     <p class="how">Leia devagar, guarde no coração e saia para caminhar. A cada quilômetro chega uma pergunta para aprofundar a meditação.</p>
     <div class="homebtn"><button id="go" class="primary">Sair para caminhar</button></div>
@@ -213,6 +215,7 @@ function view(id){ for(const v of ['home','walk','done']) $(v).hidden=v!==id; }
 $('today').textContent=now0.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
 $('vText').textContent=verse.t; $('vRef').textContent=verse.r;
 $('chipRef').textContent=verse.r; $('chipText').textContent=verse.t;
+$('listen').onclick=()=>narrate('v',verse.t);
 $('chip').onclick=()=>{ const s=$('chipText'); s.hidden=!s.hidden; $('chip').setAttribute('aria-expanded',!s.hidden); };
 
 /* ---------- mapa: Leaflet se carregou, senão desenho simples ---------- */
@@ -295,6 +298,15 @@ async function startMotion(){
 
 /* ---------- perguntas a cada quilômetro ---------- */
 function question(n){ return n<=verse.q.length?verse.q[n-1]:EXTRA[(n-verse.q.length-1)%EXTRA.length]; }
+const VI=doy%V.length, player=new Audio();
+function stopVoice(){ try{ player.pause(); speechSynthesis.cancel(); }catch(_){} }
+// voz gravada em audio/<dia>-<trecho>.mp3; se o arquivo não existir, cai na voz do aparelho
+function narrate(key,text){
+  if(!voiceOn) return; stopVoice();
+  if(!key){ speak(text); return; }
+  let fell=false; const fb=()=>{ if(!fell){ fell=true; speak(text); } };
+  player.onerror=fb; player.src='audio/'+VI+'-'+key+'.mp3'; player.play().catch(fb);
+}
 function speak(t){
   if(!voiceOn||!('speechSynthesis' in window)) return;
   try{ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t); u.lang='pt-BR'; u.rate=.95; speechSynthesis.speak(u); }catch(_){}
@@ -304,11 +316,11 @@ function ask(n){
   $('askKm').textContent=(KM===1000?'Quilômetro '+n:'Pergunta '+n);
   $('askText').textContent=q; $('ask').hidden=false; $('msg').hidden=true;
   try{ navigator.vibrate?.([250,120,250]); }catch(_){}
-  speak((KM===1000?'Quilômetro '+n+'. ':'')+q);
+  narrate(n<=verse.q.length?'q'+n:null,q);
 }
-$('askOk').onclick=()=>{ $('ask').hidden=true; try{ speechSynthesis.cancel(); }catch(_){} };
+$('askOk').onclick=()=>{ $('ask').hidden=true; stopVoice(); };
 $('voice').onclick=()=>{ voiceOn=!voiceOn; $('voice').textContent=voiceOn?'Voz ligada':'Voz desligada'; $('voice').setAttribute('aria-pressed',voiceOn);
-  if(!voiceOn) try{ speechSynthesis.cancel(); }catch(_){} };
+  if(!voiceOn) stopVoice(); };
 
 /* ---------- controle da caminhada ---------- */
 function curSteps(){ return motionSeen?steps:Math.round(dist/STRIDE); }
@@ -337,7 +349,7 @@ $('go').onclick=()=>{
   }
   startMotion(); keepAwake();
   state='run'; lastTick=Date.now(); timer=setInterval(tick,1000); $('main').textContent='Pausar'; resetEnd(); render();
-  speak(verse.t);
+  narrate('v',verse.t);
 };
 $('main').onclick=()=>{
   if(state==='run'){ state='pause'; clearInterval(timer); $('main').textContent='Continuar'; }
@@ -349,7 +361,7 @@ $('end').onclick=()=>{
   if(!endArmed){ endArmed=setTimeout(resetEnd,3500); $('end').textContent='Toque de novo'; return; }
   clearTimeout(endArmed); resetEnd(); clearInterval(timer);
   if(watchId!=null){ navigator.geolocation.clearWatch(watchId); watchId=null; }
-  try{ wake?.release(); speechSynthesis.cancel(); }catch(_){}
+  try{ wake?.release(); }catch(_){} stopVoice();
   state='idle';
   const step=Math.max(1,Math.ceil(pts.length/300));
   const w={t:Date.now(),m:Math.round(dist),steps:curSteps(),secs:Math.round(elapsed),r:verse.r,v:verse.t,
