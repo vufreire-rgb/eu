@@ -76,7 +76,7 @@ button:active{transform:scale(.98)}
 #inicio .sair{color:inherit}
 
 /* permissão e leitura */
-#permissao .veu{background:linear-gradient(180deg,rgba(226,233,236,.9) 0%,rgba(226,233,236,.7) 40%,rgba(226,233,236,0) 62%)}
+#boasvindas .veu,#permissao .veu{background:linear-gradient(180deg,rgba(226,233,236,.9) 0%,rgba(226,233,236,.7) 40%,rgba(226,233,236,0) 62%)}
 .rola{flex:1;min-height:0;overflow:auto;margin:10px calc(-1*var(--gutr)) 14px calc(-1*var(--gut));padding:2px var(--gutr) 8px var(--gut)}
 .rola p{margin:0 0 14px;font-size:20px;line-height:1.45;text-wrap:pretty}
 .rola h2{font:600 11px/1.2 var(--inscricao);letter-spacing:.22em;text-transform:uppercase;color:var(--brasa);margin:22px 0 10px}
@@ -205,6 +205,17 @@ h1.tit{font:600 32px/1.1 var(--palavra);margin:8px 0 0}
     </div>
   </section>
 
+  <section class="tela" id="boasvindas" aria-label="Boas-vindas">
+    <img class="foto" src="img/pegadas.jpg" alt="">
+    <div class="veu" aria-hidden="true"></div>
+    <div class="corpo">
+      <div class="app">Nos Passos de Jesus</div>
+      <p class="vers" style="margin-top:22px">Um Evangelho por dia, para ouvir e meditar caminhando.</p>
+      <div class="esp"></div>
+      <button class="pri" id="b-boas">Começar</button>
+    </div>
+  </section>
+
   <section class="tela" id="permissao" aria-label="Antes de pedir a localização">
     <img class="foto" src="img/pegadas.jpg" alt="">
     <div class="veu" aria-hidden="true"></div>
@@ -277,6 +288,7 @@ h1.tit{font:600 32px/1.1 var(--palavra);margin:8px 0 0}
       <div class="rot" id="p-km"></div>
       <h2 id="p-texto"></h2>
       <div class="tres"><div><b id="p-dist">0,00</b><span>km</span></div><div><b id="p-passos">0</b><span>passos</span></div><div><b id="p-tempo">00:00</b><span>tempo</span></div></div>
+      <p id="p-dica" hidden style="margin:16px 0 0;font-style:italic;color:#eadfd6;font-size:16px">A cada quilômetro, uma pergunta para meditar enquanto caminha.</p>
       <div class="acoes" style="margin-top:22px"><button class="claro" id="b-seguir">Seguir caminhando</button></div>
     </div>
   </section>
@@ -502,7 +514,11 @@ function comecar(a){
   else semLocal=true;
   ligaMovimento(); acorda();
   estado='andando'; ultTick=ultFix=Date.now(); relogio=setInterval(tique,1000); $('pausar-txt').textContent='Pausar'; desarma(); pinta();
-  musicaComeca(); if(!a&&temAudio) narrar(abertura());
+  musicaComeca();
+  if(!a&&temAudio){ const antes=[]; // só na primeira vez, a voz explica o que vai acontecer
+    if(trilha){ if(!guarda.ler('ouviuTrilha',false)){ antes.push('trilha'); guarda.por('ouviuTrilha',true); } }
+    else if(!guarda.ler('ouviuBoas',false)){ antes.push('boas'); guarda.por('ouviuBoas',true); }
+    narrar(antes.concat(abertura())); }
 }
 $('b-comecar').onclick=$('b-comecar2').onclick=$('b-comecar3').onclick=()=>comecar(pendente());
 $('b-perm').onclick=()=>{ guarda.por('explicou',true); comecar(null); };
@@ -529,6 +545,7 @@ function pergunta(n){
   const proprias=dia?dia.q:[], q=n<=proprias.length?proprias[n-1]:EXTRA[(n-proprias.length-1)%EXTRA.length];
   $('p-km').textContent=KM===1000?'Quilômetro '+n:'Pergunta '+n; $('p-texto').textContent=q;
   $('p-dist').textContent=fmtKm(dist()); $('p-passos').textContent=fmtN(passosAgora()); $('p-tempo').textContent=fmtT(seg);
+  $('p-dica').hidden=guarda.ler('viuPergunta',false); guarda.por('viuPergunta',true);
   ir('pergunta'); try{ navigator.vibrate?.([250,120,250]); }catch(_){}
   narrar([n<=proprias.length?(temAudio?dia.a+'-q'+n:null):'x'+((n-proprias.length-1)%EXTRA.length+1)].filter(Boolean));
 }
@@ -594,7 +611,8 @@ function fecha(w,comCena){
   let novo=null; FAM.forEach(f=>{ if(depois[f.id]>antes[f.id]) novo=[f,f.m[depois[f.id]-1]]; });
   if(novo){ $('novo-selo').innerHTML=seloSvg(novo[0].id,novo[1],novo[0].u); $('novo-nome').textContent=novo[0].nomeDe(novo[1]); }
   ir('fim');
-  setTimeout(()=>{ if(acendeu||jaAcesa) alvo(1); setTimeout(()=>{ $('f-dias').textContent=s.n; },900); if(novo) setTimeout(()=>$('novo').classList.add('on'),2600); },500);
+  setTimeout(()=>{ if(acendeu||jaAcesa) alvo(1); setTimeout(()=>{ $('f-dias').textContent=s.n; },900); if(novo) setTimeout(()=>$('novo').classList.add('on'),2600);
+    if(acendeu&&!guarda.ler('ouviuLampada',false)){ guarda.por('ouviuLampada',true); setTimeout(()=>narrar(['lampada']),2800); } },500);
 }
 $('b-inicio').onclick=()=>ir('inicio');
 $('b-oferta').onclick=()=>{ $('b-oferta').textContent='Abra as configurações do navegador e libere a localização para este site.'; };
@@ -718,6 +736,9 @@ function alvo(v){ if(v===0&&meta>0) fumaca=2; meta=v; if(!rodando){ rodando=true
 addEventListener('resize',medir);
 
 pintaConteudo(); pintaInicio(); pintaPerfil();
+// primeira abertura: uma tela só de boas-vindas
+if(!guarda.ler('visto',false)&&!historico().length){ $('inicio').classList.remove('on'); $('boasvindas').classList.add('on'); atual='boasvindas'; }
+$('b-boas').onclick=()=>{ guarda.por('visto',true); ir('inicio'); };
 </script>
 </body>
 </html>
