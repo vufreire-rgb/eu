@@ -84,6 +84,8 @@ h1.tit{font:600 32px/1.1 var(--palavra);margin:8px 0 0}
 
 /* caminhada */
 #caminhada .mapa{position:relative;flex:1;min-height:150px;background:#ddd6c8;overflow:hidden}
+#mfoto{transition:opacity .9s ease-out}
+#mfoto.some{opacity:0;pointer-events:none}
 #map,#cv{position:absolute;inset:0;width:100%;height:100%}
 .nota{position:absolute;z-index:1002;left:12px;top:calc(env(safe-area-inset-top,0px) + 12px);background:rgba(246,241,231,.92);border-radius:10px;padding:6px 10px;font-size:15px;font-style:italic;color:var(--tinta-suave)}
 .painel{position:relative;z-index:1003;background:var(--areia-alta);border-radius:22px 22px 0 0;margin-top:-18px;padding:16px var(--gutr) calc(env(safe-area-inset-bottom,0px) + 16px) var(--gut);box-shadow:0 -6px 24px rgba(27,40,56,.10)}
@@ -433,11 +435,14 @@ function musicaPara(){ esmaecer(0,.8); }
 function abaixar(on){ if(musicaOn&&estado==='andando') esmaecer(on?MUSICA*.35:MUSICA,.6); }
 
 /* ---------- mapa: Leaflet se carregou; senão, o trajeto sozinho sobre a areia ---------- */
-let mapa=null, linha=null, ponto=null;
+let mapa=null, linha=null, ponto=null, ruasProntas=false, querSumir=false, prePos=null;
+// a foto só sai quando o mapa já está desenhado por baixo, e sai esmaecendo
+function sumirFoto(){ querSumir=true; if(mapa&&!ruasProntas){ setTimeout(()=>{ if(querSumir) $('mfoto').classList.add('some'); },3000); return; } $('mfoto').classList.add('some'); }
 function iniciaMapa(){
   if(mapa||!window.L) return;
   mapa=L.map('map',{zoomControl:false}).setView([-15.78,-47.93],4);
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(mapa);
+  const camada=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(mapa);
+  camada.on('load',()=>{ ruasProntas=true; if(querSumir) sumirFoto(); });
   linha=L.polyline([],{color:'#c26a14',weight:6,opacity:.95}).addTo(mapa);
 }
 function projeta(P,w,h,px,py){
@@ -454,7 +459,7 @@ function desenhaTela(){
   const e=q.at(-1); g.fillStyle='#fff'; g.strokeStyle='#1c2731'; g.lineWidth=3; g.beginPath(); g.arc(e[0],e[1],7,0,7); g.fill(); g.stroke();
 }
 function mostraPonto(p,primeiro){
-  $('mfoto').hidden=true; nota('');
+  sumirFoto(); nota('');
   if(mapa){ if(estado==='andando') linha.addLatLng(p);
     if(!ponto) ponto=L.circleMarker(p,{radius:8,color:'#1c2731',weight:3,fillColor:'#fff',fillOpacity:1}).addTo(mapa);
     ponto.setLatLng(p); primeiro?mapa.setView(p,17):mapa.panTo(p);
@@ -506,11 +511,12 @@ function comecar(a){
   if(!a&&!guarda.ler('explicou',false)&&navigator.geolocation){ ir('permissao'); return; }
   ir('caminhada'); iniciaMapa();
   if(mapa){ setTimeout(()=>mapa.invalidateSize(),50); linha.setLatLngs([]); } else { $('map').hidden=true; $('cv').hidden=false; }
-  pts=[]; distGps=0; distAntes=0; passos=0; seg=0; feitas=0; achou=false; semLocal=false; $('mfoto').hidden=false;
+  pts=[]; distGps=0; distAntes=0; passos=0; seg=0; feitas=0; achou=false; semLocal=false; querSumir=false; if(!(prePos&&mapa)) $('mfoto').classList.remove('some');
   if(a){ pts=a.pts||[]; distAntes=a.antes||0; distGps=a.m-distAntes; passos=a.cru||0; seg=a.seg; feitas=Math.max(a.feitas||0,Math.floor(a.m/KM));
     if(pts.length){ if(mapa) linha.setLatLngs(pts); achou=true; setTimeout(()=>mostraPonto(pts.at(-1),true),80); } }
   else guarda.tirar('andamento');
-  if(navigator.geolocation&&isSecureContext){ if(!pts.length) nota('Procurando o sinal. Pode ir caminhando.'); vigia=navigator.geolocation.watchPosition(naPosicao,semPosicao,{enableHighAccuracy:true,maximumAge:0,timeout:20000}); }
+  if(!a&&prePos&&mapa){ achou=true; mostraPonto(prePos,true); }
+  if(navigator.geolocation&&isSecureContext){ if(!pts.length&&!prePos) nota('Procurando o sinal. Pode ir caminhando.'); vigia=navigator.geolocation.watchPosition(naPosicao,semPosicao,{enableHighAccuracy:true,maximumAge:0,timeout:20000}); }
   else semLocal=true;
   ligaMovimento(); acorda();
   estado='andando'; ultTick=ultFix=Date.now(); relogio=setInterval(tique,1000); $('pausar-txt').textContent='Pausar'; desarma(); pinta();
@@ -736,6 +742,9 @@ function alvo(v){ if(v===0&&meta>0) fumaca=2; meta=v; if(!rodando){ rodando=true
 addEventListener('resize',medir);
 
 pintaConteudo(); pintaInicio(); pintaPerfil();
+// quem já liberou a localização encontra o mapa pronto: ele é desenhado por baixo enquanto a pessoa ainda está na tela inicial
+try{ navigator.permissions?.query({name:'geolocation'}).then(s=>{ if(s.state!=='granted'||!isSecureContext) return; iniciaMapa(); if(!mapa) return;
+  navigator.geolocation.getCurrentPosition(e=>{ if(estado!=='parado'||e.coords.accuracy>100) return; prePos=[e.coords.latitude,e.coords.longitude]; mapa.invalidateSize(); mapa.setView(prePos,17); },()=>{},{enableHighAccuracy:true,maximumAge:60000,timeout:15000}); }).catch(()=>{}); }catch(_){}
 // primeira abertura: uma tela só de boas-vindas
 if(!guarda.ler('visto',false)&&!historico().length){ $('inicio').classList.remove('on'); $('boasvindas').classList.add('on'); atual='boasvindas'; }
 $('b-boas').onclick=()=>{ guarda.por('visto',true); ir('inicio'); };
