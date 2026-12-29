@@ -54,6 +54,10 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .how{color:var(--muted);font-size:17px;margin:20px 4px 0}
 .homebtn{margin-top:18px;display:flex}
 .homebtn button{flex:1;font-size:15px;padding:19px}
+#resume{background:var(--surface);border:1.5px solid var(--sun);border-radius:18px;padding:16px 18px;margin-top:18px}
+#resume .eyebrow{color:var(--sun)}
+#resume p{margin:6px 0 0}
+#resume button{font-size:12px;padding:14px 8px}
 details{margin:22px 0 calc(env(safe-area-inset-bottom,0px) + 24px);border-top:1px solid var(--line);padding-top:12px}
 summary{cursor:pointer;font-weight:600;color:var(--muted);padding:6px 0}
 #histList{list-style:none;margin:6px 0 0;padding:0}
@@ -116,6 +120,11 @@ summary{cursor:pointer;font-weight:600;color:var(--muted);padding:6px 0}
     </section>
     <p class="how">Leia devagar, guarde no coração e saia para caminhar. A cada quilômetro chega uma pergunta para aprofundar a meditação.</p>
     <div class="homebtn"><button id="go" class="primary">Sair para caminhar</button></div>
+    <section id="resume" hidden>
+      <div class="eyebrow">Caminhada não encerrada</div>
+      <p id="resumeText"></p>
+      <div class="btns"><button id="resumeGo" class="primary">Retomar</button><button id="resumeEnd">Encerrar e ver resumo</button></div>
+    </section>
     <details id="hist" hidden><summary>Caminhadas anteriores</summary><ul id="histList"></ul></details>
   </div>
 </main>
@@ -268,7 +277,7 @@ function onPos(e){
   const d=hav(pts.at(-1),p);
   if(d<MIN_MOVE) return;
   if(d/Math.max(1,(t-lastFix)/1000)>MAX_SPEED){ lastFix=t; return; }   // salto de GPS, não conta
-  lastFix=t; dist+=d; pts.push(p); showPoint(p,false);
+  lastFix=t; dist+=d; pts.push(p); showPoint(p,false); stash();
   while(Math.floor(dist/KM)>asked){ asked++; ask(asked); }
   render();
 }
@@ -334,23 +343,39 @@ function render(){
   $('nextLbl').textContent='Próxima pergunta em '+(KM===1000?fmtKm(KM-into)+' km':Math.ceil(KM-into)+' m');
   $('nextBar').style.width=(into/KM*100)+'%';
 }
-function tick(){ const n=Date.now(); elapsed+=(n-lastTick)/1000; lastTick=n; render(); }
+function tick(){ const n=Date.now(); elapsed+=(n-lastTick)/1000; lastTick=n; render(); if(Math.floor(elapsed)%15===0) stash(); }
+// a caminhada em andamento fica gravada no aparelho a cada ponto, para não se perder se o app fechar
+function stash(){
+  if(state==='idle'||dist<=10) return;
+  try{ localStorage.setItem('andamento',JSON.stringify({t:Date.now(),r:verse.r,v:verse.t,m:dist,steps:curSteps(),raw:steps,secs:elapsed,asked,
+    pts:pts.map(p=>[+p[0].toFixed(5),+p[1].toFixed(5)])})); }catch(_){}
+}
+function pending(){ try{ const a=JSON.parse(localStorage.getItem('andamento')); return a&&a.m>10?a:null; }catch(_){ return null; } }
+function dropPending(){ try{ localStorage.removeItem('andamento'); }catch(_){} }
+function slim(P){ const k=Math.max(1,Math.ceil(P.length/300)); return P.filter((_,i)=>i%k===0||i===P.length-1).map(p=>[+p[0].toFixed(5),+p[1].toFixed(5)]); }
+function keep(w){ if(w.m>10){ const h=load(); h.unshift(w); try{ localStorage.setItem('caminhadas',JSON.stringify(h.slice(0,40))); }catch(_){} } dropPending(); }
+addEventListener('pagehide',stash);
 async function keepAwake(){ try{ wake=await navigator.wakeLock?.request('screen'); }catch(_){} }
-document.addEventListener('visibilitychange',()=>{ if(state==='run'&&document.visibilityState==='visible') keepAwake(); });
+document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='hidden') stash(); else if(state==='run') keepAwake(); });
 
-$('go').onclick=()=>{
+function begin(a){
   view('walk'); initMap();
   if(map){ map.invalidateSize(); line.setLatLngs([]); } else { $('map').hidden=true; $('cv').hidden=false; }
   pts=[]; dist=0; steps=0; elapsed=0; asked=0; located=false; $('ask').hidden=true; $('chipText').hidden=true;
+  if(a){ pts=a.pts||[]; dist=a.m; steps=a.raw||0; elapsed=a.secs; asked=Math.max(a.asked||0,Math.floor(dist/KM));
+    if(map){ line.setLatLngs(pts); if(pts.length){ located=true; showPoint(pts.at(-1),true); } } }
+  else dropPending();
   if(!navigator.geolocation||!isSecureContext){ say('Este navegador não liberou o GPS.'); }
   else{
     say('Procurando sinal de GPS…');
     watchId=navigator.geolocation.watchPosition(onPos,onPosErr,{enableHighAccuracy:true,maximumAge:0,timeout:20000});
   }
   startMotion(); keepAwake();
-  state='run'; lastTick=Date.now(); timer=setInterval(tick,1000); $('main').textContent='Pausar'; resetEnd(); render();
-  narrate('v',verse.t);
-};
+  state='run'; lastTick=lastFix=Date.now(); timer=setInterval(tick,1000); $('main').textContent='Pausar'; resetEnd(); render();
+  if(!map) drawCanvas();
+  if(!a) narrate('v',verse.t);
+}
+$('go').onclick=()=>begin(null);
 $('main').onclick=()=>{
   if(state==='run'){ state='pause'; clearInterval(timer); $('main').textContent='Continuar'; }
   else{ state='run'; lastTick=lastFix=Date.now(); timer=setInterval(tick,1000); $('main').textContent='Pausar'; keepAwake(); }
@@ -363,11 +388,8 @@ $('end').onclick=()=>{
   if(watchId!=null){ navigator.geolocation.clearWatch(watchId); watchId=null; }
   try{ wake?.release(); }catch(_){} stopVoice();
   state='idle';
-  const step=Math.max(1,Math.ceil(pts.length/300));
-  const w={t:Date.now(),m:Math.round(dist),steps:curSteps(),secs:Math.round(elapsed),r:verse.r,v:verse.t,
-           pts:pts.filter((_,i)=>i%step===0||i===pts.length-1).map(p=>[+p[0].toFixed(5),+p[1].toFixed(5)])};
-  if(dist>10){ const h=load(); h.unshift(w); try{ localStorage.setItem('caminhadas',JSON.stringify(h.slice(0,40))); }catch(_){} }
-  showDone(w);
+  const w={t:Date.now(),m:Math.round(dist),steps:curSteps(),secs:Math.round(elapsed),r:verse.r,v:verse.t,pts:slim(pts)};
+  keep(w); showDone(w);
 };
 
 /* ---------- resumo e imagem para compartilhar ---------- */
@@ -439,7 +461,7 @@ $('share').onclick=async()=>{
   }catch(e){ if(e.name!=='AbortError'){ saveImg(blob); note('Não deu para abrir o menu de compartilhar. A imagem foi salva no aparelho.'); } }
 };
 $('save').onclick=async()=>{ saveImg(await blobOf()); note('Imagem salva no aparelho.'); };
-$('back').onclick=()=>{ showHist(); view('home'); };
+$('back').onclick=()=>{ showHist(); showPending(); view('home'); };
 
 /* ---------- histórico (fica só neste aparelho) ---------- */
 function load(){ try{ return JSON.parse(localStorage.getItem('caminhadas'))||[]; }catch(_){ return []; } }
@@ -453,7 +475,13 @@ function showHist(){
   });
 }
 addEventListener('resize',()=>{ if(!map&&state!=='idle') drawCanvas(); });
-showHist();
+function showPending(){
+  const a=pending(); $('resume').hidden=!a; if(!a) return;
+  $('resumeText').textContent=fmtKm(a.m)+' km em '+fmtT(a.secs)+', de '+new Date(a.t).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})+'. O app fechou antes de encerrar.';
+  $('resumeGo').onclick=()=>begin(a);
+  $('resumeEnd').onclick=()=>{ const w={t:a.t,m:Math.round(a.m),steps:a.steps,secs:Math.round(a.secs),r:a.r,v:a.v,pts:slim(a.pts||[])}; keep(w); $('resume').hidden=true; showDone(w); };
+}
+showHist(); showPending();
 </script>
 </body>
 </html>
