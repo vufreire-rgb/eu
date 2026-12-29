@@ -94,7 +94,7 @@ summary{cursor:pointer;font-weight:600;color:var(--muted);padding:6px 0}
 /* ---------- resumo ---------- */
 #done{overflow:auto;align-items:center;padding-top:calc(env(safe-area-inset-top,0px) + 18px);padding-bottom:calc(env(safe-area-inset-bottom,0px) + 20px)}
 #done h2{font:700 19px/1.2 var(--disp);letter-spacing:.08em;text-transform:uppercase;margin:0 0 14px;text-align:center}
-#card{width:100%;max-width:340px;height:auto;border-radius:18px;box-shadow:0 12px 34px rgba(27,40,56,.22);display:block}
+#card{width:100%;max-width:250px;height:auto;border-radius:18px;box-shadow:0 12px 34px rgba(27,40,56,.22);display:block}
 .donebtns{display:flex;flex-direction:column;gap:10px;width:100%;max-width:340px;margin-top:18px}
 #shareNote{color:var(--muted);font-size:16px;font-style:italic;text-align:center;max-width:340px;margin:10px 0 0}
 </style>
@@ -150,7 +150,7 @@ summary{cursor:pointer;font-weight:600;color:var(--muted);padding:6px 0}
 
 <main id="done" class="view gut" hidden>
   <h2>Caminhada concluída</h2>
-  <canvas id="card" width="1080" height="1350"></canvas>
+  <canvas id="card" width="1080" height="1920"></canvas>
   <div class="donebtns">
     <button id="share" class="primary">Compartilhar</button>
     <button id="save">Salvar imagem</button>
@@ -177,7 +177,7 @@ const V=[
 {r:"Lamentações 3:22-23",t:"As misericórdias do Senhor são a causa de não sermos consumidos; porque as suas misericórdias não têm fim. Novas são cada manhã; grande é a tua fidelidade.",q:["Que misericórdia nova você recebeu hoje?","Existe alguma culpa de ontem que você trouxe para hoje? Deixe-a neste trecho do caminho.","A quem você pode oferecer a mesma misericórdia que recebeu?"]},
 {r:"Romanos 8:28",t:"E sabemos que todas as coisas contribuem juntamente para o bem daqueles que amam a Deus, daqueles que são chamados por seu decreto.",q:["Que situação difícil você ainda não consegue enxergar como algo que coopera para o bem?","Lembre um momento duro do passado em que Deus trouxe algo bom. O que você aprendeu ali?","Como essa promessa muda a forma como você enfrenta esta semana?"]},
 {r:"Gênesis 5:24",t:"E andou Enoque com Deus; e não se viu mais, porquanto Deus para si o tomou.",q:["O que significa andar com Deus em um dia comum como hoje?","O que tem feito você andar à frente de Deus, ou ficar para trás?","Se alguém resumisse a sua vida em uma frase, o que você gostaria que ela dissesse?"]},
-{r:"Salmos 121:1-2",t:"Elevo os meus olhos para os montes; de onde me virá o socorro? O meu socorro vem do Senhor, que fez o céu e a terra.",q:["Olhe ao redor por um instante. O que a criação diz a você sobre quem socorre?","De onde você costuma esperar socorro antes de esperar de Deus?","Em que você precisa de socorro hoje? Peça com simplicidade."]},
+{r:"Salmos 121:1-2",t:"Elevo os olhos para os montes: de onde me virá o socorro? O meu socorro vem do Senhor, que fez o céu e a terra.",q:["Olhe ao redor por um instante. O que a criação diz a você sobre quem socorre?","De onde você costuma esperar socorro antes de esperar de Deus?","Em que você precisa de socorro hoje? Peça com simplicidade."]},
 {r:"Mateus 6:33",t:"Mas buscai primeiro o Reino de Deus, e a sua justiça, e todas essas coisas vos serão acrescentadas.",q:["O que tem ocupado o primeiro lugar nos seus pensamentos ultimamente?","Como seria buscar o Reino primeiro na sua agenda de amanhã?","Que preocupação com o sustento você pode confiar a Deus agora?"]},
 {r:"2 Coríntios 5:7",t:"Porque andamos por fé e não por vista.",q:["Em que situação você está exigindo ver antes de crer?","Que passo de fé Deus tem pedido a você?","Lembre uma vez em que você andou por fé e Deus se mostrou fiel."]},
 {r:"Gálatas 5:25",t:"Se vivemos no Espírito, andemos também no Espírito.",q:["Em que momento do seu dia você mais se esquece de depender do Espírito?","Qual fruto do Espírito você gostaria de ver crescer em você?","Que atitude de hoje precisa ser ajustada para acompanhar o passo do Espírito?"]},
@@ -377,46 +377,50 @@ function wrap(g,text,maxW){
   if(l) out.push(l); return out;
 }
 function drawCard(w){
-  const c=$('card'), g=c.getContext('2d'), W=1080, H=1350;
+  // 1080 x 1920, o formato dos stories. Tudo que importa fica entre y=290 e y=1530,
+  // longe do nome do perfil (em cima) e da barra de resposta (embaixo).
+  const c=$('card'), g=c.getContext('2d'), W=1080, H=1920, X=90, CW=W-2*X;
   const bg=g.createLinearGradient(0,0,0,H);
-  bg.addColorStop(0,'#1c2a4e'); bg.addColorStop(.5,'#6d5484'); bg.addColorStop(.8,'#d98a63'); bg.addColorStop(1,'#f6c47a');
+  bg.addColorStop(0,'#1c2a4e'); bg.addColorStop(.48,'#6d5484'); bg.addColorStop(.76,'#d98a63'); bg.addColorStop(1,'#f6c47a');
   g.fillStyle=bg; g.fillRect(0,0,W,H);
-  const sun=g.createRadialGradient(W/2,H+40,20,W/2,H+40,520);
+  const sun=g.createRadialGradient(W/2,H+60,20,W/2,H+60,640);
   sun.addColorStop(0,'rgba(255,236,190,.95)'); sun.addColorStop(1,'rgba(255,236,190,0)');
-  g.fillStyle=sun; g.fillRect(0,H-560,W,560);
-  g.fillStyle='rgba(255,255,255,.9)'; g.textBaseline='alphabetic';
-  g.font='700 32px Cinzel, Georgia, serif'; try{ g.letterSpacing='5px'; }catch(_){}
-  g.fillText('CAMINHANDO COM DEUS',80,110);
+  g.fillStyle=sun; g.fillRect(0,H-700,W,700);
+  g.textBaseline='alphabetic'; g.textAlign='left';
+  g.fillStyle='rgba(255,255,255,.92)'; g.font='700 34px Cinzel, Georgia, serif'; try{ g.letterSpacing='5px'; }catch(_){}
+  g.fillText('CAMINHANDO COM DEUS',X,350);
   try{ g.letterSpacing='0px'; }catch(_){}
-  g.font='italic 400 34px "EB Garamond", Georgia, serif'; g.fillStyle='rgba(255,255,255,.8)';
-  g.fillText(new Date(w.t).toLocaleDateString('pt-BR',{day:'numeric',month:'long',year:'numeric'}),80,156);
+  g.font='italic 400 36px "EB Garamond", Georgia, serif'; g.fillStyle='rgba(255,255,255,.8)';
+  g.fillText(new Date(w.t).toLocaleDateString('pt-BR',{day:'numeric',month:'long',year:'numeric'}),X,400);
   // trajeto
-  const bx=80, by=200, bw=W-160, bh=430;
+  const by=440, bh=470;
   if(w.pts&&w.pts.length>1){
-    const q=project(w.pts,bw,bh,30,30).map(p=>[p[0]+bx,p[1]+by]);
+    const q=project(w.pts,CW,bh,30,30).map(p=>[p[0]+X,p[1]+by]);
     g.lineJoin=g.lineCap='round';
-    g.strokeStyle='rgba(20,28,56,.35)'; g.lineWidth=18; g.beginPath(); q.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])); g.stroke();
-    g.strokeStyle='#fff'; g.lineWidth=9; g.beginPath(); q.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])); g.stroke();
-    g.fillStyle='#f6c47a'; g.beginPath(); g.arc(q[0][0],q[0][1],13,0,7); g.fill();
-    g.fillStyle='#fff'; g.strokeStyle='#1c2a4e'; g.lineWidth=5; g.beginPath(); g.arc(q.at(-1)[0],q.at(-1)[1],15,0,7); g.fill(); g.stroke();
+    g.strokeStyle='rgba(20,28,56,.35)'; g.lineWidth=20; g.beginPath(); q.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])); g.stroke();
+    g.strokeStyle='#fff'; g.lineWidth=10; g.beginPath(); q.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])); g.stroke();
+    g.fillStyle='#f6c47a'; g.beginPath(); g.arc(q[0][0],q[0][1],14,0,7); g.fill();
+    g.fillStyle='#fff'; g.strokeStyle='#1c2a4e'; g.lineWidth=5; g.beginPath(); g.arc(q.at(-1)[0],q.at(-1)[1],16,0,7); g.fill(); g.stroke();
   }else{
-    g.font='italic 400 34px "EB Garamond", Georgia, serif'; g.fillStyle='rgba(255,255,255,.6)'; g.textAlign='center';
+    g.font='italic 400 36px "EB Garamond", Georgia, serif'; g.fillStyle='rgba(255,255,255,.6)'; g.textAlign='center';
     g.fillText('Sem trajeto registrado',W/2,by+bh/2); g.textAlign='left';
   }
   // números
   const cols=[[fmtKm(w.m),'km'],[fmtN(w.steps),'passos'],[fmtT(w.secs),'tempo']];
   cols.forEach((s,i)=>{
-    const x=80+i*(W-160)/3;
-    g.fillStyle='#fff'; g.font='600 96px "EB Garamond", Georgia, serif'; g.fillText(s[0],x,760);
-    g.fillStyle='rgba(255,255,255,.8)'; try{ g.letterSpacing='4px'; }catch(_){} g.font='600 22px Cinzel, Georgia, serif'; g.fillText(s[1].toUpperCase(),x,802); try{ g.letterSpacing='0px'; }catch(_){};
+    const x=X+i*CW/3;
+    g.fillStyle='#fff'; g.font='600 100px "EB Garamond", Georgia, serif'; g.fillText(s[0],x,1050);
+    try{ g.letterSpacing='4px'; }catch(_){}
+    g.fillStyle='rgba(255,255,255,.85)'; g.font='600 24px Cinzel, Georgia, serif'; g.fillText(s[1].toUpperCase(),x,1094);
+    try{ g.letterSpacing='0px'; }catch(_){}
   });
-  g.fillStyle='rgba(255,255,255,.4)'; g.fillRect(80,850,W-160,2);
-  // versículo
-  let size=w.v.length>150?40:w.v.length>90?46:54, lines;
-  do{ g.font='400 '+size+'px "EB Garamond", Georgia, serif'; lines=wrap(g,'“'+w.v+'”',W-160); size-=2; }while(lines.length*(size+2)*1.32>330&&size>28);
-  const lh=(size+2)*1.32; g.fillStyle='#1c2338';
-  lines.forEach((l,i)=>g.fillText(l,80,925+i*lh));
-  g.font='600 30px Cinzel, Georgia, serif'; g.fillText(w.r,80,925+lines.length*lh+22);
+  g.fillStyle='rgba(255,255,255,.45)'; g.fillRect(X,1140,CW,2);
+  // versículo: a letra diminui até caber em 250 px de altura
+  let size=w.v.length>150?44:w.v.length>90?50:58, lines, lh;
+  for(;;){ g.font='400 '+size+'px "EB Garamond", Georgia, serif'; lines=wrap(g,'“'+w.v+'”',CW); lh=size*1.3; if(lines.length*lh<=250||size<=30) break; size-=2; }
+  g.fillStyle='#1c2338';
+  lines.forEach((l,i)=>g.fillText(l,X,1215+i*lh));
+  g.font='600 30px Cinzel, Georgia, serif'; g.fillText(w.r,X,1215+(lines.length-1)*lh+62);
 }
 function showDone(w){
   shown=w; view('done'); $('shareNote').hidden=true; drawCard(w);
