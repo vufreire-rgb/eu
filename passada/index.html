@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10231c">
+<title>Passada</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+/* Layout: mapa em cima ocupando o que sobra, painel de números e botões fixo embaixo, ao alcance do polegar. */
+:root{
+  --bg:#10231c; --panel:#17352a; --line:#2a5242; --fg:#eef6f0; --muted:#9dbcab;
+  --go:#ffb02e; --stop:#ff6b5b; --route:#ffb02e;
+  --num:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
+  --txt:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--fg);font:15px/1.4 var(--txt);display:flex;flex-direction:column;
+  padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+#mapwrap{flex:1;min-height:180px;position:relative;background:#0b1914}
+#map,#cv{position:absolute;inset:0;width:100%;height:100%}
+#msg{position:absolute;left:12px;right:12px;top:12px;z-index:1000;background:rgba(16,35,28,.92);border:1px solid var(--line);
+  border-radius:10px;padding:10px 12px;font-size:14px}
+#panel{background:var(--panel);border-top:1px solid var(--line);padding:14px max(16px,env(safe-area-inset-right,0)) 16px max(16px,env(safe-area-inset-left,0))}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+.stat b{display:block;font:600 44px/1 var(--num);font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.stat span{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.stat.small b{font-size:28px}
+.btns{display:flex;gap:10px;margin-top:14px}
+button{flex:1;font:600 17px var(--txt);padding:15px 10px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--fg);cursor:pointer}
+button:focus-visible{outline:3px solid var(--fg);outline-offset:2px}
+#main{background:var(--go);color:#201400;border-color:var(--go)}
+#end{color:var(--stop);border-color:var(--stop)}
+#hist{margin-top:14px;border-top:1px solid var(--line);padding-top:10px;max-height:22vh;overflow:auto}
+#hist h2{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 6px;font-weight:500}
+#hist li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;font-variant-numeric:tabular-nums}
+#hist ul{list-style:none;margin:0;padding:0}
+#hist small{color:var(--muted)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div id="mapwrap">
+  <div id="map"></div>
+  <canvas id="cv" hidden></canvas>
+  <div id="msg">Toque em Iniciar e permita o acesso à localização. Deixe a tela ligada durante a caminhada.</div>
+</div>
+<section id="panel">
+  <div class="stats">
+    <div class="stat"><b id="km">0,00</b><span>km</span></div>
+    <div class="stat"><b id="steps">0</b><span id="stepsLbl">passos</span></div>
+    <div class="stat small"><b id="time">00:00</b><span>tempo</span></div>
+    <div class="stat small"><b id="pace">--:--</b><span>ritmo min/km</span></div>
+  </div>
+  <div class="btns">
+    <button id="main">Iniciar</button>
+    <button id="end" hidden>Encerrar</button>
+  </div>
+  <div id="hist" hidden><h2>Caminhadas anteriores</h2><ul id="histList"></ul></div>
+</section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const STRIDE=0.75;            // metros por passo, usado quando o celular não entrega o sensor de movimento
+const MAX_ACC=30, MIN_MOVE=4; // ignora leituras de GPS ruins (m) e tremidas menores que 4 m
+let state='idle', pts=[], dist=0, steps=0, elapsed=0, lastTick=0, watchId=null, timer=null, wake=null;
+let motionOn=false, motionSeen=false, grav=9.8, above=false, lastStep=0;
+
+/* ---------- mapa: Leaflet se carregou, senão desenho simples em canvas ---------- */
+let map=null, line=null, dot=null;
+if(window.L){
+  map=L.map('map',{zoomControl:false,attributionControl:true}).setView([-15.78,-47.93],4);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);
+  line=L.polyline([],{color:'#ffb02e',weight:5}).addTo(map);
+}else{ $('map').hidden=true; $('cv').hidden=false; }
+
+function drawCanvas(){
+  const c=$('cv'), r=c.getBoundingClientRect(), d=devicePixelRatio||1;
+  c.width=r.width*d; c.height=r.height*d;
+  const g=c.getContext('2d'); g.scale(d,d); g.clearRect(0,0,r.width,r.height);
+  if(pts.length<1) return;
+  const lat0=pts[0][0], k=Math.cos(lat0*Math.PI/180);
+  const xs=pts.map(p=>p[1]*k), ys=pts.map(p=>p[0]);
+  const minX=Math.min(...xs), maxX=Math.max(...xs), minY=Math.min(...ys), maxY=Math.max(...ys);
+  const pad=30, s=Math.min((r.width-2*pad)/((maxX-minX)||1e-5),(r.height-2*pad)/((maxY-minY)||1e-5));
+  const X=x=>pad+(x-minX)*s+(r.width-2*pad-(maxX-minX)*s)/2, Y=y=>r.height-pad-(y-minY)*s-(r.height-2*pad-(maxY-minY)*s)/2;
+  g.strokeStyle='#ffb02e'; g.lineWidth=4; g.lineJoin=g.lineCap='round'; g.beginPath();
+  xs.forEach((x,i)=>i?g.lineTo(X(x),Y(ys[i])):g.moveTo(X(x),Y(ys[i]))); g.stroke();
+  g.fillStyle='#eef6f0'; g.beginPath(); g.arc(X(xs.at(-1)),Y(ys.at(-1)),6,0,7); g.fill();
+}
+function showPoint(p,first){
+  if(map){
+    line.addLatLng(p);
+    if(!dot) dot=L.circleMarker(p,{radius:7,color:'#10231c',weight:2,fillColor:'#eef6f0',fillOpacity:1}).addTo(map);
+    dot.setLatLng(p);
+    first?map.setView(p,17):map.panTo(p);
+  }else drawCanvas();
+}
+
+/* ---------- GPS ---------- */
+function hav(a,b){
+  const R=6371000,t=Math.PI/180,dLa=(b[0]-a[0])*t,dLo=(b[1]-a[1])*t;
+  const h=Math.sin(dLa/2)**2+Math.cos(a[0]*t)*Math.cos(b[0]*t)*Math.sin(dLo/2)**2;
+  return 2*R*Math.asin(Math.sqrt(h));
+}
+function onPos(e){
+  const {latitude:la,longitude:lo,accuracy:acc}=e.coords, p=[la,lo];
+  if(acc>MAX_ACC){ if(!pts.length) say('Procurando sinal de GPS melhor… (precisão '+Math.round(acc)+' m)'); return; }
+  say('');
+  if(state!=='run'){ if(!pts.length) showPoint(p,true); return; }
+  if(!pts.length){ pts.push(p); showPoint(p,true); return; }
+  const d=hav(pts.at(-1),p);
+  if(d<MIN_MOVE) return;
+  dist+=d; pts.push(p); showPoint(p,false); render();
+}
+function onPosErr(err){
+  say(err.code===1?'Localização bloqueada. Libere a localização para este site nas configurações do navegador.'
+     :'Sem sinal de GPS no momento. Vá para um lugar aberto.');
+}
+
+/* ---------- passos pelo acelerômetro ---------- */
+function onMotion(e){
+  const a=e.accelerationIncludingGravity; if(!a||a.x==null) return;
+  motionSeen=true;
+  if(state!=='run') return;
+  const m=Math.hypot(a.x,a.y,a.z);
+  grav=grav*0.9+m*0.1;
+  const d=m-grav, now=performance.now();
+  if(!above&&d>1.3&&now-lastStep>280){ above=true; lastStep=now; steps++; render(); }
+  else if(above&&d<0.3) above=false;
+}
+async function startMotion(){
+  if(motionOn||!('DeviceMotionEvent' in window)) return;
+  try{
+    if(typeof DeviceMotionEvent.requestPermission==='function'){
+      if(await DeviceMotionEvent.requestPermission()!=='granted') return;
+    }
+    addEventListener('devicemotion',onMotion); motionOn=true;
+  }catch(_){}
+}
+
+/* ---------- controle ---------- */
+function say(t){ $('msg').textContent=t; $('msg').hidden=!t; }
+const pad=n=>String(n).padStart(2,'0');
+const fmtT=s=>{s=Math.floor(s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return (h?h+':':'')+pad(m)+':'+pad(s%60)};
+function curSteps(){ return motionSeen?steps:Math.round(dist/STRIDE); }
+function render(){
+  const km=dist/1000;
+  $('km').textContent=km.toFixed(2).replace('.',',');
+  $('steps').textContent=curSteps().toLocaleString('pt-BR');
+  $('stepsLbl').textContent=motionSeen?'passos':'passos (estimados)';
+  $('time').textContent=fmtT(elapsed);
+  $('pace').textContent=km>0.05?fmtT(elapsed/km):'--:--';
+}
+function tick(){ const n=Date.now(); elapsed+=(n-lastTick)/1000; lastTick=n; render(); }
+async function keepAwake(){ try{ wake=await navigator.wakeLock?.request('screen'); }catch(_){} }
+document.addEventListener('visibilitychange',()=>{ if(state==='run'&&document.visibilityState==='visible') keepAwake(); });
+
+$('main').onclick=async()=>{
+  if(state==='run'){ state='pause'; clearInterval(timer); $('main').textContent='Continuar'; return; }
+  if(!navigator.geolocation){ say('Este navegador não tem GPS.'); return; }
+  if(!isSecureContext){ say('O GPS só funciona com o app aberto por um endereço https.'); return; }
+  startMotion();
+  if(state==='idle'){ pts=[]; dist=0; steps=0; elapsed=0; if(line) line.setLatLngs([]); say('Procurando sinal de GPS…'); }
+  if(watchId==null) watchId=navigator.geolocation.watchPosition(onPos,onPosErr,{enableHighAccuracy:true,maximumAge:0,timeout:20000});
+  state='run'; lastTick=Date.now(); timer=setInterval(tick,1000); keepAwake();
+  $('main').textContent='Pausar'; $('end').hidden=false; render();
+};
+$('end').onclick=()=>{
+  clearInterval(timer);
+  if(watchId!=null){ navigator.geolocation.clearWatch(watchId); watchId=null; }
+  try{ wake?.release(); }catch(_){}
+  if(dist>10){
+    const h=load(); h.unshift({t:Date.now(),km:dist/1000,steps:curSteps(),secs:Math.round(elapsed)});
+    try{ localStorage.setItem('passada',JSON.stringify(h.slice(0,50))); }catch(_){}
+    if(map&&pts.length>1) map.fitBounds(line.getBounds(),{padding:[30,30]});
+  }
+  state='idle'; $('main').textContent='Iniciar'; $('end').hidden=true; showHist();
+};
+
+/* ---------- histórico (fica só neste aparelho) ---------- */
+function load(){ try{ return JSON.parse(localStorage.getItem('passada'))||[]; }catch(_){ return []; } }
+function showHist(){
+  const h=load(), ul=$('histList'); ul.textContent=''; $('hist').hidden=!h.length;
+  h.forEach(w=>{
+    const li=document.createElement('li'), a=document.createElement('span'), b=document.createElement('small');
+    a.textContent=w.km.toFixed(2).replace('.',',')+' km · '+w.steps.toLocaleString('pt-BR')+' passos';
+    b.textContent=new Date(w.t).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})+' · '+fmtT(w.secs);
+    li.append(a,b); ul.append(li);
+  });
+}
+addEventListener('resize',()=>{ if(!map) drawCanvas(); });
+showHist(); render();
+</script>
+</body>
+</html>
