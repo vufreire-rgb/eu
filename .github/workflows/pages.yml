@@ -5,6 +5,7 @@ name: Publicar no GitHub Pages
 #   /gabinete/ -> protótipo Gabinete Digital (Next.js exportado como estático)
 #   /agenda/   -> Agendador de link na bio (demonstração)
 #   /construfacil/ -> Construfácil: página Google, loja do Instagram e painel
+#   /passada/ -> Passada: contador de passos, distância e trajeto
 #   /<cliente>/ -> sites de clientes da venda de sites (pasta clientes/<cliente>/,
 #                  gerada e publicada pelo projeto "VENDA SITES"; lista em clientes/README.md)
 on:
@@ -46,6 +47,7 @@ jobs:
           cp -r gabinete-digital/out _site/gabinete
           cp -r agenda _site/agenda
           cp -r construfacil _site/construfacil
+          cp -r passada _site/passada
           # sites de clientes: clientes/<cliente>/ vira /<cliente>/ (o README da pasta não vai ao ar)
           for d in clientes/*/; do if [ -d "$d" ]; then cp -r "$d" "_site/$(basename "$d")"; fi; done
           touch _site/.nojekyll
