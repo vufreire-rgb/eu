@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#22335a">
+<title>Caminhando com Deus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+/* Conceito: o amanhecer. Céu de antes do sol no topo, a Palavra no centro, o caminho embaixo. */
+:root{
+  --bg:#edf1f5; --surface:#ffffff; --ink:#1b2838; --muted:#5d6b7a; --line:#d5dde5;
+  --sun:#d9822b; --sun-ink:#ffffff; --path:#2f6f5e; --stop:#b8452f;
+  --sky1:#22335a; --sky2:#7a5a86; --sky3:#f0a560;
+  --serif:"EB Garamond",Georgia,"Times New Roman",serif;
+  --ui:"EB Garamond",Georgia,"Times New Roman",serif;
+  --disp:"Cinzel",Georgia,"Times New Roman",serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#111925;--surface:#1a2533;--ink:#e8edf2;--muted:#93a1b0;--line:#2b3848;
+    --sun:#f0a04b;--sun-ink:#1d1305;--path:#6fbf9f;--stop:#ff8a73;color-scheme:dark}
+  .leaflet-tile{filter:brightness(.72) contrast(1.1) saturate(.6)}
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:18px/1.4 var(--ui);font-variant-numeric:lining-nums}
+[hidden]{display:none!important}
+.view{height:100%;display:flex;flex-direction:column}
+.gut{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+button{font:600 14px var(--disp);letter-spacing:.12em;text-transform:uppercase;padding:16px 14px;border-radius:14px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.primary{background:var(--sun);border-color:var(--sun);color:var(--sun-ink)}
+.eyebrow{font-family:var(--disp);font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase}
+
+/* ---------- início ---------- */
+#home{overflow:auto}
+.sky{background:linear-gradient(180deg,var(--sky1) 0%,var(--sky2) 62%,var(--sky3) 100%);color:#fff;
+  padding-top:calc(env(safe-area-inset-top,0px) + 22px);padding-bottom:104px;position:relative;overflow:hidden}
+.sky>*{position:relative;z-index:1}
+.sky::after{content:"";position:absolute;left:50%;bottom:-84px;width:140px;height:140px;margin-left:-70px;border-radius:50%;
+  background:#ffe2ad;box-shadow:0 0 70px 30px rgba(255,214,150,.55)}
+.sky .eyebrow{opacity:.85}
+.sky h1{font:700 23px/1.2 var(--disp);margin:8px 0 0;letter-spacing:.06em;text-transform:uppercase}
+.word{background:var(--surface);border-radius:22px;margin-top:-28px;padding:26px 24px 24px;position:relative;
+  box-shadow:0 10px 30px rgba(27,40,56,.10)}
+.word .eyebrow{color:var(--sun)}
+.word blockquote{font:400 26px/1.36 var(--serif);margin:14px 0 16px;text-wrap:pretty}
+.word blockquote::first-letter{font:700 3.1em/.8 var(--disp);float:left;padding:6px 10px 0 0;color:var(--sun)}
+.word cite{font:600 15px var(--disp);letter-spacing:.06em}
+.word small{display:block;color:var(--muted);font-size:14px;font-style:italic;margin-top:2px}
+#vWhy{margin:16px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:19px;line-height:1.4;text-wrap:pretty}
+#listen{margin-top:16px;padding:11px 16px;font-size:12px}
+.how{color:var(--muted);font-size:17px;margin:20px 4px 0}
+.homebtn{margin-top:18px;display:flex}
+.homebtn button{flex:1;font-size:15px;padding:19px}
+#resume{background:var(--surface);border:1.5px solid var(--sun);border-radius:18px;padding:16px 18px;margin-top:18px}
+#resume .eyebrow{color:var(--sun)}
+#resume p{margin:6px 0 0}
+#resume button{font-size:12px;padding:14px 8px}
+details{margin:22px 0 calc(env(safe-area-inset-bottom,0px) + 24px);border-top:1px solid var(--line);padding-top:12px}
+summary{cursor:pointer;font-weight:600;color:var(--muted);padding:6px 0}
+#histList{list-style:none;margin:6px 0 0;padding:0}
+#histList li{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);
+  font-variant-numeric:tabular-nums;cursor:pointer}
+#histList small{color:var(--muted);text-align:right}
+
+/* ---------- caminhada ---------- */
+#mapwrap{flex:1;min-height:160px;position:relative;background:var(--line)}
+#map,#cv{position:absolute;inset:0;width:100%;height:100%}
+#chip{position:absolute;z-index:1000;top:calc(env(safe-area-inset-top,0px) + 12px);left:12px;right:12px;background:var(--surface);
+  border:0;border-radius:14px;padding:11px 14px;text-align:left;box-shadow:0 4px 16px rgba(27,40,56,.18);font:400 15px/1.35 var(--ui)}
+#chip b{color:var(--sun);font:600 12px var(--disp);letter-spacing:.14em;text-transform:uppercase;display:block}
+#chip span{font:400 20px/1.35 var(--serif);display:block;margin-top:4px}
+#msg{position:absolute;z-index:1000;left:12px;right:12px;bottom:12px;background:var(--surface);border-radius:12px;padding:10px 13px;
+  font-size:14px;color:var(--muted);box-shadow:0 4px 16px rgba(27,40,56,.18)}
+#ask{position:absolute;z-index:1001;left:12px;right:12px;bottom:12px;background:var(--sky1);color:#fff;border-radius:18px;padding:18px 18px 14px;
+  box-shadow:0 10px 30px rgba(0,0,0,.3)}
+#ask .eyebrow{color:var(--sky3)}
+#ask p{font:italic 400 24px/1.3 var(--serif);margin:8px 0 14px;text-wrap:pretty}
+#ask button{width:100%;border-color:rgba(255,255,255,.35);color:#fff;padding:12px}
+#panel{background:var(--surface);border-radius:22px 22px 0 0;margin-top:-18px;position:relative;z-index:1002;
+  padding-top:18px;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 16px);box-shadow:0 -6px 24px rgba(27,40,56,.10)}
+.big{display:flex;align-items:baseline;gap:8px}
+.big b{font:600 76px/.95 var(--serif);font-variant-numeric:lining-nums tabular-nums;letter-spacing:-.01em}
+.big span{color:var(--muted);font:600 14px var(--disp);letter-spacing:.14em;text-transform:uppercase}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.row b{display:block;font:600 27px/1.1 var(--serif);font-variant-numeric:lining-nums tabular-nums}
+.row span{font-family:var(--disp);font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.next{margin-top:14px;font-size:16px;font-style:italic;color:var(--muted)}
+.bar{height:6px;border-radius:3px;background:var(--line);margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--path);border-radius:3px;transition:width .4s}
+.btns{display:flex;gap:10px;margin-top:14px}
+.btns button{flex:1}
+#end{color:var(--stop);border-color:var(--stop)}
+.toggles{display:flex;gap:10px;margin-top:10px}
+.toggles button{flex:1;font-size:11px;letter-spacing:.08em;padding:11px 8px;color:var(--muted)}
+
+/* ---------- resumo ---------- */
+#done{overflow:auto;align-items:center;padding-top:calc(env(safe-area-inset-top,0px) + 18px);padding-bottom:calc(env(safe-area-inset-bottom,0px) + 20px)}
+#done h2{font:700 19px/1.2 var(--disp);letter-spacing:.08em;text-transform:uppercase;margin:0 0 14px;text-align:center}
+#card{width:100%;max-width:250px;height:auto;border-radius:18px;box-shadow:0 12px 34px rgba(27,40,56,.22);display:block}
+.donebtns{display:flex;flex-direction:column;gap:10px;width:100%;max-width:340px;margin-top:18px}
+#shareNote{color:var(--muted);font-size:16px;font-style:italic;text-align:center;max-width:340px;margin:10px 0 0}
+</style>
+</head>
+<body>
+
+<main id="home" class="view">
+  <header class="sky gut">
+    <div class="eyebrow" id="today"></div>
+    <h1>Caminhando com Deus</h1>
+  </header>
+  <div class="gut">
+    <section class="word">
+      <div class="eyebrow">Palavra de hoje</div>
+      <blockquote id="vText"></blockquote>
+      <cite id="vRef"></cite>
+      <small>Almeida Revista e Corrigida</small>
+      <p id="vWhy"></p>
+      <button id="listen">Ouvir a Palavra</button>
+    </section>
+    <p class="how">Leia devagar, guarde no coração e saia para caminhar. A cada quilômetro chega uma pergunta para aprofundar a meditação.</p>
+    <div class="homebtn"><button id="go" class="primary">Sair para caminhar</button></div>
+    <section id="resume" hidden>
+      <div class="eyebrow">Caminhada não encerrada</div>
+      <p id="resumeText"></p>
+      <div class="btns"><button id="resumeGo" class="primary">Retomar</button><button id="resumeEnd">Encerrar e ver resumo</button></div>
+    </section>
+    <details id="hist" hidden><summary>Caminhadas anteriores</summary><ul id="histList"></ul></details>
+  </div>
+</main>
+
+<main id="walk" class="view" hidden>
+  <div id="mapwrap">
+    <div id="map"></div>
+    <canvas id="cv" hidden></canvas>
+    <button id="chip" aria-expanded="false"><b id="chipRef"></b><span id="chipText" hidden></span></button>
+    <div id="msg" hidden></div>
+    <div id="ask" hidden role="status">
+      <div class="eyebrow" id="askKm"></div>
+      <p id="askText"></p>
+      <button id="askOk">Seguir caminhando</button>
+    </div>
+  </div>
+  <section id="panel" class="gut">
+    <div class="big"><b id="km">0,00</b><span>km</span></div>
+    <div class="row">
+      <div><b id="steps">0</b><span id="stepsLbl">passos</span></div>
+      <div><b id="time">00:00</b><span>tempo</span></div>
+      <div><b id="pace">--:--</b><span>min/km</span></div>
+    </div>
+    <div class="next"><span id="nextLbl"></span><div class="bar"><i id="nextBar"></i></div></div>
+    <div class="btns">
+      <button id="main" class="primary">Pausar</button>
+      <button id="end">Encerrar</button>
+    </div>
+    <div class="toggles">
+      <button id="voice" aria-pressed="true">Voz ligada</button>
+      <button id="music" aria-pressed="true">Música ligada</button>
+    </div>
+  </section>
+</main>
+
+<main id="done" class="view gut" hidden>
+  <h2>Caminhada concluída</h2>
+  <canvas id="card" width="1080" height="1920"></canvas>
+  <div class="donebtns">
+    <button id="share" class="primary">Compartilhar</button>
+    <button id="save">Salvar imagem</button>
+    <button id="back">Voltar ao início</button>
+  </div>
+  <p id="shareNote" hidden></p>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+/* ---------- a Palavra: um texto por dia, três perguntas próprias de cada texto ---------- */
+const V=[
+{r:"Salmos 23:1",t:"O Senhor é o meu pastor; nada me faltará.",e:"Davi foi pastor antes de ser rei e sabia o quanto uma ovelha depende de quem a guia. Ao chamar Deus de pastor, ele declara que quem é cuidado por Deus tem o necessário, mesmo quando não tem tudo o que deseja.",q:["Em que área da sua vida você tem sentido falta de alguma coisa? Como seria deixar o Pastor cuidar dela?","Para onde o Pastor tem conduzido você nesta fase, mesmo que você ainda não entenda o caminho?","Quem ao seu redor precisa conhecer esse Pastor? O que você pode fazer por essa pessoa hoje?"]},
+{r:"Salmos 46:10",t:"Aquietai-vos e sabei que eu sou Deus; serei exaltado entre as nações; serei exaltado sobre a terra.",e:"O salmo fala de terra que treme e de nações em tumulto. No meio do barulho, Deus manda parar de lutar e lembrar quem ele é: a paz vem de saber quem governa, e não de ter tudo sob controle.",q:["O que mais faz barulho dentro de você hoje? Entregue isso a Deus enquanto caminha.","O que muda numa preocupação sua quando você lembra que ele é Deus e você não é?","Como você pode guardar alguns minutos de silêncio diante de Deus todos os dias desta semana?"]},
+{r:"Provérbios 3:5-6",t:"Confia no Senhor de todo o teu coração e não te estribes no teu próprio entendimento. Reconhece-o em todos os teus caminhos, e ele endireitará as tuas veredas.",e:"Estribar-se é apoiar o peso do corpo em alguma coisa. O texto convida a apoiar o coração inteiro em Deus, e não só no que conseguimos entender, e promete que ele endireita o caminho de quem o reconhece em cada passo.",q:["Em qual decisão você está se apoiando só no seu próprio entendimento?","Que caminho da sua vida você ainda não apresentou a Deus?","Lembre uma vereda torta que Deus já endireitou. O que isso diz sobre a de agora?"]},
+{r:"Isaías 40:31",t:"Mas os que esperam no Senhor renovarão as suas forças e subirão com asas como águias; correrão e não se cansarão; caminharão e não se fatigarão.",e:"Isaías escreve a um povo cansado e longe de casa. A promessa é para quem espera no Senhor: a força é renovada por ele, o bastante para voar, para correr e para o mais comum, que é continuar caminhando.",q:["O que tem cansado você por dentro? Fale disso com Deus neste trecho.","Esperar no Senhor é diferente de ficar parado. Como você pode esperar nele de forma ativa?","Onde você precisa de força renovada para continuar caminhando, e não desistir?"]},
+{r:"Miqueias 6:8",t:"Ele te declarou, ó homem, o que é bom; e que é o que o Senhor pede de ti, senão que pratiques a justiça, e ames a beneficência, e andes humildemente com o teu Deus?",e:"O povo perguntava que sacrifício agradaria a Deus. A resposta é simples e exigente: mais do que ofertas, Deus pede uma vida de justiça, de bondade e um andar humilde ao lado dele.",q:["Onde você pode praticar a justiça hoje, de um jeito concreto?","A quem você pode mostrar bondade esta semana sem esperar nada em troca?","O que significa, para você, andar humildemente com Deus no seu trabalho e na sua casa?"]},
+{r:"Salmos 119:105",t:"Lâmpada para os meus pés é tua palavra e luz, para o meu caminho.",e:"Nos tempos bíblicos, a lâmpada era uma pequena chama de azeite, que iluminava só alguns passos à frente. A Palavra faz isso: nem sempre mostra a estrada inteira, mas dá luz suficiente para o próximo passo.",q:["Uma lâmpada ilumina só o próximo passo. Qual é o próximo passo que Deus já mostrou a você?","Em que situação você tem andado no escuro, sem consultar a Palavra?","Que texto da Bíblia já iluminou uma decisão sua? Agradeça por ele."]},
+{r:"Mateus 11:28",t:"Vinde a mim, todos os que estais cansados e oprimidos, e eu vos aliviarei.",e:"Jesus fala a pessoas esmagadas por cobranças e por regras religiosas. O convite é para ir até ele, e o alívio que ele promete é a sua própria companhia.",q:["Que peso você está carregando sozinho? Diga o nome dele a Jesus.","O que tem impedido você de ir até ele quando está cansado?","Como seria o seu dia de hoje se você de fato descansasse nele?"]},
+{r:"João 14:6",t:"Disse-lhe Jesus: Eu sou o caminho, e a verdade, e a vida. Ninguém vem ao Pai senão por mim.",e:"Tomé tinha acabado de dizer que não sabia o caminho. Jesus responde que o caminho é uma pessoa: chega-se ao Pai andando com ele.",q:["Jesus não aponta um caminho, ele é o caminho. O que isso muda na forma como você o segue?","Em que área você tem buscado outros caminhos antes de buscar a Jesus?","Quem você conhece que está procurando um caminho? Ore por essa pessoa agora."]},
+{r:"Filipenses 4:6",t:"Não estejais inquietos por coisa alguma; antes, as vossas petições sejam em tudo conhecidas diante de Deus, pela oração e súplicas, com ação de graças.",e:"Paulo escreve da prisão e, mesmo assim, fala de paz. Ele ensina a trocar a inquietação pela oração, levando tudo a Deus com gratidão.",q:["O que tem deixado você inquieto? Transforme isso em oração, passo a passo.","Cite três motivos de gratidão que você encontra nesta caminhada.","Que pedido você ainda não teve coragem de apresentar a Deus?"]},
+{r:"Josué 1:9",t:"Não to mandei eu? Esforça-te e tem bom ânimo; não pasmes, nem te espantes, porque o Senhor, teu Deus, é contigo, por onde quer que andares.",e:"Moisés havia morrido, e Josué assumia a tarefa de conduzir o povo. A coragem que Deus ordena se apoia na presença dele, que acompanha Josué aonde ele for.",q:["Qual desafio à sua frente pede coragem?","Ele é contigo por onde quer que andares. Em que lugar você mais precisa lembrar disso?","Que passo de obediência você tem adiado por medo?"]},
+{r:"Salmos 37:5",t:"Entrega o teu caminho ao Senhor; confia nele, e ele tudo fará.",e:"Entregar, no hebraico, traz a ideia de rolar um peso para cima de outra pessoa. O salmo convida a rolar o caminho inteiro sobre o Senhor e a confiar que ele age.",q:["Que plano você ainda segura com as duas mãos? Como seria entregá-lo?","Qual é a diferença entre entregar e apenas desistir?","Depois de entregar, o que cabe a você fazer hoje?"]},
+{r:"Lamentações 3:22-23",t:"As misericórdias do Senhor são a causa de não sermos consumidos; porque as suas misericórdias não têm fim. Novas são cada manhã; grande é a tua fidelidade.",e:"Jeremias escreve entre as ruínas de Jerusalém. No ponto mais escuro do livro, ele se lembra de que a misericórdia de Deus não acabou e de que ela se renova a cada manhã.",q:["Que misericórdia nova você recebeu hoje?","Existe alguma culpa de ontem que você trouxe para hoje? Deixe-a neste trecho do caminho.","A quem você pode oferecer a mesma misericórdia que recebeu?"]},
+{r:"Romanos 8:28",t:"E sabemos que todas as coisas contribuem juntamente para o bem daqueles que amam a Deus, daqueles que são chamados por seu decreto.",e:"Paulo não diz que todas as coisas são boas. Ele diz que Deus faz todas elas cooperarem para o bem dos que o amam, até as que hoje não fazem sentido.",q:["Que situação difícil você ainda não consegue enxergar como algo que coopera para o bem?","Lembre um momento duro do passado em que Deus trouxe algo bom. O que você aprendeu ali?","Como essa promessa muda a forma como você enfrenta esta semana?"]},
+{r:"Gênesis 5:24",t:"E andou Enoque com Deus; e não se viu mais, porquanto Deus para si o tomou.",e:"Numa lista de gerações em que todos viveram e morreram, Enoque se destaca por uma única frase: andou com Deus. A vida dele é lembrada pela companhia que teve.",q:["O que significa andar com Deus em um dia comum como hoje?","O que tem feito você andar à frente de Deus, ou ficar para trás?","Se alguém resumisse a sua vida em uma frase, o que você gostaria que ela dissesse?"]},
+{r:"Salmos 121:1-2",t:"Elevo os olhos para os montes: de onde me virá o socorro? O meu socorro vem do Senhor, que fez o céu e a terra.",e:"Este é um cântico de peregrinos que subiam a Jerusalém por caminhos de montanha. Olhando para os montes, o peregrino lembra que o socorro vem daquele que os criou.",q:["Olhe ao redor por um instante. O que a criação diz a você sobre quem socorre?","De onde você costuma esperar socorro antes de esperar de Deus?","Em que você precisa de socorro hoje? Peça com simplicidade."]},
+{r:"Mateus 6:33",t:"Mas buscai primeiro o Reino de Deus, e a sua justiça, e todas essas coisas vos serão acrescentadas.",e:"No Sermão do Monte, Jesus fala a pessoas preocupadas com comida e com roupa. Ele não despreza essas necessidades e ensina uma ordem: primeiro o Reino, e o Pai cuida do restante.",q:["O que tem ocupado o primeiro lugar nos seus pensamentos ultimamente?","Como seria buscar o Reino primeiro na sua agenda de amanhã?","Que preocupação com o sustento você pode confiar a Deus agora?"]},
+{r:"2 Coríntios 5:7",t:"Porque andamos por fé e não por vista.",e:"Paulo fala da vida presente como uma caminhada longe de casa. Andar por fé é dar os passos confiando no que Deus disse, mesmo sem enxergar ainda o fim do caminho.",q:["Em que situação você está exigindo ver antes de crer?","Que passo de fé Deus tem pedido a você?","Lembre uma vez em que você andou por fé e Deus se mostrou fiel."]},
+{r:"Gálatas 5:25",t:"Se vivemos no Espírito, andemos também no Espírito.",e:"Paulo acabou de descrever o fruto do Espírito. Agora ele diz que quem recebeu a vida do Espírito deve acertar o passo com ele, como quem caminha ao lado de alguém.",q:["Em que momento do seu dia você mais se esquece de depender do Espírito?","Qual fruto do Espírito você gostaria de ver crescer em você?","Que atitude de hoje precisa ser ajustada para acompanhar o passo do Espírito?"]},
+{r:"Salmos 16:11",t:"Far-me-ás ver a vereda da vida; na tua presença há abundância de alegrias; à tua mão direita há delícias perpetuamente.",e:"Davi termina o salmo com confiança: Deus mostra o caminho da vida, e a alegria plena está na presença dele, em qualquer circunstância.",q:["Onde você tem procurado alegria fora da presença de Deus?","Quando foi a última vez que você sentiu alegria na presença dele? O que havia de diferente?","Como você pode buscar a presença de Deus no meio da rotina, e não só nos momentos separados?"]},
+{r:"Isaías 41:10",t:"Não temas, porque eu sou contigo; não te assombres, porque eu sou o teu Deus; eu te esforço, e te ajudo, e te sustento com a destra da minha justiça.",e:"Deus fala a um povo pequeno e assustado no meio de grandes impérios. O motivo para não temer é a presença dele, com três promessas: fortalecer, ajudar e sustentar.",q:["Qual é o seu maior medo hoje? Diga-o a Deus em voz baixa.","Ele promete fortalecer, ajudar e sustentar. De qual dos três você mais precisa?","Como você agiria nesta semana se acreditasse de verdade que ele está com você?"]},
+{r:"João 15:5",t:"Eu sou a videira, vós, as varas; quem está em mim, e eu nele, este dá muito fruto, porque sem mim nada podereis fazer.",e:"Na véspera da cruz, Jesus usa a imagem da videira. O ramo dá fruto porque permanece ligado à videira, e não por esforço próprio.",q:["O que você tem tentado fazer sem ele?","O que ajuda você a permanecer em Cristo ao longo do dia?","Que fruto as pessoas mais próximas têm colhido da sua vida?"]},
+{r:"Salmos 139:23-24",t:"Sonda-me, ó Deus, e conhece o meu coração; prova-me e conhece os meus pensamentos. E vê se há em mim algum caminho mau e guia-me pelo caminho eterno.",e:"Davi começa este salmo dizendo que Deus já o conhece por inteiro. No fim, ele transforma isso em pedido: convida Deus a examinar o seu coração e a guiá-lo pelo caminho que permanece.",q:["Faça dessa oração a sua. O que Deus traz à sua mente?","Existe um pensamento que tem se repetido e que precisa ser levado a ele?","Que caminho você precisa deixar para seguir o caminho eterno?"]},
+{r:"1 Pedro 5:7",t:"Lançando sobre ele toda a vossa ansiedade, porque ele tem cuidado de vós.",e:"Pedro escreve a cristãos que sofriam. Lançar é um gesto decidido, de quem tira o peso das costas e o coloca sobre outro, e a razão é simples: Deus se importa com você.",q:["Diga, uma a uma, as ansiedades que você carrega e lance cada uma sobre ele.","Que prova você já tem de que ele cuida de você?","O que você costuma pegar de volta depois de entregar? Por quê?"]},
+{r:"Salmos 27:1",t:"O Senhor é a minha luz e a minha salvação; a quem temerei? O Senhor é a força da minha vida; de quem me recearei?",e:"Davi estava cercado de inimigos. Ele não nega o perigo e responde ao medo lembrando quem Deus é para ele: luz, salvação e força.",q:["De quem ou de que você tem tido receio?","Onde você precisa de luz para enxergar melhor uma situação?","Como seria enfrentar o seu dia sabendo que ele é a força da sua vida?"]},
+{r:"Efésios 5:2",t:"E andai em amor, como também Cristo vos amou e se entregou a si mesmo por nós, em oferta e sacrifício a Deus, em cheiro suave.",e:"Paulo descreve a vida cristã como um andar. O modelo desse andar é o amor de Cristo, que se entregou por nós.",q:["Quem é difícil de amar na sua vida agora? Ore por essa pessoa.","O amor de Cristo foi entrega. O que você pode entregar por alguém esta semana?","Em que relacionamento você tem andado por obrigação, e não por amor?"]},
+{r:"Salmos 118:24",t:"Este é o dia que fez o Senhor; regozijemo-nos e alegremo-nos nele.",e:"Este salmo era cantado nas festas de Israel, celebrando o livramento de Deus. O dia de hoje também foi feito por ele, e isso já é motivo de alegria.",q:["O que há de bom neste dia que você ainda não agradeceu?","O que costuma roubar a sua alegria logo cedo?","Como você pode levar alegria para alguém ainda hoje?"]},
+{r:"Jeremias 29:11",t:"Porque eu bem sei os pensamentos que penso de vós, diz o Senhor; pensamentos de paz e não de mal, para vos dar o fim que esperais.",e:"Essas palavras foram escritas a um povo exilado na Babilônia, que ainda esperaria muitos anos pela volta. Mesmo ali, Deus afirma que os seus planos para eles eram de paz e de futuro.",q:["Que parte do seu futuro mais preocupa você?","O que muda quando você lembra que os pensamentos de Deus a seu respeito são de paz?","Em que você precisa confiar no tempo de Deus?"]},
+{r:"Deuteronômio 31:8",t:"O Senhor, pois, é aquele que vai adiante de ti; ele será contigo, não te deixará, nem te desamparará; não temas, nem te espantes.",e:"Moisés se despede do povo e de Josué às portas da terra prometida. A promessa é que o Senhor vai à frente e também acompanha, e por isso não é preciso temer.",q:["Que lugar novo você está prestes a pisar? Deus já está lá.","Em que momento você se sentiu desamparado? Converse com Deus sobre isso.","Como essa promessa encoraja você a dar o próximo passo?"]},
+{r:"Colossenses 2:6",t:"Como, pois, recebestes o Senhor Jesus Cristo, assim também andai nele.",e:"Os colossenses receberam a Cristo pela fé. Paulo ensina que a caminhada continua do mesmo jeito que começou: dependendo dele a cada passo.",q:["Como foi o dia em que você recebeu a Cristo? O que havia no seu coração?","O que esfriou desde então e precisa ser reavivado?","O que significa andar nele nas escolhas pequenas de hoje?"]},
+{r:"Salmos 34:8",t:"Provai e vede que o Senhor é bom; bem-aventurado o homem que nele confia.",e:"Davi escreveu este salmo depois de ser livrado de um grande perigo. Ele convida a experimentar pessoalmente que o Senhor é bom, e não só ouvir dizer.",q:["Em que você já provou a bondade de Deus na última semana?","Em que área você ainda duvida de que ele é bom?","Quem precisa ouvir de você um testemunho da bondade de Deus?"]},
+{r:"Lucas 24:15",t:"E aconteceu que, indo eles falando entre si e fazendo perguntas um ao outro, o mesmo Jesus se aproximou e ia com eles.",e:"Dois discípulos voltavam tristes de Jerusalém, depois da cruz. Jesus ressuscitado se aproxima e caminha com eles, mesmo antes de ser reconhecido.",q:["No caminho de Emaús, Jesus andou com eles sem ser reconhecido. Onde ele pode estar andando com você sem que você perceba?","Que conversa você gostaria de ter com Jesus neste caminho? Comece agora.","O que faz o seu coração arder quando você ouve a Palavra?"]}
+];
+const EXTRA=["Qual palavra desse texto ficou mais forte em você até aqui?","Repita o versículo de memória. Que parte escapou, e o que ela diz a você?","Por quem você pode orar agora, a partir do que leu?","O que essa Palavra pede que você faça ainda hoje?","Pelo que você pode agradecer a Deus neste trecho do caminho?","Com quem você pode compartilhar essa Palavra hoje?"];
+
+const $=id=>document.getElementById(id);
+const now0=new Date(), doy=Math.floor((new Date(now0.getFullYear(),now0.getMonth(),now0.getDate())-new Date(now0.getFullYear(),0,1))/864e5);
+const verse=V[doy%V.length];
+const KM=Math.max(20,+new URLSearchParams(location.search).get('km')||1000); // ?km=50 faz a pergunta vir a cada 50 m, para testar
+const STRIDE=0.75, MAX_ACC=30, MIN_MOVE=4, MAX_SPEED=10;
+let state='idle', pts=[], dist=0, steps=0, elapsed=0, lastTick=0, lastFix=0, watchId=null, timer=null, wake=null, asked=0, voiceOn=true;
+let motionOn=false, motionSeen=false, grav=9.8, above=false, lastStep=0, shown=null;
+
+const fmtKm=m=>(m/1000).toFixed(2).replace('.',',');
+const pad=n=>String(n).padStart(2,'0');
+const fmtT=s=>{s=Math.floor(s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return (h?h+':':'')+pad(m)+':'+pad(s%60)};
+const fmtN=n=>n.toLocaleString('pt-BR');
+function view(id){ for(const v of ['home','walk','done']) $(v).hidden=v!==id; }
+
+/* ---------- início ---------- */
+$('today').textContent=now0.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
+$('vWhy').textContent=verse.e; $('vText').textContent=verse.t; $('vRef').textContent=verse.r;
+$('chipRef').textContent=verse.r; $('chipText').textContent=verse.t;
+$('listen').onclick=()=>narrate(opening());
+$('chip').onclick=()=>{ const s=$('chipText'); s.hidden=!s.hidden; $('chip').setAttribute('aria-expanded',!s.hidden); };
+
+/* ---------- mapa: Leaflet se carregou, senão desenho simples ---------- */
+let map=null, line=null, dot=null;
+function initMap(){
+  if(map||!window.L) return;
+  map=L.map('map',{zoomControl:false}).setView([-15.78,-47.93],4);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);
+  line=L.polyline([],{color:'#d9822b',weight:6,opacity:.95}).addTo(map);
+}
+function project(P,w,h,padX,padY){
+  const k=Math.cos(P[0][0]*Math.PI/180), xs=P.map(p=>p[1]*k), ys=P.map(p=>p[0]);
+  const minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys);
+  const s=Math.min((w-2*padX)/((maxX-minX)||1e-6),(h-2*padY)/((maxY-minY)||1e-6));
+  const ox=(w-(maxX-minX)*s)/2, oy=(h-(maxY-minY)*s)/2;
+  return P.map((p,i)=>[ox+(xs[i]-minX)*s, h-oy-(ys[i]-minY)*s]);
+}
+function drawCanvas(){
+  const c=$('cv'), r=c.getBoundingClientRect(), d=devicePixelRatio||1;
+  if(!r.width) return;
+  c.width=r.width*d; c.height=r.height*d;
+  const g=c.getContext('2d'); g.scale(d,d);
+  if(!pts.length) return;
+  const q=project(pts,r.width,r.height,40,90);
+  g.strokeStyle='#d9822b'; g.lineWidth=5; g.lineJoin=g.lineCap='round'; g.beginPath();
+  q.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])); g.stroke();
+  const e=q.at(-1); g.fillStyle='#fff'; g.strokeStyle='#22335a'; g.lineWidth=3; g.beginPath(); g.arc(e[0],e[1],7,0,7); g.fill(); g.stroke();
+}
+function showPoint(p,first){
+  if(map){
+    if(state==='run'||first) { if(state==='run') line.addLatLng(p); }
+    if(!dot) dot=L.circleMarker(p,{radius:8,color:'#22335a',weight:3,fillColor:'#fff',fillOpacity:1}).addTo(map);
+    dot.setLatLng(p); first?map.setView(p,17):map.panTo(p);
+  }else drawCanvas();
+}
+
+/* ---------- GPS ---------- */
+function hav(a,b){
+  const R=6371000,t=Math.PI/180,dLa=(b[0]-a[0])*t,dLo=(b[1]-a[1])*t;
+  const h=Math.sin(dLa/2)**2+Math.cos(a[0]*t)*Math.cos(b[0]*t)*Math.sin(dLo/2)**2;
+  return 2*R*Math.asin(Math.sqrt(h));
+}
+let located=false;
+function onPos(e){
+  const {latitude:la,longitude:lo,accuracy:acc}=e.coords, p=[la,lo], t=Date.now();
+  if(acc>MAX_ACC){ if(!located) say('Procurando um sinal de GPS melhor (precisão de '+Math.round(acc)+' m)'); return; }
+  say('');
+  if(state!=='run'){ if(!located){ located=true; showPoint(p,true); } return; }
+  if(!pts.length){ pts.push(p); lastFix=t; showPoint(p,!located); located=true; return; }
+  const d=hav(pts.at(-1),p);
+  if(d<MIN_MOVE) return;
+  if(d/Math.max(1,(t-lastFix)/1000)>MAX_SPEED){ lastFix=t; return; }   // salto de GPS, não conta
+  lastFix=t; dist+=d; pts.push(p); showPoint(p,false); stash();
+  while(Math.floor(dist/KM)>asked){ asked++; ask(asked); }
+  render();
+}
+function onPosErr(err){
+  say(err.code===1?'A localização está bloqueada. Libere a localização para este site nas configurações do Chrome.'
+     :'Sem sinal de GPS no momento. Procure um lugar aberto.');
+}
+function say(t){ $('msg').textContent=t; $('msg').hidden=!t||!$('ask').hidden; }
+
+/* ---------- passos pelo acelerômetro ---------- */
+function onMotion(e){
+  const a=e.accelerationIncludingGravity; if(!a||a.x==null) return;
+  motionSeen=true;
+  if(state!=='run') return;
+  const m=Math.hypot(a.x,a.y,a.z); grav=grav*0.9+m*0.1;
+  const d=m-grav, n=performance.now();
+  if(!above&&d>1.3&&n-lastStep>280){ above=true; lastStep=n; steps++; render(); }
+  else if(above&&d<0.3) above=false;
+}
+async function startMotion(){
+  if(motionOn||!('DeviceMotionEvent' in window)) return;
+  try{
+    if(typeof DeviceMotionEvent.requestPermission==='function'&&await DeviceMotionEvent.requestPermission()!=='granted') return;
+    addEventListener('devicemotion',onMotion); motionOn=true;
+  }catch(_){}
+}
+
+/* ---------- perguntas a cada quilômetro ---------- */
+function question(n){ return n<=verse.q.length?verse.q[n-1]:EXTRA[(n-verse.q.length-1)%EXTRA.length]; }
+const VI=doy%V.length, player=new Audio();
+let voiceRun=0;
+function stopVoice(){ voiceRun++; try{ player.pause(); speechSynthesis.cancel(); }catch(_){} duck(false); }
+// um trecho: voz gravada em audio/<dia>-<trecho>.mp3; se o arquivo não existir, cai na voz do aparelho, mais devagar
+function clip(key,text){
+  return new Promise(res=>{
+    let done=false; const end=()=>{ if(!done){ done=true; res(); } };
+    const tts=()=>{
+      if(!('speechSynthesis' in window)) return end();
+      try{ const u=new SpeechSynthesisUtterance(text); u.lang='pt-BR'; u.rate=.82; u.onend=u.onerror=end;
+        speechSynthesis.speak(u); setTimeout(end,text.length*130+5000); }catch(_){ end(); }
+    };
+    if(!key) return tts();
+    let fell=false; const fb=()=>{ if(!fell){ fell=true; tts(); } };
+    player.onended=end; player.onerror=fb; player.src='audio/'+(key[0]==='x'?key:VI+'-'+key)+'.mp3'; player.play().catch(fb);
+  });
+}
+// narra os trechos em ordem, com uma pausa entre eles; a música abaixa enquanto a voz fala
+async function narrate(parts){
+  if(!voiceOn) return; stopVoice(); const run=voiceRun; duck(true);
+  for(let i=0;i<parts.length;i++){
+    if(i) await new Promise(r=>setTimeout(r,1500));
+    if(run!==voiceRun) return;
+    await clip(parts[i][0],parts[i][1]);
+    if(run!==voiceRun) return;
+  }
+  duck(false);
+}
+const opening=()=>[['v',verse.r+'. '+verse.t],['e',verse.e]];
+
+/* ---------- música de fundo: acorde longo e suave, gerado no próprio aparelho ---------- */
+const MUSIC=.025; let actx=null, mGain=null, musicOn=true;
+function drone(ctx){
+  const out=ctx.createGain(); out.gain.value=0;
+  const lp=ctx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=900; lp.Q.value=.3;
+  const dl=ctx.createDelay(1); dl.delayTime.value=.47; const fb=ctx.createGain(); fb.gain.value=.35;
+  lp.connect(out); lp.connect(dl); dl.connect(fb); fb.connect(dl); dl.connect(out); out.connect(ctx.destination);
+  // Ré maior com nona; cada nota cresce e some no seu próprio ritmo, entre 19 e 43 segundos
+  [[146.83,.9,23],[220,.7,31],[293.66,.55,19],[369.99,.35,37],[440,.25,29],[329.63,.3,43]].forEach(([f,a,per])=>{
+    for(const det of [-4,4]){
+      const o=ctx.createOscillator(); o.frequency.value=f; o.detune.value=det;
+      const g=ctx.createGain(); g.gain.value=a*.5;
+      const l=ctx.createOscillator(); l.frequency.value=1/per; const lg=ctx.createGain(); lg.gain.value=a*.35;
+      l.connect(lg); lg.connect(g.gain); o.connect(g); g.connect(lp); o.start(); l.start();
+    }
+  });
+  return out;
+}
+function fade(v,t){ if(mGain) mGain.gain.setTargetAtTime(v,actx.currentTime,t||1.5); }
+function musicStart(){
+  if(!musicOn) return;
+  try{ if(!actx){ const AC=window.AudioContext||window.webkitAudioContext; if(!AC) return; actx=new AC(); mGain=drone(actx); }
+    actx.resume(); fade(MUSIC,2.5); }catch(_){}
+}
+function musicStop(){ fade(0,.8); }
+function duck(on){ if(musicOn&&state==='run') fade(on?MUSIC*.35:MUSIC,.6); }
+function ask(n){
+  const q=question(n);
+  $('askKm').textContent=(KM===1000?'Quilômetro '+n:'Pergunta '+n);
+  $('askText').textContent=q; $('ask').hidden=false; $('msg').hidden=true;
+  try{ navigator.vibrate?.([250,120,250]); }catch(_){}
+  narrate([[n<=verse.q.length?'q'+n:'x'+((n-verse.q.length-1)%EXTRA.length+1),q]]);
+}
+$('askOk').onclick=()=>{ $('ask').hidden=true; stopVoice(); };
+$('voice').onclick=()=>{ voiceOn=!voiceOn; $('voice').textContent=voiceOn?'Voz ligada':'Voz desligada'; $('voice').setAttribute('aria-pressed',voiceOn);
+  if(!voiceOn) stopVoice(); };
+$('music').onclick=()=>{ musicOn=!musicOn; $('music').textContent=musicOn?'Música ligada':'Música desligada'; $('music').setAttribute('aria-pressed',musicOn);
+  if(musicOn){ if(state==='run') musicStart(); } else fade(0,.5); };
+
+/* ---------- controle da caminhada ---------- */
+function curSteps(){ return motionSeen?steps:Math.round(dist/STRIDE); }
+function render(){
+  const km=dist/1000, into=dist%KM;
+  $('km').textContent=fmtKm(dist);
+  $('steps').textContent=fmtN(curSteps());
+  $('stepsLbl').textContent=motionSeen?'passos':'passos (est.)';
+  $('time').textContent=fmtT(elapsed);
+  $('pace').textContent=km>0.05?fmtT(elapsed/km):'--:--';
+  $('nextLbl').textContent='Próxima pergunta em '+(KM===1000?fmtKm(KM-into)+' km':Math.ceil(KM-into)+' m');
+  $('nextBar').style.width=(into/KM*100)+'%';
+}
+function tick(){ const n=Date.now(); elapsed+=(n-lastTick)/1000; lastTick=n; render(); if(Math.floor(elapsed)%15===0) stash(); }
+// a caminhada em andamento fica gravada no aparelho a cada ponto, para não se perder se o app fechar
+function stash(){
+  if(state==='idle'||dist<=10) return;
+  try{ localStorage.setItem('andamento',JSON.stringify({t:Date.now(),r:verse.r,v:verse.t,m:dist,steps:curSteps(),raw:steps,secs:elapsed,asked,
+    pts:pts.map(p=>[+p[0].toFixed(5),+p[1].toFixed(5)])})); }catch(_){}
+}
+function pending(){ try{ const a=JSON.parse(localStorage.getItem('andamento')); return a&&a.m>10?a:null; }catch(_){ return null; } }
+function dropPending(){ try{ localStorage.removeItem('andamento'); }catch(_){} }
+function slim(P){ const k=Math.max(1,Math.ceil(P.length/300)); return P.filter((_,i)=>i%k===0||i===P.length-1).map(p=>[+p[0].toFixed(5),+p[1].toFixed(5)]); }
+function keep(w){ if(w.m>10){ const h=load(); h.unshift(w); try{ localStorage.setItem('caminhadas',JSON.stringify(h.slice(0,40))); }catch(_){} } dropPending(); }
+addEventListener('pagehide',stash);
+async function keepAwake(){ try{ wake=await navigator.wakeLock?.request('screen'); }catch(_){} }
+document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='hidden') stash(); else if(state==='run') keepAwake(); });
+
+function begin(a){
+  view('walk'); initMap();
+  if(map){ map.invalidateSize(); line.setLatLngs([]); } else { $('map').hidden=true; $('cv').hidden=false; }
+  pts=[]; dist=0; steps=0; elapsed=0; asked=0; located=false; $('ask').hidden=true; $('chipText').hidden=true;
+  if(a){ pts=a.pts||[]; dist=a.m; steps=a.raw||0; elapsed=a.secs; asked=Math.max(a.asked||0,Math.floor(dist/KM));
+    if(map){ line.setLatLngs(pts); if(pts.length){ located=true; showPoint(pts.at(-1),true); } } }
+  else dropPending();
+  if(!navigator.geolocation||!isSecureContext){ say('Este navegador não liberou o GPS.'); }
+  else{
+    say('Procurando sinal de GPS…');
+    watchId=navigator.geolocation.watchPosition(onPos,onPosErr,{enableHighAccuracy:true,maximumAge:0,timeout:20000});
+  }
+  startMotion(); keepAwake();
+  state='run'; lastTick=lastFix=Date.now(); timer=setInterval(tick,1000); $('main').textContent='Pausar'; resetEnd(); render();
+  if(!map) drawCanvas();
+  musicStart(); if(!a) narrate(opening());
+}
+$('go').onclick=()=>begin(null);
+$('main').onclick=()=>{
+  if(state==='run'){ state='pause'; clearInterval(timer); $('main').textContent='Continuar'; musicStop(); }
+  else{ state='run'; lastTick=lastFix=Date.now(); timer=setInterval(tick,1000); $('main').textContent='Pausar'; keepAwake(); musicStart(); }
+};
+let endArmed=0;
+function resetEnd(){ endArmed=0; $('end').textContent='Encerrar'; }
+$('end').onclick=()=>{
+  if(!endArmed){ endArmed=setTimeout(resetEnd,3500); $('end').textContent='Toque de novo'; return; }
+  clearTimeout(endArmed); resetEnd(); clearInterval(timer);
+  if(watchId!=null){ navigator.geolocation.clearWatch(watchId); watchId=null; }
+  try{ wake?.release(); }catch(_){} stopVoice();
+  state='idle'; musicStop();
+  const w={t:Date.now(),m:Math.round(dist),steps:curSteps(),secs:Math.round(elapsed),r:verse.r,v:verse.t,pts:slim(pts)};
+  keep(w); showDone(w);
+};
+
+/* ---------- resumo e imagem para compartilhar ---------- */
+function wrap(g,text,maxW){
+  const out=[]; let l='';
+  for(const w of text.split(' ')){ const t=l?l+' '+w:w; if(g.measureText(t).width>maxW&&l){ out.push(l); l=w; } else l=t; }
+  if(l) out.push(l); return out;
+}
+function drawCard(w){
+  // 1080 x 1920, o formato dos stories. Tudo que importa fica entre y=290 e y=1530,
+  // longe do nome do perfil (em cima) e da barra de resposta (embaixo).
+  const c=$('card'), g=c.getContext('2d'), W=1080, H=1920, X=90, CW=W-2*X;
+  const bg=g.createLinearGradient(0,0,0,H);
+  bg.addColorStop(0,'#1c2a4e'); bg.addColorStop(.48,'#6d5484'); bg.addColorStop(.76,'#d98a63'); bg.addColorStop(1,'#f6c47a');
+  g.fillStyle=bg; g.fillRect(0,0,W,H);
+  const sun=g.createRadialGradient(W/2,H+60,20,W/2,H+60,640);
+  sun.addColorStop(0,'rgba(255,236,190,.95)'); sun.addColorStop(1,'rgba(255,236,190,0)');
+  g.fillStyle=sun; g.fillRect(0,H-700,W,700);
+  g.textBaseline='alphabetic'; g.textAlign='left';
+  g.fillStyle='rgba(255,255,255,.92)'; g.font='700 34px Cinzel, Georgia, serif'; try{ g.letterSpacing='5px'; }catch(_){}
+  g.fillText('CAMINHANDO COM DEUS',X,350);
+  try{ g.letterSpacing='0px'; }catch(_){}
+  g.font='italic 400 36px "EB Garamond", Georgia, serif'; g.fillStyle='rgba(255,255,255,.8)';
+  g.fillText(new Date(w.t).toLocaleDateString('pt-BR',{day:'numeric',month:'long',year:'numeric'}),X,400);
+  // trajeto
+  const by=440, bh=470;
+  if(w.pts&&w.pts.length>1){
+    const q=project(w.pts,CW,bh,30,30).map(p=>[p[0]+X,p[1]+by]);
+    g.lineJoin=g.lineCap='round';
+    g.strokeStyle='rgba(20,28,56,.35)'; g.lineWidth=20; g.beginPath(); q.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])); g.stroke();
+    g.strokeStyle='#fff'; g.lineWidth=10; g.beginPath(); q.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])); g.stroke();
+    g.fillStyle='#f6c47a'; g.beginPath(); g.arc(q[0][0],q[0][1],14,0,7); g.fill();
+    g.fillStyle='#fff'; g.strokeStyle='#1c2a4e'; g.lineWidth=5; g.beginPath(); g.arc(q.at(-1)[0],q.at(-1)[1],16,0,7); g.fill(); g.stroke();
+  }else{
+    g.font='italic 400 36px "EB Garamond", Georgia, serif'; g.fillStyle='rgba(255,255,255,.6)'; g.textAlign='center';
+    g.fillText('Sem trajeto registrado',W/2,by+bh/2); g.textAlign='left';
+  }
+  // números
+  const cols=[[fmtKm(w.m),'km'],[fmtN(w.steps),'passos'],[fmtT(w.secs),'tempo']];
+  cols.forEach((s,i)=>{
+    const x=X+i*CW/3;
+    g.fillStyle='#fff'; g.font='600 100px "EB Garamond", Georgia, serif'; g.fillText(s[0],x,1050);
+    try{ g.letterSpacing='4px'; }catch(_){}
+    g.fillStyle='rgba(255,255,255,.85)'; g.font='600 24px Cinzel, Georgia, serif'; g.fillText(s[1].toUpperCase(),x,1094);
+    try{ g.letterSpacing='0px'; }catch(_){}
+  });
+  g.fillStyle='rgba(255,255,255,.45)'; g.fillRect(X,1140,CW,2);
+  // versículo: a letra diminui até caber em 250 px de altura
+  let size=w.v.length>150?44:w.v.length>90?50:58, lines, lh;
+  for(;;){ g.font='400 '+size+'px "EB Garamond", Georgia, serif'; lines=wrap(g,'“'+w.v+'”',CW); lh=size*1.3; if(lines.length*lh<=250||size<=30) break; size-=2; }
+  g.fillStyle='#1c2338';
+  lines.forEach((l,i)=>g.fillText(l,X,1215+i*lh));
+  g.font='600 30px Cinzel, Georgia, serif'; g.fillText(w.r,X,1215+(lines.length-1)*lh+62);
+}
+function showDone(w){
+  shown=w; view('done'); $('shareNote').hidden=true; drawCard(w);
+  if(document.fonts?.ready) document.fonts.ready.then(()=>{ if(shown===w) drawCard(w); });
+}
+const blobOf=()=>new Promise(r=>$('card').toBlob(r,'image/png'));
+function saveImg(blob){ const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='caminhando-com-deus.png'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); }
+function note(t){ $('shareNote').textContent=t; $('shareNote').hidden=false; }
+$('share').onclick=async()=>{
+  const w=shown, text='Caminhei '+fmtKm(w.m)+' km hoje meditando em '+w.r+': “'+w.v+'”';
+  const blob=await blobOf(), file=new File([blob],'caminhando-com-deus.png',{type:'image/png'});
+  try{
+    if(navigator.canShare?.({files:[file]})) await navigator.share({files:[file],text,title:'Caminhando com Deus'});
+    else if(navigator.share) await navigator.share({text,title:'Caminhando com Deus'});
+    else{ saveImg(blob); note('Este navegador não abre o menu de compartilhar. A imagem foi salva no aparelho.'); }
+  }catch(e){ if(e.name!=='AbortError'){ saveImg(blob); note('Não deu para abrir o menu de compartilhar. A imagem foi salva no aparelho.'); } }
+};
+$('save').onclick=async()=>{ saveImg(await blobOf()); note('Imagem salva no aparelho.'); };
+$('back').onclick=()=>{ showHist(); showPending(); view('home'); };
+
+/* ---------- histórico (fica só neste aparelho) ---------- */
+function load(){ try{ return JSON.parse(localStorage.getItem('caminhadas'))||[]; }catch(_){ return []; } }
+function showHist(){
+  const h=load(), ul=$('histList'); ul.textContent=''; $('hist').hidden=!h.length;
+  h.forEach(w=>{
+    const li=document.createElement('li'), a=document.createElement('span'), b=document.createElement('small');
+    a.textContent=fmtKm(w.m)+' km · '+w.r;
+    b.textContent=new Date(w.t).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})+' · '+fmtT(w.secs);
+    li.append(a,b); li.onclick=()=>showDone(w); ul.append(li);
+  });
+}
+addEventListener('resize',()=>{ if(!map&&state!=='idle') drawCanvas(); });
+function showPending(){
+  const a=pending(); $('resume').hidden=!a; if(!a) return;
+  $('resumeText').textContent=fmtKm(a.m)+' km em '+fmtT(a.secs)+', de '+new Date(a.t).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})+'. O app fechou antes de encerrar.';
+  $('resumeGo').onclick=()=>begin(a);
+  $('resumeEnd').onclick=()=>{ const w={t:a.t,m:Math.round(a.m),steps:a.steps,secs:Math.round(a.secs),r:a.r,v:a.v,pts:slim(a.pts||[])}; keep(w); $('resume').hidden=true; showDone(w); };
+}
+showHist(); showPending();
+</script>
+</body>
+</html>
