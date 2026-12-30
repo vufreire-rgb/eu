@@ -198,7 +198,6 @@ h1.tit{font:600 32px/1.1 var(--palavra);margin:8px 0 0}
         <p class="parou" id="parou" hidden></p>
         <div class="fila" id="f-parou" hidden><button class="sec" id="b-encerrar-salvar">Encerrar e salvar</button></div>
         <div class="fila" id="f-normal">
-          <button class="sec" id="b-ouvir"><svg class="i" aria-hidden="true"><use href="#i-tocar"></use></svg><span id="ouvir-txt">Ouvir</span></button>
           <button class="sec" id="b-ler"><svg class="i" aria-hidden="true"><use href="#i-livro"></use></svg>Ler</button>
           <button class="sec" id="b-trilhas">Trilhas</button>
         </div>
@@ -398,8 +397,8 @@ function pintaConteudo(){
   }else{
     $('vers').textContent='O Evangelho de hoje ainda não chegou.'; $('ref').textContent=''; $('cred').textContent='A caminhada funciona do mesmo jeito.'; $('c-ref').textContent='';
   }
-  temAudio=false; $('ouvir-txt').textContent='Ouvir';
-  if(dia){ const a=dia.a; fetch('audio/'+a+'-ev.mp3',{method:'HEAD'}).then(r=>{ if(!dia||dia.a!==a) return; temAudio=r.ok; if(!r.ok) $('ouvir-txt').textContent='Sem áudio'; }).catch(()=>{}); }
+  temAudio=false;
+  if(dia){ const a=dia.a; fetch('audio/'+a+'-ev.mp3',{method:'HEAD'}).then(r=>{ if(!dia||dia.a!==a) return; temAudio=r.ok; }).catch(()=>{}); }
 }
 
 /* ---------- voz gravada; sem arquivo, fica só o texto (nunca a voz do aparelho) ---------- */
@@ -412,7 +411,6 @@ async function narrar(arqs){
   abaixar(false);
 }
 const abertura=()=>dia?[dia.a+'-ev',dia.a+'-ex']:[];
-$('b-ouvir').onclick=()=>{ if(temAudio) narrar(abertura()); else ir('leitura'); };
 $('b-ler').onclick=()=>ir('leitura');
 
 /* ---------- música de fundo: acorde longo e suave, gerado no aparelho ---------- */
